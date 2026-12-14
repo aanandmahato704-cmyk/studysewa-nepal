@@ -1,5 +1,31 @@
 {
-  "checked_at": null,
-  "status": "Awaiting first successful collection",
-  "items": []
+  "checked_at": "2026-12-14T07:59:54.767424+00:00",
+  "status": "1/4 sources yielded candidate links; publication dates not verified",
+  "sources": [
+    {
+      "source": "Purbanchal University Faculty of Engineering",
+      "status": "unavailable or no matching links"
+    },
+    {
+      "source": "Purbanchal University Examination Office",
+      "status": "unavailable or no matching links"
+    },
+    {
+      "source": "Public Service Commission",
+      "status": "unavailable or no matching links"
+    },
+    {
+      "source": "Nepal Engineering Council",
+      "status": "collected",
+      "count": 1
+    }
+  ],
+  "items": [
+    {
+      "title": "View All Notices",
+      "source": "Nepal Engineering Council",
+      "url": "https://www.nec.gov.np/notices",
+      "stale": false
+    }
+  ]
 }
