@@ -4526,6 +4526,636 @@ const NOTES = [
         "kind": "text"
       }
     ]
+  },
+  {
+    "id": "dsa-array-detail",
+    "title": "Array operations and complexity",
+    "branch": "Computer",
+    "semester": 3,
+    "level": "Engineering",
+    "description": "Detailed original revision guide with solved examples and exam-style questions; not an authenticated past paper.",
+    "sections": [
+      {
+        "heading": "Theory and key concepts",
+        "body": "An array stores elements at consecutive addresses. In a zero-based array of elements of size w, address(a[i]) = base + i*w. Random access is O(1); traversal is O(n). Inserting at index p requires shifting elements p through n-1 one position right. Deletion shifts subsequent elements left. Capacity is allocated storage; length is the number of occupied elements.",
+        "kind": "text"
+      },
+      {
+        "heading": "Solved example / numerical",
+        "body": "For [10,20,30,40,50], insert 25 at index 2. Shift 50,40,30 right in that order, then assign a[2]=25. Result [10,20,25,30,40,50]. Delete index 3: remove 30 and shift 40,50 left. Result [10,20,25,40,50]. With base address 1000 and 4-byte integers, a[3] begins at 1012.",
+        "kind": "text"
+      },
+      {
+        "heading": "Practical C function",
+        "body": "int insert(int a[], int *n, int cap, int p, int v) {\n    if (*n >= cap || p < 0 || p > *n) return 0;\n    for (int i=*n; i>p; --i) a[i]=a[i-1];\n    a[p]=v; ++*n; return 1;\n}",
+        "kind": "code"
+      },
+      {
+        "heading": "Exam-style questions and answers",
+        "body": "Why shift backwards during insertion? Forward shifting overwrites unread values. When is insertion O(1)? At the end if spare capacity exists. Why validate position? To avoid out-of-bounds access.",
+        "kind": "text"
+      }
+    ]
+  },
+  {
+    "id": "dsa-stack-expressions",
+    "title": "Stacks and expression evaluation",
+    "branch": "Computer",
+    "semester": 3,
+    "level": "Engineering",
+    "description": "Detailed original revision guide with solved examples and exam-style questions; not an authenticated past paper.",
+    "sections": [
+      {
+        "heading": "Theory and key concepts",
+        "body": "A stack follows last-in-first-out order. Infix notation places an operator between operands; postfix places it after operands. In postfix evaluation, push operands. For a binary operator, pop right operand first, then left operand, compute left op right, and push the result. A valid expression leaves exactly one value.",
+        "kind": "text"
+      },
+      {
+        "heading": "Solved example / numerical",
+        "body": "Convert (A+B)*C to postfix: AB+C*. Evaluate 5 2 - 4 *: push 5,2; subtraction gives 3; push 4; multiplication gives 12. For 8 2 /, the result is 4, not 0.25. Processing n tokens takes O(n) time and O(n) worst-case auxiliary space.",
+        "kind": "text"
+      },
+      {
+        "heading": "Exam-style questions and answers",
+        "body": "What is underflow? Popping an empty stack. Why use parentheses in infix conversion? To override precedence. What happens if two values remain at the end? The postfix expression is malformed.",
+        "kind": "text"
+      }
+    ]
+  },
+  {
+    "id": "dsa-queue-detail",
+    "title": "Linear and circular queues",
+    "branch": "Computer",
+    "semester": 3,
+    "level": "Engineering",
+    "description": "Detailed original revision guide with solved examples and exam-style questions; not an authenticated past paper.",
+    "sections": [
+      {
+        "heading": "Theory and key concepts",
+        "body": "A queue follows first-in-first-out order. A linear array queue may waste freed slots when its rear reaches the end. A circular queue reuses space by modular arithmetic. With capacity C, front f and count n, the next insertion index is (f+n)%C. Empty when n=0; full when n=C.",
+        "kind": "text"
+      },
+      {
+        "heading": "Solved example / numerical",
+        "body": "Capacity 5, front=3, count=2, occupied indices 3 and 4. Enqueue 30 at (3+2)%5=0. Dequeue the oldest item: front becomes 4, count returns to 2. Both operations are O(1).",
+        "kind": "text"
+      },
+      {
+        "heading": "Exam-style questions and answers",
+        "body": "What is false overflow? A linear queue cannot append despite free earlier slots. How does count distinguish full from empty? Both may otherwise have identical front/rear values.",
+        "kind": "text"
+      }
+    ]
+  },
+  {
+    "id": "dsa-linked-detail",
+    "title": "Linked lists and pointer tracing",
+    "branch": "Computer",
+    "semester": 3,
+    "level": "Engineering",
+    "description": "Detailed original revision guide with solved examples and exam-style questions; not an authenticated past paper.",
+    "sections": [
+      {
+        "heading": "Theory and key concepts",
+        "body": "A singly linked node contains data and a next pointer. The head points to the first node or NULL. To insert after node p, set new->next=p->next before p->next=new. For deletion, unlink the target, then free it. A doubly linked list also stores previous pointers and requires consistent updates in both directions.",
+        "kind": "text"
+      },
+      {
+        "heading": "Solved example / numerical",
+        "body": "Starting with 10 -> 20 -> 30, insert 25 after 20 by linking 25 to 30 and 20 to 25. Delete 20 by changing 10's next to 25, then release 20. Searching for a value costs O(n); insertion after a known node costs O(1).",
+        "kind": "text"
+      },
+      {
+        "heading": "Exam-style questions and answers",
+        "body": "Why retain a temporary pointer when deleting? To preserve the node address for freeing. What is a dangling pointer? A pointer referencing storage whose lifetime ended. Why avoid dereferencing NULL? It is not a valid object address.",
+        "kind": "text"
+      }
+    ]
+  },
+  {
+    "id": "dsa-tree-traversal",
+    "title": "Tree traversals and binary search trees",
+    "branch": "Computer",
+    "semester": 3,
+    "level": "Engineering",
+    "description": "Detailed original revision guide with solved examples and exam-style questions; not an authenticated past paper.",
+    "sections": [
+      {
+        "heading": "Theory and key concepts",
+        "body": "A tree is a connected acyclic graph. A rooted binary tree has at most two children per node. Preorder visits root,left,right; inorder visits left,root,right; postorder visits left,right,root. Level order uses a queue. In a BST with distinct keys, left subtree keys are smaller and right subtree keys larger.",
+        "kind": "text"
+      },
+      {
+        "heading": "Solved example / numerical",
+        "body": "Insert 50,30,70,20,40,60,80. Preorder: 50,30,20,40,70,60,80. Inorder: 20,30,40,50,60,70,80. Postorder: 20,40,30,60,80,70,50. Searching for 60 follows 50,70,60. Each traversal takes O(n); search O(h) for height h.",
+        "kind": "text"
+      },
+      {
+        "heading": "Exam-style questions and answers",
+        "body": "Why is inorder sorted in a BST? The ordering invariant holds recursively. What are the deletion cases? Leaf, one child, two children. A two-child node may be replaced by its inorder successor and that successor removed.",
+        "kind": "text"
+      }
+    ]
+  },
+  {
+    "id": "dsa-sort-comparison",
+    "title": "Sorting algorithms comparison",
+    "branch": "Computer",
+    "semester": 3,
+    "level": "Engineering",
+    "description": "Detailed original revision guide with solved examples and exam-style questions; not an authenticated past paper.",
+    "sections": [
+      {
+        "heading": "Theory and key concepts",
+        "body": "Bubble sort swaps adjacent out-of-order items; selection sort selects a minimum each pass; insertion sort inserts a key into a sorted prefix. Their typical worst-case time is O(n^2). Merge sort divides then merges in O(n log n), usually with O(n) extra array space. Quicksort partitions and recurses, averaging O(n log n) under suitable pivot assumptions but worst case O(n^2). Stability preserves relative order of equal keys.",
+        "kind": "text"
+      },
+      {
+        "heading": "Solved example / numerical",
+        "body": "Insertion sort on [7,3,5,2]: after key 3: [3,7,5,2]; key 5: [3,5,7,2]; key 2: [2,3,5,7]. Selection sort makes three nontrivial outer passes for four elements. Optimized bubble and insertion sort can run in O(n) on already sorted arrays.",
+        "kind": "text"
+      },
+      {
+        "heading": "Exam-style questions and answers",
+        "body": "Which sorting algorithm is naturally suitable for small nearly sorted arrays? Insertion sort. Why can quicksort degrade? Repeated highly unbalanced partitions. Is ordinary selection sort stable? Generally no.",
+        "kind": "text"
+      }
+    ]
+  },
+  {
+    "id": "dsa-graph-path",
+    "title": "Graph traversal and shortest paths",
+    "branch": "Computer",
+    "semester": 3,
+    "level": "Engineering",
+    "description": "Detailed original revision guide with solved examples and exam-style questions; not an authenticated past paper.",
+    "sections": [
+      {
+        "heading": "Theory and key concepts",
+        "body": "A graph consists of vertices and edges. BFS uses a queue and finds minimum edge-count paths in an unweighted graph; DFS uses a stack or recursion. With adjacency lists both take O(V+E). Dijkstra computes shortest weighted paths when all weights are nonnegative by repeatedly settling the smallest tentative distance and relaxing outgoing edges.",
+        "kind": "text"
+      },
+      {
+        "heading": "Solved example / numerical",
+        "body": "Edges A-B=4, A-C=1, C-B=2, B-D=1, C-D=5. From A: initially B=4,C=1; settle C and update B=3,D=6; settle B and update D=4; settle D. Shortest A-D route A-C-B-D has weight 4.",
+        "kind": "text"
+      },
+      {
+        "heading": "Exam-style questions and answers",
+        "body": "Why not use BFS for arbitrary weighted edges? Minimum edge count may not minimize cost. Why is a visited set needed? To avoid repeated visits and cycles. Which algorithm handles negative edge weights without reachable negative cycles? Bellman-Ford.",
+        "kind": "text"
+      }
+    ]
+  },
+  {
+    "id": "cg-raster-detail",
+    "title": "Raster display and coordinate systems",
+    "branch": "Computer",
+    "semester": 3,
+    "level": "Engineering",
+    "description": "Detailed original revision guide with solved examples and exam-style questions; not an authenticated past paper.",
+    "sections": [
+      {
+        "heading": "Theory and key concepts",
+        "body": "Raster displays represent images as a grid of pixels. Resolution gives pixel dimensions; color depth is bits used per pixel. A framebuffer stores pixel values. In common screen coordinates x increases right and y increases downward, unlike the usual Cartesian y direction.",
+        "kind": "text"
+      },
+      {
+        "heading": "Solved example / numerical",
+        "body": "A 1920 by 1080 image with 24 bits per pixel requires 1920*1080*3=6,220,800 bytes for uncompressed RGB data, ignoring padding and metadata. This is about 5.93 MiB.",
+        "kind": "text"
+      },
+      {
+        "heading": "Exam-style questions and answers",
+        "body": "Differentiate raster and vector graphics. Raster stores samples; vector stores geometric descriptions. Define refresh rate: display updates per second. Define aliasing: artifacts from inadequate sampling of detail.",
+        "kind": "text"
+      }
+    ]
+  },
+  {
+    "id": "cg-dda-detail",
+    "title": "DDA line drawing with numerical example",
+    "branch": "Computer",
+    "semester": 3,
+    "level": "Engineering",
+    "description": "Detailed original revision guide with solved examples and exam-style questions; not an authenticated past paper.",
+    "sections": [
+      {
+        "heading": "Theory and key concepts",
+        "body": "Digital Differential Analyzer uses increments dx/steps and dy/steps, where steps=max(abs(dx),abs(dy)). Starting at the first endpoint, plot rounded coordinates for steps+1 samples. If steps=0, plot a single point. Floating-point arithmetic and rounding are characteristic of DDA.",
+        "kind": "text"
+      },
+      {
+        "heading": "Solved example / numerical",
+        "body": "Draw (2,2) to (7,5): dx=5,dy=3,steps=5,xinc=1,yinc=.6. Unrounded y values: 2,2.6,3.2,3.8,4.4,5. Rounded pixels: (2,2),(3,3),(4,3),(5,4),(6,4),(7,5).",
+        "kind": "text"
+      },
+      {
+        "heading": "Exam-style questions and answers",
+        "body": "Why choose maximum coordinate difference? It limits each increment magnitude to one. What is the time complexity? O(max(abs(dx),abs(dy))+1). How to handle a vertical line? x increment is zero.",
+        "kind": "text"
+      }
+    ]
+  },
+  {
+    "id": "cg-bresenham-detail",
+    "title": "Bresenham line algorithm",
+    "branch": "Computer",
+    "semester": 3,
+    "level": "Engineering",
+    "description": "Detailed original revision guide with solved examples and exam-style questions; not an authenticated past paper.",
+    "sections": [
+      {
+        "heading": "Theory and key concepts",
+        "body": "For a line with 0<=dy<=dx and increasing x, initialize p=2dy-dx. At each step increment x; if p>=0 also increment y and add 2dy-2dx to p, otherwise add 2dy. Other octants need appropriate coordinate swapping and direction handling.",
+        "kind": "text"
+      },
+      {
+        "heading": "Solved example / numerical",
+        "body": "From (0,0) to (5,3), initial p=1. Plot (0,0); p>=0 gives (1,1),p=-3; then (2,1),p=3; (3,2),p=-1; (4,2),p=5; (5,3). This tie rule uses diagonal step when p=0.",
+        "kind": "text"
+      },
+      {
+        "heading": "Exam-style questions and answers",
+        "body": "Why is Bresenham efficient? It uses incremental integer arithmetic. Compare DDA: DDA generally uses fractional increments and rounding. What happens for steep slopes? Interchange the major and minor axes or use an all-octant formulation.",
+        "kind": "text"
+      }
+    ]
+  },
+  {
+    "id": "cg-transform-detail",
+    "title": "2D homogeneous transformations",
+    "branch": "Computer",
+    "semester": 3,
+    "level": "Engineering",
+    "description": "Detailed original revision guide with solved examples and exam-style questions; not an authenticated past paper.",
+    "sections": [
+      {
+        "heading": "Theory and key concepts",
+        "body": "Using column vectors [x,y,1]^T, translation adds tx,ty; scaling multiplies x and y by sx,sy; counterclockwise rotation about origin maps x'=x cos(theta)-y sin(theta), y'=x sin(theta)+y cos(theta). To rotate about point c, translate by -c, rotate, then translate by +c.",
+        "kind": "text"
+      },
+      {
+        "heading": "Solved example / numerical",
+        "body": "Point (2,3), scale by (2,1) to (4,3), then translate by (5,-1) to (9,2). If translation occurs first, (7,2) scales to (14,2). Rotate (3,4) by 90 degrees CCW to (-4,3).",
+        "kind": "text"
+      },
+      {
+        "heading": "Exam-style questions and answers",
+        "body": "Why use homogeneous coordinates? Translation and other affine transforms can be composed as matrix multiplication. Is composition commutative? Generally no. What is reflection across x-axis? (x,-y).",
+        "kind": "text"
+      }
+    ]
+  },
+  {
+    "id": "cg-clipping-detail",
+    "title": "Cohen-Sutherland line clipping",
+    "branch": "Computer",
+    "semester": 3,
+    "level": "Engineering",
+    "description": "Detailed original revision guide with solved examples and exam-style questions; not an authenticated past paper.",
+    "sections": [
+      {
+        "heading": "Theory and key concepts",
+        "body": "Assign each endpoint a four-bit outcode indicating left, right, below or above the clipping window. If both codes are zero accept; if bitwise AND is nonzero reject; otherwise intersect an outside endpoint with a relevant window boundary, update its code, and repeat.",
+        "kind": "text"
+      },
+      {
+        "heading": "Solved example / numerical",
+        "body": "Window x in [0,10], y in [0,8]. Line (-2,4) to (12,4) is horizontal. Clip the left endpoint to (0,4) and right to (10,4). Both codes then zero. A line entirely to the left has common left bit and is rejected.",
+        "kind": "text"
+      },
+      {
+        "heading": "Exam-style questions and answers",
+        "body": "Differentiate clipping and window-to-viewport mapping. Clipping removes invisible parts; mapping transforms retained coordinates. What if both endpoints are outside? The line can still intersect the window.",
+        "kind": "text"
+      }
+    ]
+  },
+  {
+    "id": "ooad-usecase-detail",
+    "title": "Use-case modeling and scenarios",
+    "branch": "Computer",
+    "semester": 3,
+    "level": "Engineering",
+    "description": "Detailed original revision guide with solved examples and exam-style questions; not an authenticated past paper.",
+    "sections": [
+      {
+        "heading": "Theory and key concepts",
+        "body": "A use case describes an actor's goal and observable system behavior. Include primary actor, preconditions, trigger, success scenario, alternate flows and postconditions. Include relationships factor required common behavior; extend relationships add conditional behavior at extension points; neither represents arbitrary chronological order.",
+        "kind": "text"
+      },
+      {
+        "heading": "Solved example / numerical",
+        "body": "Library borrow use case: Member requests a copy; system validates membership and availability; creates Loan with due date; marks copy on loan; confirms. Alternative: if copy unavailable, reject or offer reservation. Postcondition on success: one active loan recorded.",
+        "kind": "text"
+      },
+      {
+        "heading": "Exam-style questions and answers",
+        "body": "What is an actor? An external role interacting with the system. Is a database always an actor? No, internal implementation is not an external role. What is a precondition? A state assumed true before execution.",
+        "kind": "text"
+      }
+    ]
+  },
+  {
+    "id": "ooad-domain-detail",
+    "title": "Domain modeling and conceptual classes",
+    "branch": "Computer",
+    "semester": 3,
+    "level": "Engineering",
+    "description": "Detailed original revision guide with solved examples and exam-style questions; not an authenticated past paper.",
+    "sections": [
+      {
+        "heading": "Theory and key concepts",
+        "body": "Domain models represent real-world concepts, attributes and associations, not implementation screens or database tables by default. Identify candidate nouns, remove duplicates and irrelevant concepts, and distinguish values from objects with identity. Add multiplicity based on domain rules.",
+        "kind": "text"
+      },
+      {
+        "heading": "Solved example / numerical",
+        "body": "For a library: BookTitle describes ISBN and title; BookCopy has copy ID and availability; Member has member ID; Loan records dates. One BookTitle has multiple copies. One Loan refers to one Member and one Copy. A copy may have many historical loans but at most one active loan under the stated rule.",
+        "kind": "text"
+      },
+      {
+        "heading": "Exam-style questions and answers",
+        "body": "Why distinguish BookTitle and BookCopy? Multiple physical copies share a title but have independent circulation status. Is a search button a conceptual class? Normally not. What is multiplicity? The allowed count of related instances.",
+        "kind": "text"
+      }
+    ]
+  },
+  {
+    "id": "ooad-ssd-detail",
+    "title": "System sequence diagrams and contracts",
+    "branch": "Computer",
+    "semester": 3,
+    "level": "Engineering",
+    "description": "Detailed original revision guide with solved examples and exam-style questions; not an authenticated past paper.",
+    "sections": [
+      {
+        "heading": "Theory and key concepts",
+        "body": "A system sequence diagram treats the system as a black box and records actor-to-system events and responses. An operation contract describes preconditions and postconditions, including object creation, attribute changes and association changes, rather than internal algorithm steps.",
+        "kind": "text"
+      },
+      {
+        "heading": "Solved example / numerical",
+        "body": "Operation borrow(memberId,copyId): preconditions member and copy exist, member eligible, copy available. Success postconditions: Loan created, associated with member and copy, due date assigned, copy status changed to on loan. Alternative failure must leave circulation state unchanged.",
+        "kind": "text"
+      },
+      {
+        "heading": "Exam-style questions and answers",
+        "body": "How is SSD different from a design sequence diagram? The latter shows collaborating internal objects. Why write postconditions? They specify observable state changes independently of implementation.",
+        "kind": "text"
+      }
+    ]
+  },
+  {
+    "id": "electronics-diode-detail",
+    "title": "PN junction and diode circuits",
+    "branch": "Electronics",
+    "semester": 3,
+    "level": "Engineering",
+    "description": "Detailed original revision guide with solved examples and exam-style questions; not an authenticated past paper.",
+    "sections": [
+      {
+        "heading": "Theory and key concepts",
+        "body": "A PN junction forms a depletion region and built-in electric field. Forward bias reduces the barrier and increases current; reverse bias widens depletion and allows small leakage until breakdown. A constant forward-drop approximation is useful for simple circuits, but actual voltage depends on current and temperature.",
+        "kind": "text"
+      },
+      {
+        "heading": "Solved example / numerical",
+        "body": "A 9 V source with a silicon diode modeled at .7 V and a 1 kohm series resistor gives I=(9-.7)/1000=8.3 mA. Resistor power is I^2 R=68.9 mW. The assumed diode dissipates about 5.81 mW.",
+        "kind": "text"
+      },
+      {
+        "heading": "Exam-style questions and answers",
+        "body": "Why is a series resistor used? To limit current. Does every silicon diode have exactly .7 V forward drop? No. What happens at reverse breakdown? Current can rise sharply; safe operation depends on device type and current limiting.",
+        "kind": "text"
+      }
+    ]
+  },
+  {
+    "id": "electronics-rectifier-detail",
+    "title": "Rectifiers and smoothing filters",
+    "branch": "Electronics",
+    "semester": 3,
+    "level": "Engineering",
+    "description": "Detailed original revision guide with solved examples and exam-style questions; not an authenticated past paper.",
+    "sections": [
+      {
+        "heading": "Theory and key concepts",
+        "body": "An ideal half-wave rectifier conducts one half-cycle; a full-wave rectifier uses both. For sinusoidal peak Vm and ideal resistive load, half-wave DC average Vm/pi; full-wave DC average 2Vm/pi. Full-wave ripple frequency is twice input frequency. A reservoir capacitor charges near peaks and discharges into load between peaks.",
+        "kind": "text"
+      },
+      {
+        "heading": "Solved example / numerical",
+        "body": "For Vm=12 V, half-wave average 3.82 V and full-wave average 7.64 V. For 50 Hz full-wave input, ripple frequency is 100 Hz. Approximate capacitor ripple with small ripple and nearly constant 0.05 A load, C=1000 uF: delta V=I/(fC)=.5 V.",
+        "kind": "text"
+      },
+      {
+        "heading": "Exam-style questions and answers",
+        "body": "Why does full-wave rectification have less time between peaks? Both half cycles supply current. What is PIV? Peak inverse voltage the diode must withstand; required rating depends on topology.",
+        "kind": "text"
+      }
+    ]
+  },
+  {
+    "id": "electronics-bjt-detail",
+    "title": "BJT configurations and current gains",
+    "branch": "Electronics",
+    "semester": 3,
+    "level": "Engineering",
+    "description": "Detailed original revision guide with solved examples and exam-style questions; not an authenticated past paper.",
+    "sections": [
+      {
+        "heading": "Theory and key concepts",
+        "body": "A bipolar junction transistor has emitter, base and collector. In forward active operation, base-emitter junction is forward biased and base-collector reverse biased. IE=IC+IB, beta=IC/IB, alpha=IC/IE=beta/(beta+1). Common emitter provides useful voltage and current gain and often inverts the signal.",
+        "kind": "text"
+      },
+      {
+        "heading": "Solved example / numerical",
+        "body": "For beta=120 and IB=25 uA, IC=3 mA and IE=3.025 mA. Alpha=120/121=.9917. If VCC=10 V and RC=2 kohm, estimated collector voltage is 10-6=4 V; verify active-region bias before using this result.",
+        "kind": "text"
+      },
+      {
+        "heading": "Exam-style questions and answers",
+        "body": "What is cutoff? Very little collector current in an idealized model. What is saturation? Both junctions forward biased; active-region beta relation is no longer reliable. Why bias a transistor? To establish a suitable operating point.",
+        "kind": "text"
+      }
+    ]
+  },
+  {
+    "id": "electronics-fet-detail",
+    "title": "JFET and MOSFET fundamentals",
+    "branch": "Electronics",
+    "semester": 3,
+    "level": "Engineering",
+    "description": "Detailed original revision guide with solved examples and exam-style questions; not an authenticated past paper.",
+    "sections": [
+      {
+        "heading": "Theory and key concepts",
+        "body": "A field-effect transistor controls channel conduction by an electric field. A JFET commonly uses a reverse-biased gate junction; a MOSFET uses an insulated gate. Enhancement MOSFET channel conduction depends on gate-source voltage, threshold and operating region. Gate DC current is typically small, but charging gate capacitance requires current during switching.",
+        "kind": "text"
+      },
+      {
+        "heading": "Solved example / numerical",
+        "body": "If an on-state MOSFET has RDS(on)=.1 ohm and current 2 A under the specified gate drive and temperature, conduction loss I^2R=.4 W. This excludes switching losses.",
+        "kind": "text"
+      },
+      {
+        "heading": "Exam-style questions and answers",
+        "body": "Why is threshold voltage not a guarantee of low on-resistance? It is specified at a small test current. What is input impedance? The effective opposition to input signal current. Compare BJT and FET control mechanisms.",
+        "kind": "text"
+      }
+    ]
+  },
+  {
+    "id": "electronics-amplifier-detail",
+    "title": "Common emitter amplifier small-signal gain",
+    "branch": "Electronics",
+    "semester": 3,
+    "level": "Engineering",
+    "description": "Detailed original revision guide with solved examples and exam-style questions; not an authenticated past paper.",
+    "sections": [
+      {
+        "heading": "Theory and key concepts",
+        "body": "A biased common-emitter circuit amplifies small variations around a DC operating point. The approximate intrinsic emitter resistance at room temperature is re=26 mV/IE. With emitter AC bypassed and negligible transistor output resistance, voltage gain from base to collector is approximately -(RC parallel RL)/re. Actual gain depends on source loading and transistor parameters.",
+        "kind": "text"
+      },
+      {
+        "heading": "Solved example / numerical",
+        "body": "If IE=1 mA, re approximately 26 ohms. With RC=2 kohm and RL=2 kohm, effective collector resistance is 1 kohm. Approximate gain=-1000/26=-38.5. A 5 mV small input variation gives about -0.192 V output variation under assumptions.",
+        "kind": "text"
+      },
+      {
+        "heading": "Exam-style questions and answers",
+        "body": "Why is output inverted? Higher base current raises collector current and increases the drop across RC, reducing collector voltage. Why use emitter degeneration? To improve linearity and bias stability at the cost of gain.",
+        "kind": "text"
+      }
+    ]
+  },
+  {
+    "id": "math3-ode-detail",
+    "title": "First-order linear differential equations",
+    "branch": "Mathematics",
+    "semester": 3,
+    "level": "Engineering",
+    "description": "Detailed original revision guide with solved examples and exam-style questions; not an authenticated past paper.",
+    "sections": [
+      {
+        "heading": "Theory and key concepts",
+        "body": "A first-order linear ODE has form dy/dx+P(x)y=Q(x). The integrating factor is exp(integral P dx). Multiplying by it makes the left side the derivative of IF*y. Integrate both sides and solve for y; use initial conditions to determine constants.",
+        "kind": "text"
+      },
+      {
+        "heading": "Solved example / numerical",
+        "body": "Solve y'+2y=6, y(0)=1. IF=e^(2x). Then (e^(2x)y)'=6e^(2x). Integrate: e^(2x)y=3e^(2x)+C. Thus y=3+Ce^(-2x). Initial condition gives C=-2, so y=3-2e^(-2x).",
+        "kind": "text"
+      },
+      {
+        "heading": "Exam-style questions and answers",
+        "body": "What distinguishes linear from nonlinear ODEs? y and derivatives appear only linearly with coefficients depending on the independent variable. Verify by substitution: derivative 4e^(-2x), plus 2y yields 6.",
+        "kind": "text"
+      }
+    ]
+  },
+  {
+    "id": "math3-laplace-detail",
+    "title": "Laplace transforms and initial value problems",
+    "branch": "Mathematics",
+    "semester": 3,
+    "level": "Engineering",
+    "description": "Detailed original revision guide with solved examples and exam-style questions; not an authenticated past paper.",
+    "sections": [
+      {
+        "heading": "Theory and key concepts",
+        "body": "The Laplace transform is integral from 0 to infinity of e^(-st)f(t) dt when it converges. L{1}=1/s; L{e^(at)}=1/(s-a); L{f'}=sF(s)-f(0). Transforming differential equations can turn them into algebraic equations.",
+        "kind": "text"
+      },
+      {
+        "heading": "Solved example / numerical",
+        "body": "Solve y'+2y=0, y(0)=5. Transform: sY-5+2Y=0; Y=5/(s+2). Invert to y=5e^(-2t). For L{t}, integration gives 1/s^2 for Re(s)>0.",
+        "kind": "text"
+      },
+      {
+        "heading": "Exam-style questions and answers",
+        "body": "Why use the transform? It incorporates initial conditions and simplifies many linear systems. What is inverse Laplace transform? Recovery of a time-domain function from its transform.",
+        "kind": "text"
+      }
+    ]
+  },
+  {
+    "id": "math3-numerical-detail",
+    "title": "Newton-Raphson numerical method",
+    "branch": "Mathematics",
+    "semester": 3,
+    "level": "Engineering",
+    "description": "Detailed original revision guide with solved examples and exam-style questions; not an authenticated past paper.",
+    "sections": [
+      {
+        "heading": "Theory and key concepts",
+        "body": "Newton-Raphson approximates a root of f(x)=0 by x_next=x-f(x)/f'(x). It requires a nonzero derivative at iterates and a suitable starting guess; near a simple root convergence can be quadratic.",
+        "kind": "text"
+      },
+      {
+        "heading": "Solved example / numerical",
+        "body": "Find sqrt(2) using f=x^2-2, x0=1.5. x1=1.5-(2.25-2)/3=1.4166667. x2=(1.4166667+2/1.4166667)/2 approximately 1.4142157. Compare residual |x^2-2| and successive changes to a tolerance.",
+        "kind": "text"
+      },
+      {
+        "heading": "Exam-style questions and answers",
+        "body": "Why may Newton fail? Zero derivative, poor initial guess or divergence. Compare bisection: bisection maintains a sign-changing bracket for a continuous function and converges reliably under its assumptions, but usually more slowly.",
+        "kind": "text"
+      }
+    ]
+  },
+  {
+    "id": "project1-testing-detail",
+    "title": "Project I implementation and testing",
+    "branch": "Computer",
+    "semester": 3,
+    "level": "Engineering",
+    "description": "Detailed original revision guide with solved examples and exam-style questions; not an authenticated past paper.",
+    "sections": [
+      {
+        "heading": "Theory and key concepts",
+        "body": "A small software project should start with scope and acceptance criteria. Separate domain logic from input/output and persistence where practical. Validate input, document file format, handle failures, and record test cases with actual results. A console project can demonstrate strong engineering even without a GUI.",
+        "kind": "text"
+      },
+      {
+        "heading": "Solved example / numerical",
+        "body": "For a library loan feature, test valid member and available copy, nonexistent member, unavailable copy, duplicate active loan and persistence after restart. A sample test: copy C01 available, member M01 eligible, borrow succeeds, copy unavailable and loan record exists.",
+        "kind": "text"
+      },
+      {
+        "heading": "Exam-style questions and answers",
+        "body": "What is a regression test? A test designed to detect broken previously working behavior. What is a limitation? A known boundary of the implementation. Why avoid fabricating results? It misrepresents the verification performed.",
+        "kind": "text"
+      }
+    ]
+  },
+  {
+    "id": "sociology-engineering-detail",
+    "title": "Engineering, society and technology",
+    "branch": "Management",
+    "semester": 3,
+    "level": "Engineering",
+    "description": "Detailed original revision guide with solved examples and exam-style questions; not an authenticated past paper.",
+    "sections": [
+      {
+        "heading": "Theory and key concepts",
+        "body": "Society consists of interacting people, groups and institutions. Culture includes learned beliefs, values and practices. Socialization transmits norms and roles. Technology can change work, communication and access to services, but benefits and risks may be distributed unequally.",
+        "kind": "text"
+      },
+      {
+        "heading": "Solved example / numerical",
+        "body": "For a digital college registration system, evaluate affordability of internet access, disability accessibility, language barriers and privacy. A paper or assisted alternative can reduce exclusion of students who cannot use the digital service.",
+        "kind": "text"
+      },
+      {
+        "heading": "Exam-style questions and answers",
+        "body": "Differentiate culture and society: culture concerns shared meanings and practices; society concerns organized social relationships. Why conduct stakeholder consultation? To understand affected groups and improve decisions. Does correlation establish causation? No.",
+        "kind": "text"
+      }
+    ]
   }
 ];
 const QUESTIONS = [
