@@ -14,7 +14,7 @@ SOURCES = [
  ("Nepal Engineering Council", "https://nec.gov.np/notices"),
 ]
 PATTERN = re.compile(r"notice|announcement|vacanc|recruit|exam|routine|result|advertis|admission|shortlist|interview|syllabus|सूचना|सुचना|विज्ञापन|नतिजा|परीक्षा|पदपूर्ति", re.I)
-GENERIC = re.compile(r"^(notice[s]?|announcement[s]?|exam|result[s]?|vacanc(y|ies)|read more|view|download|view / download|view all notices|all notices|थप हेर्नुहोस्|सूचना|विज्ञापन)$", re.I)
+GENERIC = re.compile(r"^(notice[s]?|announcement[s]?|exam|exams schedule|exam schedule|exam routine notice|exam-center notice|exam-form notice|exam-registration notice|result[s]?|vacanc(y|ies)|read more|view|download|view / download|view all notices|all notices|थप हेर्नुहोस्|सूचना|विज्ञापन)$", re.I)
 class Links(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -38,6 +38,18 @@ class Links(HTMLParser):
             self.row=None; self.rowlinks=[]
 def domain(url):
     return (urlsplit(url).hostname or "").lower().removeprefix("www.")
+def extract(name, base, resolved, parser):
+    found={}
+    for href,title in parser.links:
+        if not href or href.startswith("#"): continue
+        url=urljoin(resolved,href).split("#")[0]
+        u=urlsplit(url)
+        if u.scheme!="https" or domain(url)!=domain(base) or url.rstrip("/")==base.rstrip("/"): continue
+        if u.path.rstrip("/") in ("", "/notices", "/notices-announcements", "/category/notice-advertisement", "/exam-schedule-new") or u.path.startswith("/notice_new/"): continue
+        if not 12<=len(title)<=350 or GENERIC.fullmatch(title) or not PATTERN.search(title): continue
+        found[url]={"title":title,"source":name,"url":url,"stale":False}
+    return list(found.values())[:18]
+
 def collect_once(name, base):
     req=Request(base,headers={"User-Agent":"StudySewaNepalNoticeDirectory/1.0 (public notice links; daily check)"})
     with urlopen(req,timeout=20) as res:
@@ -46,16 +58,7 @@ def collect_once(name, base):
         if len(raw)>2_000_000: raise ValueError("Page too large")
         parser=Links(); parser.feed(raw.decode(res.headers.get_content_charset() or "utf-8", errors="replace"))
         resolved=res.geturl()
-    found={}
-    for href,title in parser.links:
-        if not 12<=len(title)<=240 or GENERIC.fullmatch(title) or not PATTERN.search(title): continue
-        url=urljoin(resolved,href).split("#")[0]
-        u=urlsplit(url)
-        if u.scheme!="https" or domain(url)!=domain(base) or url.rstrip("/")==base.rstrip("/"): continue
-        if u.path.rstrip("/") in ("", "/notices", "/notices-announcements", "/category/notice-advertisement"): continue
-        if not href or href.startswith("#"): continue
-        found[url]={"title":title,"source":name,"url":url,"stale":False}
-    return list(found.values())[:18]
+    return extract(name, base, resolved, parser)
 def collect(name, base):
     for attempt in range(2):
         try:
@@ -79,7 +82,7 @@ def main():
             items.extend(rows); states.append({"source":name,"url":base,"status":"collected","count":len(rows)})
         except Exception as exc:
             print(name, str(exc)[:250])
-            items.extend(dict(x,stale=True) for x in old if x.get("source")==name and not GENERIC.fullmatch(x.get("title","")))
+            items.extend(dict(x,stale=True) for x in old if x.get("source")==name and not GENERIC.fullmatch(x.get("title","")) and x.get("url","").rstrip("/")!= "https://www.puexam.edu.np/exam-schedule-new")
             states.append({"source":name,"url":base,"status":"unavailable or no matching links","detail":str(exc)[:180]})
         time.sleep(2)
     ok=sum(s["status"]=="collected" for s in states)
