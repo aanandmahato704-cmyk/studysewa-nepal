@@ -8,25 +8,33 @@ from urllib.request import Request, urlopen
 
 SOURCES = [
  ("Purbanchal University Faculty of Engineering", "https://pufoe.edu.np/notices-announcements/"),
- ("Purbanchal University Examination Office", "https://puexam.edu.np/index.php/exam-notice"),
+ ("Purbanchal University Examination Office", "https://www.puexam.edu.np/notice_new/all-notice/"+str(datetime.now(timezone.utc).year)+"?off=0"),
  ("Public Service Commission", "https://psc.gov.np/category/notice-advertisement"),
- ("Nepal Engineering Council", "https://www.nec.gov.np/"),
+ ("Nepal Engineering Council", "https://nec.gov.np/notices"),
 ]
-PATTERN = re.compile(r"notice|announcement|vacanc|recruit|exam|routine|result|advertis|सूचना|विज्ञापन|नतिजा|परीक्षा|पदपूर्ति", re.I)
-GENERIC = re.compile(r"^(notice[s]?|announcement[s]?|exam|result[s]?|vacanc(y|ies)|read more|view|download|view / download|सूचना|विज्ञापन)$", re.I)
+PATTERN = re.compile(r"notice|announcement|vacanc|recruit|exam|routine|result|advertis|सूचना|सुचना|विज्ञापन|नतिजा|परीक्षा|पदपूर्ति", re.I)
+GENERIC = re.compile(r"^(notice[s]?|announcement[s]?|exam|result[s]?|vacanc(y|ies)|read more|view|download|view / download|view all notices|all notices|थप हेर्नुहोस्|सूचना|विज्ञापन)$", re.I)
 class Links(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.links=[]; self.href=None; self.parts=[]
+        self.links=[]; self.href=None; self.parts=[]; self.row=None; self.rowlinks=[]
     def handle_starttag(self, tag, attrs):
+        if tag == "tr": self.row=[]; self.rowlinks=[]
         if tag == "a":
             self.href=dict(attrs).get("href"); self.parts=[]
     def handle_data(self, data):
         if self.href is not None: self.parts.append(data)
+        if self.row is not None: self.row.append(data)
     def handle_endtag(self, tag):
         if tag=="a" and self.href is not None:
             self.links.append((self.href, " ".join(" ".join(self.parts).split())))
+            if self.row is not None: self.rowlinks.append(self.href)
             self.href=None; self.parts=[]
+        if tag=="tr" and self.row is not None:
+            title=" ".join(" ".join(self.row).split())
+            for href in self.rowlinks:
+                self.links.append((href,title))
+            self.row=None; self.rowlinks=[]
 def domain(url):
     return (urlsplit(url).hostname or "").lower().removeprefix("www.")
 def collect(name, base):
@@ -43,6 +51,8 @@ def collect(name, base):
         url=urljoin(resolved,href).split("#")[0]
         u=urlsplit(url)
         if u.scheme!="https" or domain(url)!=domain(base) or url.rstrip("/")==base.rstrip("/"): continue
+        if u.path.rstrip("/") in ("", "/notices", "/notices-announcements", "/category/notice-advertisement"): continue
+        if not href or href.startswith("#"): continue
         found[url]={"title":title,"source":name,"url":url,"stale":False}
     return list(found.values())[:18]
 def main():
@@ -57,7 +67,7 @@ def main():
             items.extend(rows); states.append({"source":name,"status":"collected","count":len(rows)})
         except Exception as exc:
             print(name, str(exc)[:250])
-            items.extend(dict(x,stale=True) for x in old if x.get("source")==name)
+            items.extend(dict(x,stale=True) for x in old if x.get("source")==name and not GENERIC.fullmatch(x.get("title","")))
             states.append({"source":name,"status":"unavailable or no matching links"})
         time.sleep(2)
     ok=sum(s["status"]=="collected" for s in states)
