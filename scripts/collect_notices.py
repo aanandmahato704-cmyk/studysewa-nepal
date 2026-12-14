@@ -9,7 +9,7 @@ from urllib.request import Request, urlopen
 
 SOURCES = [
  ("Purbanchal University Faculty of Engineering", "https://pufoe.edu.np/notices-announcements/"),
- ("Purbanchal University Examination Office", "https://www.puexam.edu.np/notice_new/all-notice/"+str(datetime.now(timezone.utc).year)+"?off=0"),
+ ("Purbanchal University Examination Office", "https://www.puexam.edu.np/index.php/general-notice"),
  ("Public Service Commission", "https://psc.gov.np/category/notice-advertisement"),
  ("Nepal Engineering Council", "https://nec.gov.np/notices"),
 ]
@@ -45,7 +45,7 @@ def extract(name, base, resolved, parser):
         url=urljoin(resolved,href).split("#")[0]
         u=urlsplit(url)
         if u.scheme!="https" or domain(url)!=domain(base) or url.rstrip("/")==base.rstrip("/"): continue
-        if u.path.rstrip("/") in ("", "/notices", "/notices-announcements", "/category/notice-advertisement", "/exam-schedule-new") or u.path.startswith("/notice_new/"): continue
+        if u.path.rstrip("/") in ("", "/notices", "/notices-announcements", "/category/notice-advertisement", "/exam-schedule-new", "/index.php/general-notice", "/index.php/exam-notice") or u.path.startswith("/notice_new/"): continue
         if not 12<=len(title)<=350 or GENERIC.fullmatch(title) or not PATTERN.search(title): continue
         found[url]={"title":title,"source":name,"url":url,"stale":False}
     return list(found.values())[:18]
