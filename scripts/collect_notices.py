@@ -1,5 +1,6 @@
 """Collect candidate notice links from official public boards, without guessing dates."""
 import json, re, time
+from urllib.error import URLError, HTTPError
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
@@ -12,7 +13,7 @@ SOURCES = [
  ("Public Service Commission", "https://psc.gov.np/category/notice-advertisement"),
  ("Nepal Engineering Council", "https://nec.gov.np/notices"),
 ]
-PATTERN = re.compile(r"notice|announcement|vacanc|recruit|exam|routine|result|advertis|सूचना|सुचना|विज्ञापन|नतिजा|परीक्षा|पदपूर्ति", re.I)
+PATTERN = re.compile(r"notice|announcement|vacanc|recruit|exam|routine|result|advertis|admission|shortlist|interview|syllabus|सूचना|सुचना|विज्ञापन|नतिजा|परीक्षा|पदपूर्ति", re.I)
 GENERIC = re.compile(r"^(notice[s]?|announcement[s]?|exam|result[s]?|vacanc(y|ies)|read more|view|download|view / download|view all notices|all notices|थप हेर्नुहोस्|सूचना|विज्ञापन)$", re.I)
 class Links(HTMLParser):
     def __init__(self):
@@ -37,7 +38,7 @@ class Links(HTMLParser):
             self.row=None; self.rowlinks=[]
 def domain(url):
     return (urlsplit(url).hostname or "").lower().removeprefix("www.")
-def collect(name, base):
+def collect_once(name, base):
     req=Request(base,headers={"User-Agent":"StudySewaNepalNoticeDirectory/1.0 (public notice links; daily check)"})
     with urlopen(req,timeout=20) as res:
         if domain(res.geturl()) != domain(base): raise ValueError("Unexpected redirect")
@@ -55,6 +56,17 @@ def collect(name, base):
         if not href or href.startswith("#"): continue
         found[url]={"title":title,"source":name,"url":url,"stale":False}
     return list(found.values())[:18]
+def collect(name, base):
+    for attempt in range(2):
+        try:
+            return collect_once(name, base)
+        except HTTPError as exc:
+            if exc.code not in (429, 500, 502, 503, 504) or attempt:
+                raise
+        except (URLError, TimeoutError):
+            if attempt:
+                raise
+        time.sleep(4)
 def main():
     path=Path("notices.json")
     try: old=json.loads(path.read_text(encoding="utf-8")).get("items",[])
@@ -64,13 +76,14 @@ def main():
         try:
             rows=collect(name,base)
             if not rows: raise ValueError("No matching notice titles; page layout may require manual review")
-            items.extend(rows); states.append({"source":name,"status":"collected","count":len(rows)})
+            items.extend(rows); states.append({"source":name,"url":base,"status":"collected","count":len(rows)})
         except Exception as exc:
             print(name, str(exc)[:250])
             items.extend(dict(x,stale=True) for x in old if x.get("source")==name and not GENERIC.fullmatch(x.get("title","")))
-            states.append({"source":name,"status":"unavailable or no matching links"})
+            states.append({"source":name,"url":base,"status":"unavailable or no matching links","detail":str(exc)[:180]})
         time.sleep(2)
     ok=sum(s["status"]=="collected" for s in states)
+    items=list({x["url"]:x for x in items}.values())
     output={"checked_at":datetime.now(timezone.utc).isoformat(),"status":f"{ok}/{len(SOURCES)} sources yielded candidate links; publication dates not verified","sources":states,"items":items}
     path.write_text(json.dumps(output,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 if __name__=="__main__": main()
