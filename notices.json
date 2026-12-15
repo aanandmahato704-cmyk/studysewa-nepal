@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-15T07:12:06.655420+00:00",
+  "checked_at": "2026-12-15T07:12:34.088318+00:00",
   "status": "0/4 sources yielded candidate links; publication dates not verified",
   "sources": [
     {
       "source": "Purbanchal University Faculty of Engineering",
       "url": "https://pufoe.edu.np/notices-announcements/",
       "status": "unavailable or no matching links",
-      "detail": "HTTP Error 403: Forbidden"
+      "detail": "No matching notice titles; page layout may require manual review"
     },
     {
       "source": "Purbanchal University Examination Office",
