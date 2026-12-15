@@ -18,17 +18,21 @@ GENERIC = re.compile(r"^(notice[s]?|announcement[s]?|exam|exams schedule|exam sc
 class Links(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.links=[]; self.href=None; self.parts=[]; self.row=None; self.rowlinks=[]
+        self.links=[]; self.href=None; self.parts=[]; self.row=None; self.rowlinks=[]; self.recent=[]
     def handle_starttag(self, tag, attrs):
         if tag == "tr": self.row=[]; self.rowlinks=[]
         if tag == "a":
             self.href=dict(attrs).get("href"); self.parts=[]
     def handle_data(self, data):
+        if data.strip() and self.href is None: self.recent.append(data.strip()); self.recent=self.recent[-6:]
         if self.href is not None: self.parts.append(data)
         if self.row is not None: self.row.append(data)
     def handle_endtag(self, tag):
         if tag=="a" and self.href is not None:
-            self.links.append((self.href, " ".join(" ".join(self.parts).split())))
+            title=" ".join(" ".join(self.parts).split())
+            if title.lower()=="view details" and re.search(r"/(?:general|exam)-notice/\d+/?$", self.href):
+                title=" ".join(" ".join(self.recent[-2:]).split())
+            self.links.append((self.href, title))
             if self.row is not None: self.rowlinks.append(self.href)
             self.href=None; self.parts=[]
         if tag=="tr" and self.row is not None:
@@ -47,7 +51,9 @@ def extract(name, base, resolved, parser):
         if u.scheme!="https" or domain(url)!=domain(base) or url.rstrip("/")==base.rstrip("/"): continue
         if u.path.rstrip("/") in ("", "/notices", "/notices-announcements", "/category/notice-advertisement", "/exam-schedule-new", "/index.php/general-notice", "/index.php/exam-notice") or u.path.startswith("/notice_new/"): continue
         if not 12<=len(title)<=350 or GENERIC.fullmatch(title) or not PATTERN.search(title): continue
-        found[url]={"title":title,"source":name,"url":url,"stale":False}
+        # Historical dates must not be presented as current announcements.
+        historical=bool(re.search(r"\b20(?:[01]\d|2[0-5]|7\d|8[01])[./-]\d{1,2}[./-]\d{1,2}\b", title))
+        found[url]={"title":title,"source":name,"url":url,"stale":historical}
     return list(found.values())[:18]
 
 def collect_once(name, base):
