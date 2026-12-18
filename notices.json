@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-17T08:47:19.444574+00:00",
+  "checked_at": "2026-12-18T08:43:04.685266+00:00",
   "status": "0/4 sources yielded candidate links; publication dates not verified",
   "sources": [
     {
       "source": "Purbanchal University Faculty of Engineering",
       "url": "https://pufoe.edu.np/notices-announcements/",
       "status": "unavailable or no matching links",
-      "detail": "No matching notice titles; page layout may require manual review"
+      "detail": "HTTP Error 401: Unauthorized"
     },
     {
       "source": "Purbanchal University Examination Office",
@@ -24,7 +24,7 @@
       "source": "Nepal Engineering Council",
       "url": "https://nec.gov.np/notices",
       "status": "unavailable or no matching links",
-      "detail": "No matching notice titles; page layout may require manual review"
+      "detail": "The read operation timed out"
     }
   ],
   "items": []
