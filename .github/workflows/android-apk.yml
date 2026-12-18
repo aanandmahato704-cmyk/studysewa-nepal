@@ -15,14 +15,28 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.9'
       - uses: android-actions/setup-android@v3
         with:
           packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
-      - run: gradle -p android-app assembleDebug --no-daemon
-      - run: cp android-app/app/build/outputs/apk/debug/app-debug.apk StudySewa-Nepal.apk
+      - name: Compile and sign APK using Android SDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          BT="$SDK/build-tools/35.0.0"
+          JAR="$SDK/platforms/android-35/android.jar"
+          SRC=android-app/app/src/main
+          mkdir -p out/classes out/dex out/gen
+          sed 's/<manifest /<manifest package="np.studysewa.app" android:versionCode="1" android:versionName="1.0" /; s/<uses-permission/<uses-sdk android:minSdkVersion="23" android:targetSdkVersion="35"\/><uses-permission/' "$SRC/AndroidManifest.xml" > out/AndroidManifest.xml
+          "$BT/aapt2" compile --dir "$SRC/res" -o out/res.zip
+          "$BT/aapt2" link -I "$JAR" --manifest out/AndroidManifest.xml --java out/gen -o out/unsigned.apk out/res.zip
+          javac --release 8 -classpath "$JAR" -d out/classes $(find "$SRC/java" out/gen -name '*.java')
+          "$BT/d8" --min-api 23 --lib "$JAR" --output out/dex $(find out/classes -name '*.class')
+          (cd out/dex && zip -j ../unsigned.apk classes.dex)
+          "$BT/zipalign" -f 4 out/unsigned.apk out/aligned.apk
+          keytool -genkeypair -keystore out/test.jks -storepass android -keypass android -alias androiddebugkey -dname 'CN=Android Debug,O=Android,C=US' -keyalg RSA -keysize 2048 -validity 10000
+          "$BT/apksigner" sign --ks out/test.jks --ks-pass pass:android --key-pass pass:android --out StudySewa-Nepal.apk out/aligned.apk
+          "$BT/apksigner" verify --verbose StudySewa-Nepal.apk
       - uses: actions/upload-artifact@v4
         with:
           name: StudySewa-Nepal-APK
