@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "StudySewa Nepal",
+  "short_name": "StudySewa",
+  "description": "Engineering notes, practice questions and Lok Sewa preparation",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f4f7fa",
+  "theme_color": "#132c49",
+  "icons": [
+    {
+      "src": "/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
