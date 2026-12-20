@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-19T08:29:08.504851+00:00",
+  "checked_at": "2026-12-20T04:00:29.824873+00:00",
   "status": "0/4 sources yielded candidate links; publication dates not verified",
   "sources": [
     {
@@ -10,7 +10,7 @@
     },
     {
       "source": "Purbanchal University Examination Office",
-      "url": "https://www.puexam.edu.np/index.php/general-notice",
+      "url": "https://www.puexam.edu.np/",
       "status": "unavailable or no matching links",
       "detail": "No matching notice titles; page layout may require manual review"
     },
