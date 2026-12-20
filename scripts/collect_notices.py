@@ -9,7 +9,7 @@ from urllib.request import Request, urlopen
 
 SOURCES = [
  ("Purbanchal University Faculty of Engineering", "https://pufoe.edu.np/notices-announcements/"),
- ("Purbanchal University Examination Office", "https://www.puexam.edu.np/index.php/general-notice"),
+ ("Purbanchal University Examination Office", "https://www.puexam.edu.np/"),
  ("Public Service Commission", "https://psc.gov.np/category/notice-advertisement"),
  ("Nepal Engineering Council", "https://nec.gov.np/notices"),
 ]
@@ -50,6 +50,13 @@ def extract(name, base, resolved, parser):
         u=urlsplit(url)
         if u.scheme!="https" or domain(url)!=domain(base) or url.rstrip("/")==base.rstrip("/"): continue
         if u.path.rstrip("/") in ("", "/notices", "/notices-announcements", "/category/notice-advertisement", "/exam-schedule-new", "/index.php/general-notice", "/index.php/exam-notice") or u.path.startswith("/notice_new/"): continue
+        # The current PU homepage links dated exam and result entries directly.
+        # Do not treat menu links or undated event titles as announcements.
+        if domain(base) == "puexam.edu.np" and urlsplit(base).path in ("", "/"):
+            event = re.fullmatch(r"/(exam|result)-event-new/\d+/?", u.path)
+            if not event or not re.match(r"^\(\d{4}[./-]\d{1,2}[./-]\d{1,2}\)\s*:", title):
+                continue
+            title = ("Exam update: " if event.group(1) == "exam" else "Result update: ") + title
         if not 12<=len(title)<=350 or GENERIC.fullmatch(title) or not PATTERN.search(title): continue
         # Historical dates must not be presented as current announcements.
         historical=bool(re.search(r"\b20(?:[01]\d|2[0-5]|7\d|8[01])[./-]\d{1,2}[./-]\d{1,2}\b", title))
@@ -87,12 +94,14 @@ def main():
             if not rows: raise ValueError("No matching notice titles; page layout may require manual review")
             items.extend(rows); states.append({"source":name,"url":base,"status":"collected","count":len(rows)})
         except Exception as exc:
-            print(name, str(exc)[:250])
+            print(f"::warning::{name}: {str(exc)[:180]}")
             items.extend(dict(x,stale=True) for x in old if x.get("source")==name and not GENERIC.fullmatch(x.get("title","")) and x.get("url","").rstrip("/")!= "https://www.puexam.edu.np/exam-schedule-new")
             states.append({"source":name,"url":base,"status":"unavailable or no matching links","detail":str(exc)[:180]})
         time.sleep(2)
     ok=sum(s["status"]=="collected" for s in states)
     items=list({x["url"]:x for x in items}.values())
     output={"checked_at":datetime.now(timezone.utc).isoformat(),"status":f"{ok}/{len(SOURCES)} sources yielded candidate links; publication dates not verified","sources":states,"items":items}
+    if ok == 0:
+        print("::warning::No official sources yielded candidate links; retained items may be stale.")
     path.write_text(json.dumps(output,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 if __name__=="__main__": main()
