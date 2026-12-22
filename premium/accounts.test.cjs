@@ -130,6 +130,20 @@ test('account and payment authorization journey',{skip:!process.env.DATABASE_URL
  assert.equal((await call('/admin/sandbox-material',{id:material,enabled:'true'},s)).status,403);
  assert.equal((await call('/admin/sandbox-material',{id:material,enabled:'true'},a)).status,200);
  assert.equal((await call(sandboxPath,null,s)).status,403);
+ {
+ const grant={email:student,material,decision:'grant'};
+ assert.equal((await call('/admin/free-grants',grant,s)).status,403);
+ assert.equal((await call('/admin/free-grants',grant)).status,401);
+ assert.equal((await call('/admin/free-grants',grant,a)).status,200);
+ assert.equal((await call('/admin/free-grants',grant,a)).status,409);
+ assert.match(await (await call('/sandbox-library',null,s)).text(),/Read now/);
+ const complimentary=await call(sandboxPath,null,s);assert.equal(complimentary.status,200);assert.deepEqual(Buffer.from(await complimentary.arrayBuffer()),pdf);
+ assert.equal((await call(sandboxPath,null,o)).status,403);
+ assert.equal((await call('/document?id='+material,null,s)).status,403);
+ assert.equal((await call('/admin/free-grants',{...grant,decision:'revoke'},a)).status,200);
+ assert.equal((await call(sandboxPath,null,s)).status,403);
+ assert.doesNotMatch(await (await call('/sandbox-library',null,s)).text(),/Read now/);
+ }
  await p.query("INSERT INTO sandbox_gateway_orders(transaction_uuid,package_id,amount_npr,account_id,material_id) SELECT $1,'subject',99,id,$3 FROM accounts WHERE email=$2",[gatewayId+'-pdf',student,material]);
  assert.equal((await call(sandboxPath,null,s)).status,403);
  assert.equal((await call('/sandbox-library')).status,401);
