@@ -15,25 +15,46 @@ SOURCES = [
 ]
 PATTERN = re.compile(r"notice|announcement|vacanc|recruit|exam|routine|result|advertis|admission|shortlist|interview|syllabus|सूचना|सुचना|विज्ञापन|नतिजा|परीक्षा|पदपूर्ति", re.I)
 GENERIC = re.compile(r"^(notice[s]?|announcement[s]?|exam|exams schedule|exam schedule|exam routine notice|exam-center notice|exam-form notice|exam-registration notice|result[s]?|vacanc(y|ies)|read more|view|download|view / download|view all notices|all notices|थप हेर्नुहोस्|सूचना|विज्ञापन)$", re.I)
+PU_EVENT = re.compile(r"/(?:index[.]php/)?(exam|result)-event-new/\d+/?$")
+PU_DATE = re.compile(r"\b\d{4}[./-]\d{1,2}[./-]\d{1,2}\b")
+
 class Links(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.links=[]; self.href=None; self.parts=[]; self.row=None; self.rowlinks=[]; self.recent=[]; self.anchor_label=""
+        self.links=[]; self.href=None; self.parts=[]; self.row=None; self.rowlinks=[]; self.recent=[]; self.pu_card_title=None; self.pu_header=None; self.pu_card_depth=0; self.anchor_label=""
     def handle_starttag(self, tag, attrs):
+        if tag == "div":
+            classes = (dict(attrs).get("class") or "").split()
+            if "card" in classes:
+                self.pu_card_depth=1; self.pu_card_title=None
+            elif self.pu_card_depth:
+                self.pu_card_depth+=1
+                if "card-header" in classes:
+                    self.pu_header=(self.pu_card_depth,[])
         if tag == "tr": self.row=[]; self.rowlinks=[]
         if tag == "a":
             a=dict(attrs); self.href=a.get("href"); self.parts=[]; self.anchor_label=a.get("title") or a.get("aria-label") or ""
     def handle_data(self, data):
+        if self.pu_header is not None: self.pu_header[1].append(data)
         if data.strip() and self.href is None: self.recent.append(data.strip()); self.recent=self.recent[-6:]
         if self.href is not None: self.parts.append(data)
         if self.row is not None: self.row.append(data)
     def handle_endtag(self, tag):
+        if tag=="div" and self.pu_card_depth:
+            if self.pu_header is not None and self.pu_header[0] == self.pu_card_depth:
+                self.pu_card_title=" ".join(" ".join(self.pu_header[1]).split())
+                self.pu_header=None
+            self.pu_card_depth-=1
+            if not self.pu_card_depth:
+                self.pu_card_title=None; self.pu_header=None
         if tag=="a" and self.href is not None:
             title=" ".join(" ".join(self.parts).split())
-            if not title or GENERIC.fullmatch(title):
-                title=self.anchor_label.strip() or title
             if title.lower()=="view details" and re.search(r"/(?:general|exam)-notice/\d+/?$", self.href):
                 title=" ".join(" ".join(self.recent[-2:]).split())
+            if title.lower()=="view details" and self.pu_card_title and PU_EVENT.fullmatch(urlsplit(self.href).path):
+                title=self.pu_card_title
+            if not title or GENERIC.fullmatch(title):
+                title=" ".join(self.anchor_label.split()) or title
             self.links.append((self.href, title))
             if self.row is not None: self.rowlinks.append(self.href)
             self.href=None; self.parts=[]
@@ -47,17 +68,22 @@ def domain(url):
 def extract(name, base, resolved, parser):
     found={}
     for href,title in parser.links:
-        title=" ".join(title.split())
         if not href or href.startswith("#"): continue
         url=urljoin(resolved,href).split("#")[0]
         u=urlsplit(url)
+        pu_board = domain(base) == "puexam.edu.np" and urlsplit(base).path.rstrip("/") in ("", "/result-event-new/all")
+        if pu_board and u.netloc.lower() in ("puexam.edu.np", "www.puexam.edu.np") and PU_EVENT.fullmatch(u.path) and not u.query:
+            if u.scheme == "http":
+                u = u._replace(scheme="https")
+                url = u.geturl()
         if u.scheme!="https" or domain(url)!=domain(base) or url.rstrip("/")==base.rstrip("/"): continue
         if u.path.rstrip("/") in ("", "/notices", "/notices-announcements", "/category/notice-advertisement", "/exam-schedule-new", "/index.php/general-notice", "/index.php/exam-notice") or u.path.startswith("/notice_new/"): continue
         # The current PU homepage links dated exam and result entries directly.
         # Do not treat menu links or undated event titles as announcements.
-        if domain(base) == "puexam.edu.np" and urlsplit(base).path in ("", "/"):
-            event = re.fullmatch(r"/(exam|result)-event-new/\d+/?", u.path)
-            if not event or not re.search(r"\d{4}[./-]\d{1,2}[./-]\d{1,2}", title):
+        if pu_board:
+            event = PU_EVENT.fullmatch(u.path)
+            if (not event or not PU_DATE.search(title) or u.query
+                    or u.netloc.lower() not in ("puexam.edu.np", "www.puexam.edu.np")):
                 continue
             title = ("Exam update: " if event.group(1) == "exam" else "Result update: ") + title
         if not 12<=len(title)<=350 or GENERIC.fullmatch(title) or not PATTERN.search(title): continue
@@ -75,7 +101,11 @@ def collect_once(name, base):
         if len(raw)>2_000_000: raise ValueError("Page too large")
         parser=Links(); parser.feed(raw.decode(res.headers.get_content_charset() or "utf-8", errors="replace"))
         resolved=res.geturl()
-    return extract(name, base, resolved, parser)
+    rows=extract(name, base, resolved, parser)
+    if domain(base) == "puexam.edu.np":
+        final=urlsplit(resolved)
+        print(f"PU notice response: {final.hostname}{final.path} bytes={len(raw)} links={len(parser.links)} candidates={len(rows)}")
+    return rows
 def collect(name, base):
     for attempt in range(2):
         try:
@@ -95,6 +125,8 @@ def main():
     for name,base in SOURCES:
         try:
             rows=collect(name,base)
+            if not rows and domain(base) == "puexam.edu.np":
+                rows=collect(name,"https://www.puexam.edu.np/result-event-new/all")
             if not rows: raise ValueError("No matching notice titles; page layout may require manual review")
             items.extend(rows); states.append({"source":name,"url":base,"status":"collected","count":len(rows)})
         except Exception as exc:
