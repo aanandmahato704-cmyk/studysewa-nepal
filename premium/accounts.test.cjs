@@ -43,6 +43,13 @@ test('account and payment authorization journey',{skip:!process.env.DATABASE_URL
  const saved=(await p.query('SELECT title,published FROM premium_materials WHERE id=$1',[draft])).rows[0];
  assert.equal(saved.title,'Edited fixture');assert.equal(saved.published,false);
  async function upload(id,cookie,bytes=pdf,origin='https://studysewa-premium-api.onrender.com'){return fetch(base+'/admin/document?id='+id,{method:'POST',headers:{origin,cookie,'content-type':'application/pdf'},body:bytes});}
+ assert.equal((await call('/admin/document?id='+draft,null,s)).status,403);
+ assert.equal((await call('/admin/document?id='+draft)).status,401);
+ const uploadPage=await call('/admin/document?id='+draft,null,a);
+ assert.equal(uploadPage.status,200);
+ assert.match(uploadPage.headers.get('content-security-policy'),/script-src 'nonce-/);
+ assert.match(await uploadPage.text(),/type="file"/);
+ assert.equal((await call('/admin/document?id='+material,null,a)).status,409);
  assert.equal((await upload(draft,s)).status,403);
  assert.equal((await upload(draft,a,pdf,'https://example.invalid')).status,403);
  assert.equal((await upload(draft,a,Buffer.from('not a PDF'))).status,400);
