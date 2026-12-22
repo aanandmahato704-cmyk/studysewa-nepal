@@ -1,0 +1,144 @@
+{
+  "universities": [
+    {
+      "id": "pu",
+      "name": "Purbanchal University",
+      "programmes": [
+        {
+          "id": "be-computer",
+          "name": "BE Computer Engineering",
+          "semesters": [
+            {
+              "number": 1,
+              "subjects": []
+            },
+            {
+              "number": 2,
+              "subjects": []
+            },
+            {
+              "number": 3,
+              "subjects": [
+                {
+                  "name": "Mathematics III",
+                  "note": "math3",
+                  "source": "https://www.whitehousecmt.edu.np/wp-content/uploads/2023/06/BE-Computer-Third-semester-New-Syllabus-effective-from-2021-Batch.pdf",
+                  "batch": "2021 (2078)"
+                },
+                {
+                  "name": "Data Structure and Algorithm",
+                  "note": "dsa",
+                  "source": "https://www.whitehousecmt.edu.np/wp-content/uploads/2023/06/BE-Computer-Third-semester-New-Syllabus-effective-from-2021-Batch.pdf",
+                  "batch": "2021 (2078)"
+                },
+                {
+                  "name": "Object Oriented Analysis and Design",
+                  "note": "ooad",
+                  "source": "https://www.whitehousecmt.edu.np/wp-content/uploads/2023/06/BE-Computer-Third-semester-New-Syllabus-effective-from-2021-Batch.pdf",
+                  "batch": "2021 (2078)"
+                },
+                {
+                  "name": "Computer Graphics",
+                  "note": "graphics",
+                  "source": "https://www.whitehousecmt.edu.np/wp-content/uploads/2023/06/BE-Computer-Third-semester-New-Syllabus-effective-from-2021-Batch.pdf",
+                  "batch": "2021 (2078)"
+                },
+                {
+                  "name": "Electronic Devices and Circuits",
+                  "note": "semiconductor",
+                  "source": "https://www.whitehousecmt.edu.np/wp-content/uploads/2023/06/BE-Computer-Third-semester-New-Syllabus-effective-from-2021-Batch.pdf",
+                  "batch": "2021 (2078)"
+                },
+                {
+                  "name": "Applied Sociology",
+                  "note": "sociology",
+                  "source": "https://www.whitehousecmt.edu.np/wp-content/uploads/2023/06/BE-Computer-Third-semester-New-Syllabus-effective-from-2021-Batch.pdf",
+                  "batch": "2021 (2078)"
+                },
+                {
+                  "name": "Project I",
+                  "note": "project1",
+                  "source": "https://www.whitehousecmt.edu.np/wp-content/uploads/2023/06/BE-Computer-Third-semester-New-Syllabus-effective-from-2021-Batch.pdf",
+                  "batch": "2021 (2078)"
+                }
+              ]
+            },
+            {
+              "number": 4,
+              "subjects": []
+            },
+            {
+              "number": 5,
+              "subjects": []
+            },
+            {
+              "number": 6,
+              "subjects": []
+            },
+            {
+              "number": 7,
+              "subjects": []
+            },
+            {
+              "number": 8,
+              "subjects": []
+            }
+          ]
+        },
+        {
+          "id": "be-civil",
+          "name": "BE Civil Engineering",
+          "semesters": [
+            {
+              "number": 1,
+              "subjects": []
+            },
+            {
+              "number": 2,
+              "subjects": []
+            },
+            {
+              "number": 3,
+              "subjects": []
+            },
+            {
+              "number": 4,
+              "subjects": []
+            },
+            {
+              "number": 5,
+              "subjects": []
+            },
+            {
+              "number": 6,
+              "subjects": []
+            },
+            {
+              "number": 7,
+              "subjects": []
+            },
+            {
+              "number": 8,
+              "subjects": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tu",
+      "name": "Tribhuvan University",
+      "programmes": []
+    },
+    {
+      "id": "pou",
+      "name": "Pokhara University",
+      "programmes": []
+    },
+    {
+      "id": "ku",
+      "name": "Kathmandu University",
+      "programmes": []
+    }
+  ]
+}
