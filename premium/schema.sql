@@ -45,4 +45,10 @@ CREATE TABLE IF NOT EXISTS recovery_codes (
  created_at timestamptz NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS recovery_account_idx ON recovery_codes(account_id);
+CREATE TABLE IF NOT EXISTS material_documents (
+ material_id text PRIMARY KEY REFERENCES premium_materials(id) ON DELETE CASCADE,
+ filename text NOT NULL CHECK (char_length(filename) BETWEEN 1 AND 200),
+ pdf_data bytea NOT NULL CHECK (octet_length(pdf_data) BETWEEN 8 AND 5242880),
+ updated_at timestamptz NOT NULL DEFAULT now()
+);
 COMMIT;
