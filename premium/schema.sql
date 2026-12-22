@@ -91,4 +91,17 @@ CREATE TABLE IF NOT EXISTS sandbox_order_items (
 ALTER TABLE sandbox_catalog_packages DROP CONSTRAINT IF EXISTS sandbox_catalog_packages_kind_check;
 ALTER TABLE sandbox_catalog_packages ADD CONSTRAINT sandbox_catalog_packages_kind_check CHECK(kind IN ('subject','pyq','semester','annual'));
 ALTER TABLE sandbox_gateway_orders ADD COLUMN IF NOT EXISTS access_duration_days integer CHECK(access_duration_days BETWEEN 1 AND 366);
+CREATE TABLE IF NOT EXISTS staff_slots (
+ slot integer PRIMARY KEY CHECK(slot BETWEEN 1 AND 5),
+ account_id uuid NOT NULL UNIQUE REFERENCES accounts(id) ON DELETE CASCADE,
+ assigned_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS staff_note_submissions (
+ id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+ account_id uuid NOT NULL REFERENCES accounts(id),
+ title text NOT NULL CHECK(char_length(title) BETWEEN 1 AND 200),
+ body text NOT NULL CHECK(char_length(body) BETWEEN 1 AND 200000),
+ status text NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','accepted','rejected')),
+ created_at timestamptz NOT NULL DEFAULT now()
+);
 COMMIT;
