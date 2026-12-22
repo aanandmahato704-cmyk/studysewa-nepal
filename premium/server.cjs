@@ -76,8 +76,11 @@ try{const pool=await gatewayPool();const raw=(req.headers.cookie||'').match(/(?:
 const material=u.searchParams.get('material');
 const bundle=u.searchParams.get('bundle');
 if(material!==null&&bundle!==null)return page(res,400,'Select one purchase type','');
+const lockClient=(material!==null||bundle!==null)&&account?await pool.connect():null;
+try{
+if(lockClient)await lockClient.query('SELECT pg_advisory_lock(hashtextextended($1,0))',['sandbox-checkout:'+account.account_id]);
 if((material!==null||bundle!==null)&&account){
-const recent=(await pool.query("SELECT count(*)::int AS n FROM sandbox_gateway_orders WHERE account_id=$1 AND created_at>now()-interval '10 minutes'",[account.account_id])).rows[0].n;
+const recent=(await (lockClient||pool).query("SELECT count(*)::int AS n FROM sandbox_gateway_orders WHERE account_id=$1 AND created_at>now()-interval '10 minutes'",[account.account_id])).rows[0].n;
 if(recent>=20)return page(res,429,'Too many checkout attempts','<p>Try again in ten minutes.</p>');
 }
 const couponCode=(u.searchParams.get('coupon')||'').trim().toUpperCase();
@@ -85,12 +88,12 @@ let coupon=null;
 if(couponCode){
  if(!account||(!material&&!bundle))return page(res,400,'Coupon requires a signed-in catalogue purchase','');
  if(!/^[A-Z0-9-]{3,32}$/.test(couponCode))return page(res,400,'Invalid coupon','');
- coupon=(await pool.query('SELECT code,discount_percent FROM sandbox_coupons WHERE code=$1 AND enabled AND expires_at>now()',[couponCode])).rows[0];
+ coupon=(await (lockClient||pool).query('SELECT code,discount_percent FROM sandbox_coupons WHERE code=$1 AND enabled AND expires_at>now()',[couponCode])).rows[0];
  if(!coupon)return page(res,400,'Coupon unavailable or expired','');
 }
 if(bundle!==null){
 if(!account)return page(res,401,'Login required','<p><a href="/account/login">Login</a></p>');
-const client=await pool.connect();
+const client=lockClient;
 try{
 await client.query('BEGIN');
 const pkg=(await client.query('SELECT * FROM sandbox_catalog_packages WHERE id=$1 AND enabled FOR SHARE',[bundle])).rows[0];
@@ -104,17 +107,18 @@ const discounted=Math.max(1,Math.ceil(pkg.price_npr*(100-effectiveDiscount)/100)
 await client.query('INSERT INTO sandbox_gateway_orders(transaction_uuid,package_id,amount_npr,account_id,catalog_package_id,access_duration_days,original_amount_npr,discount_percent,coupon_code) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9)',[id,pkg.kind,discounted,account.account_id,pkg.id,pkg.kind==='annual'?365:null,pkg.price_npr,effectiveDiscount,coupon?.code||null]);
 await client.query('INSERT INTO sandbox_order_items(transaction_uuid,material_id) SELECT $1,unnest($2::text[])',[id,items.map(i=>i.id)]);
 await client.query('COMMIT');p={id:pkg.kind,name:pkg.title,priceNpr:discounted};
-}catch(e){await client.query('ROLLBACK');throw e;}finally{client.release();}
+}catch(e){await client.query('ROLLBACK');throw e;}
 }else if(material!==null){
 if(!account)return page(res,401,'Login required','<p><a href="/account/login">Login</a></p>');
 id='subject-'+crypto.randomUUID();
-const row=(await pool.query("INSERT INTO sandbox_gateway_orders(transaction_uuid,package_id,amount_npr,account_id,material_id,original_amount_npr,discount_percent,coupon_code) SELECT $1,'subject',greatest(1,ceil(m.price_npr::numeric*(100-greatest(c.discount_percent,$4::int))/100)::int),$2,m.id,m.price_npr,greatest(c.discount_percent,$4::int),$5 FROM premium_materials m JOIN sandbox_material_catalog c ON c.material_id=m.id WHERE m.id=$3 AND m.published AND c.enabled RETURNING amount_npr",[id,account.account_id,material,coupon?.discount_percent||0,coupon?.code||null])).rows[0];
+const row=(await (lockClient||pool).query("INSERT INTO sandbox_gateway_orders(transaction_uuid,package_id,amount_npr,account_id,material_id,original_amount_npr,discount_percent,coupon_code) SELECT $1,'subject',greatest(1,ceil(m.price_npr::numeric*(100-greatest(c.discount_percent,$4::int))/100)::int),$2,m.id,m.price_npr,greatest(c.discount_percent,$4::int),$5 FROM premium_materials m JOIN sandbox_material_catalog c ON c.material_id=m.id WHERE m.id=$3 AND m.published AND c.enabled RETURNING amount_npr",[id,account.account_id,material,coupon?.discount_percent||0,coupon?.code||null])).rows[0];
 if(!row)return page(res,404,'Test material unavailable','<p>No payment request issued.</p>');
 p={id:'subject',name:'Sandbox material '+material,priceNpr:row.amount_npr};
 }else{
 if(!p)return page(res,400,'Unknown package','<p>Select a package in the store.</p>');
-id=p.id+'-'+crypto.randomUUID();await pool.query('INSERT INTO sandbox_gateway_orders(transaction_uuid,package_id,amount_npr,account_id) VALUES($1,$2,$3,$4)',[id,p.id,p.priceNpr,account?.account_id||null]);
+id=p.id+'-'+crypto.randomUUID();await (lockClient||pool).query('INSERT INTO sandbox_gateway_orders(transaction_uuid,package_id,amount_npr,account_id) VALUES($1,$2,$3,$4)',[id,p.id,p.priceNpr,account?.account_id||null]);
 }amount=String(p.priceNpr);
+}finally{if(lockClient){try{await lockClient.query('SELECT pg_advisory_unlock(hashtextextended($1,0))',['sandbox-checkout:'+account.account_id]);lockClient.release();}catch(e){lockClient.release(e);}}}
 }catch{return page(res,503,'Checkout temporarily unavailable','<p>No payment request was issued.</p>')}
 const fields={amount,tax_amount:'0',total_amount:amount,transaction_uuid:id,product_code:product,product_service_charge:'0',product_delivery_charge:'0',success_url:BASE+'/payment/esewa/success',failure_url:BASE+'/payment/esewa/failure',signed_field_names:'total_amount,transaction_uuid,product_code'};
 fields.signature=sign('total_amount='+amount+',transaction_uuid='+id+',product_code='+product);
