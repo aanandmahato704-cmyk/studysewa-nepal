@@ -54,6 +54,16 @@ test('account and payment authorization journey',{skip:!process.env.DATABASE_URL
  assert.equal((await call('/admin/staff-review',{id:note.id,decision:'accepted',price:'0'},a)).status,400);
  assert.equal((await call('/admin/staff-review',{id:note.id,decision:'accepted',price:'149'},a)).status,200);
  assert.equal((await p.query('SELECT price_npr FROM premium_materials WHERE id=$1',['staff-'+note.id])).rows[0].price_npr,149);
+ assert.equal((await call('/admin/activity',null,s)).status,403);
+ assert.equal((await call('/admin/activity',null,o)).status,403);
+ assert.equal((await call('/admin/activity')).status,401);
+ const audit=await call('/admin/activity',null,a);assert.equal(audit.status,200);
+ assert.match(await audit.text(),/staff-note-accepted/);
+ const event=(await p.query('SELECT action,actor_id FROM owner_activity_log WHERE target=$1',[String(note.id)])).rows;
+ assert.equal(event.length,1);assert.equal(event[0].action,'staff-note-accepted');
+ assert.equal(event[0].actor_id,(await p.query('SELECT id FROM accounts WHERE email=$1',[admin])).rows[0].id);
+ await p.query('DELETE FROM owner_activity_log WHERE target=$1',[String(note.id)]);
+
  const staffDraft=(await p.query('SELECT published,price_npr FROM premium_materials WHERE id=$1',['staff-'+note.id])).rows[0];assert.equal(staffDraft.published,false);
  assert.deepEqual((await p.query('SELECT pdf_data FROM material_documents WHERE material_id=$1',['staff-'+note.id])).rows[0].pdf_data,staffPdf);
  assert.equal((await uploadStaff(s)).status,404);
