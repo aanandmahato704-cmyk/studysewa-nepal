@@ -32,12 +32,17 @@ test('material checkout HTTP authorization and price snapshot',{skip:!process.en
  assert.equal((await fetch(callback(wrong))).status,400);
  fields.signature=sign(fields);
  const originalFetch=global.fetch;
- let calls=0;
- global.fetch=async(input,options)=>{if(String(input).startsWith('https://rc.esewa.com.np/api/epay/transaction/status/')){calls++;const q=new URL(input);assert.equal(q.searchParams.get('total_amount'),'137');return new Response(JSON.stringify({status:'COMPLETE',product_code:'EPAYTEST',transaction_uuid:order.transaction_uuid,total_amount:'137',ref_id:fields.transaction_code}));}return originalFetch(input,options);};
+ let calls=0,providerStatus='PENDING',providerRef=fields.transaction_code;
+ global.fetch=async(input,options)=>{if(String(input).startsWith('https://rc.esewa.com.np/api/epay/transaction/status/')){calls++;const q=new URL(input);assert.equal(q.searchParams.get('total_amount'),'137');return new Response(JSON.stringify({status:providerStatus,product_code:'EPAYTEST',transaction_uuid:order.transaction_uuid,total_amount:'137',ref_id:providerRef}));}return originalFetch(input,options);};
  try{
+ assert.equal((await fetch(callback(fields))).status,409);
+ providerStatus='COMPLETE';providerRef='wrong-reference';
+ assert.equal((await fetch(callback(fields))).status,409);
+ assert.equal((await p.query('SELECT status FROM sandbox_gateway_orders WHERE transaction_uuid=$1',[order.transaction_uuid])).rows[0].status,'pending');
+ providerRef=fields.transaction_code;
  assert.equal((await fetch(callback(fields))).status,200);
  assert.equal((await fetch(callback(fields))).status,200);
- assert.equal(calls,1);
+ assert.equal(calls,3);
  const verified=(await p.query('SELECT status,gateway_reference FROM sandbox_gateway_orders WHERE transaction_uuid=$1',[order.transaction_uuid])).rows[0];
  assert.equal(verified.status,'verified');assert.equal(verified.gateway_reference,fields.transaction_code);
  }finally{global.fetch=originalFetch;}
