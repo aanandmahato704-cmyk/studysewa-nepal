@@ -45,6 +45,20 @@ test('account and payment authorization journey',{skip:!process.env.DATABASE_URL
  await p.query("INSERT INTO material_documents(material_id,filename,pdf_data) VALUES($1,'fixture.pdf',$2)",[material,pdf]);
  assert.equal((await call('/document?id='+material,null,s)).status,403);
  assert.equal((await call('/document?id='+material)).status,401);
+ const sandboxPath='/sandbox-document?view=inline&id='+material;
+ assert.equal((await call(sandboxPath)).status,401);
+ assert.equal((await call(sandboxPath,null,s)).status,403);
+ assert.equal((await call('/admin/sandbox-material',{id:material,enabled:'true'},s)).status,403);
+ assert.equal((await call('/admin/sandbox-material',{id:material,enabled:'true'},a)).status,200);
+ assert.equal((await call(sandboxPath,null,s)).status,403);
+ await p.query("INSERT INTO sandbox_gateway_orders(transaction_uuid,package_id,amount_npr,account_id,material_id) SELECT $1,'subject',99,id,$3 FROM accounts WHERE email=$2",[gatewayId+'-pdf',student,material]);
+ assert.equal((await call(sandboxPath,null,s)).status,403);
+ await p.query("UPDATE sandbox_gateway_orders SET status='verified',gateway_reference=$2,verified_at=now() WHERE transaction_uuid=$1",[gatewayId+'-pdf','CI-PDF-'+suffix]);
+ const sandboxPdf=await call(sandboxPath,null,s);assert.equal(sandboxPdf.status,200);assert.deepEqual(Buffer.from(await sandboxPdf.arrayBuffer()),pdf);
+ assert.equal((await call(sandboxPath,null,o)).status,403);
+ assert.equal((await call('/document?id='+material,null,s)).status,403);
+ assert.equal((await call('/admin/sandbox-material',{id:material,enabled:'false'},a)).status,200);
+ assert.equal((await call(sandboxPath,null,s)).status,403);
  const ref='TEST-'+suffix.toUpperCase();
  assert.equal((await call('/order',{material,reference:ref,amount:'1'},s)).status,201);
  assert.equal((await call('/order',{material,reference:ref},s)).status,409);
@@ -110,5 +124,5 @@ test('account and payment authorization journey',{skip:!process.env.DATABASE_URL
  const newCookie=changed.headers.get('set-cookie').split(';')[0];
  assert.equal((await call('/logout',{},newCookie)).status,200);
  assert.equal((await call('/read?id='+material,null,s)).status,401);
- }finally{await new Promise(r=>server.close(r));await p.query('DELETE FROM entitlements WHERE material_id=$1',[material]);await p.query('DELETE FROM payment_orders WHERE material_id=$1',[material]);await p.query('DELETE FROM premium_materials WHERE id=ANY($1)',[[material,material+'-draft']]);await p.query('DELETE FROM sandbox_gateway_orders WHERE transaction_uuid=$1',['subject-'+suffix]);await p.query('DELETE FROM accounts WHERE email=ANY($1)',[[student,admin,other]]);await p.end();}
+ }finally{await new Promise(r=>server.close(r));await p.query('DELETE FROM entitlements WHERE material_id=$1',[material]);await p.query('DELETE FROM payment_orders WHERE material_id=$1',[material]);await p.query('DELETE FROM sandbox_gateway_orders WHERE material_id=$1',[material]);await p.query('DELETE FROM premium_materials WHERE id=ANY($1)',[[material,material+'-draft']]);await p.query('DELETE FROM sandbox_gateway_orders WHERE transaction_uuid=$1',['subject-'+suffix]);await p.query('DELETE FROM accounts WHERE email=ANY($1)',[[student,admin,other]]);await p.end();}
 });
