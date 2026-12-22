@@ -1,0 +1,19 @@
+# Premium release checkpoint
+Real payments disabled. Main branch must not be merged. No paid resources.
+## Verified evidence
+- Render deployment dep-dcl7nr67bikc73avonn0 live at feb6d5143a8a1b980bfd7d7f97887962a6fa2710.
+- DATABASE_URL and ESEWA_TEST_SECRET names configured; values not inspected.
+- Build logs show only node --check server.cjs, not dependency installation or runtime tests.
+- CI workflow committed at 56da7252b122f8e6ebb5e246a60b99dcfe57add9; no push runs returned at first query.
+## Implemented, not yet verified
+- schema, database module, password hashing, session tokens, account routes, transactional test review, offline admin bootstrap.
+## Release gates
+- [ ] Set Render build command to npm install --ignore-scripts --no-fund && npm test (do not run migration tests against live DB; use env -u DATABASE_URL npm test).
+- [ ] Verify database health and migrations; test persistence across restart.
+- [ ] Run CI and inspect all test outcomes; add full HTTP integration tests.
+- [ ] Securely provision admin; no public bootstrap endpoint.
+- [ ] Add password recovery, durable rate limiting, audit logs, admin content and user management.
+- [ ] Inspect actual notes, import only verified original content into protected storage; no public direct file bypass.
+- [ ] Integrate frontend account links and mobile testing.
+- [ ] Verify sandbox gateway and full approval/rejection journeys.
+- [ ] Review security and backups; explicit owner authorization required before any real payment activation.
