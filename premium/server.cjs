@@ -6,9 +6,46 @@ const sign=s=>crypto.createHmac('sha256',secret).update(s).digest('base64');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function page(res,status,title,body){res.writeHead(status,{'Content-Type':'text/html; charset=utf-8','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; form-action 'self' https://rc-epay.esewa.com.np; frame-ancestors 'none'; base-uri 'none'"});res.end('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><style>body{font:17px system-ui;max-width:600px;margin:40px auto;padding:24px}button{padding:14px;font:inherit}</style><h1>'+esc(title)+'</h1><p><strong>TEST MODE — no real money or course access.</strong></p>'+body+'<p><a href="'+STORE+'">Return to store</a></p></html>')}
 function json(res,status,data){res.writeHead(status,{'Content-Type':'application/json; charset=utf-8'});res.end(JSON.stringify(data))}
+
+const demoOrders=new Map(),demoRefs=new Set();
+const token=()=>crypto.randomBytes(32).toString('hex');
+async function manualDemo(req,res,u){
+const route=u.pathname;
+if(route==='/manual-demo'&&req.method==='GET')return page(res,200,'Manual eSewa payment simulation','<p>Use fictional transaction IDs only. Do not transfer money. Records expire on server restart or after one hour.</p><form method="post" action="/manual-demo/submit"><label>Package <select name="package">'+packages.map(p=>'<option value="'+p.id+'">'+esc(p.name)+' — NPR '+p.priceNpr+'</option>').join('')+'</select></label><p><label>Test transaction ID <input required name="reference" pattern="TEST-[A-Za-z0-9]{6,40}" placeholder="TEST-123456"></label></p><button>Submit simulated payment</button></form>');
+if(req.method==='POST'&&['/manual-demo/submit','/manual-demo/review'].includes(route)){
+if(!String(req.headers['content-type']).startsWith('application/x-www-form-urlencoded'))return json(res,415,{error:'Unsupported form'});
+let body='';for await(const chunk of req){body+=chunk;if(body.length>4096)return json(res,413,{error:'Too large'})}
+const f=new URLSearchParams(body);
+if(route.endsWith('/submit')){
+for(const [k,v] of demoOrders)if(Date.now()-v.created>3600000){demoOrders.delete(k);demoRefs.delete(v.reference)}
+const p=packages.find(p=>p.id===f.get('package')),reference=(f.get('reference')||'').toUpperCase();
+if(!p||!/^TEST-[A-Z0-9]{6,40}$/.test(reference))return json(res,400,{error:'Use a fictional TEST reference'});
+if(demoRefs.has(reference))return json(res,409,{error:'Duplicate test reference'});
+if(demoOrders.size>=500)return json(res,503,{error:'Demo capacity reached'});
+const id=token(),review=token();demoOrders.set(id,{review,reference,p,status:'pending',created:Date.now()});demoRefs.add(reference);
+return page(res,201,'Test submission received','<p>Pending review. These private links are for simulating both roles, not real administrator credentials.</p><p><a href="/manual-demo/status?id='+id+'">Student status and sample reader</a></p><p><a href="/manual-demo/admin?id='+id+'&amp;key='+review+'">Simulate administrator review</a></p>');
+}
+const id=f.get('id'),o=demoOrders.get(id);if(!o||Date.now()-o.created>3600000||f.get('key')!==o.review)return json(res,403,{error:'Invalid review credential'});
+if(o.status!=='pending')return json(res,409,{error:'Already reviewed'});
+if(!['approved','rejected'].includes(f.get('decision')))return json(res,400,{error:'Invalid decision'});
+o.status=f.get('decision');return page(res,200,'Test review saved','<p>'+esc(o.status)+'</p><a href="/manual-demo/status?id='+id+'">View student result</a>');
+}
+if(req.method==='GET'&&['/manual-demo/status','/manual-demo/admin','/manual-demo/read'].includes(route)){
+const id=u.searchParams.get('id'),o=demoOrders.get(id);if(!o||Date.now()-o.created>3600000)return json(res,404,{error:'Unknown or expired test order'});
+if(route.endsWith('/admin')){
+if(u.searchParams.get('key')!==o.review)return json(res,403,{error:'Invalid review credential'});
+return page(res,200,'Simulated admin review','<p>'+esc(o.p.name)+' — NPR '+o.p.priceNpr+' · '+esc(o.reference)+' · '+esc(o.status)+'</p>'+(o.status==='pending'?'<form method="post" action="/manual-demo/review"><input type="hidden" name="id" value="'+id+'"><input type="hidden" name="key" value="'+o.review+'"><button name="decision" value="approved">Approve test</button> <button name="decision" value="rejected">Reject test</button></form>':''));
+}
+if(route.endsWith('/read'))return o.status==='approved'?page(res,200,'Unlocked sample lesson','<h2>Data structures: stacks</h2><p>A stack uses last-in, first-out ordering. Push adds an element and pop removes the latest element. Example: push 4, push 7, pop returns 7.</p>'):json(res,403,{error:'Approval required'});
+return page(res,200,'Student test order','<p>Status: '+esc(o.status)+'</p>'+(o.status==='approved'?'<a href="/manual-demo/read?id='+id+'">Read unlocked sample lesson</a>':'<p>Sample reading remains locked.</p>'));
+}
+return json(res,404,{error:'Not found'});
+}
+
 async function handler(req,res){
 res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('X-Robots-Tag','noindex');res.setHeader('Referrer-Policy','no-referrer');
 const u=new URL(req.url,'http://localhost');
+if(u.pathname.startsWith('/manual-demo'))return manualDemo(req,res,u);
 if(req.method==='GET'&&u.pathname==='/healthz')return json(res,200,{status:'ok',mode:'sandbox',paymentsEnabled:false,testCheckoutEnabled:!!secret});
 if(req.method==='GET'&&u.pathname==='/api/packages')return json(res,200,{packages,currency:'NPR',mode:'sandbox'});
 if(req.method==='POST'&&u.pathname==='/api/checkout')return json(res,503,{error:'Real checkout disabled'});
