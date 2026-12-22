@@ -39,4 +39,10 @@ CREATE TABLE IF NOT EXISTS entitlements (
 );
 CREATE INDEX IF NOT EXISTS payment_account_idx ON payment_orders(account_id);
 CREATE INDEX IF NOT EXISTS session_expiry_idx ON sessions(expires_at);
+CREATE TABLE IF NOT EXISTS recovery_codes (
+ token_hash text PRIMARY KEY,
+ account_id uuid NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS recovery_account_idx ON recovery_codes(account_id);
 COMMIT;
