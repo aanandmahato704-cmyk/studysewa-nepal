@@ -61,7 +61,23 @@ if(!secret)return page(res,503,'Sandbox not configured','<p>Test gateway setup i
 let p=packages.find(p=>p.id===u.searchParams.get('package')),id,amount;
 try{const pool=await gatewayPool();const raw=(req.headers.cookie||'').match(/(?:^|;\s*)__Host-studysewa=([a-f0-9]{64})(?:;|$)/)?.[1];const account=raw?(await pool.query('SELECT account_id FROM sessions WHERE token_hash=$1 AND expires_at>now()',[db.tokenHash(raw)])).rows[0]:null;
 const material=u.searchParams.get('material');
-if(material!==null){
+const bundle=u.searchParams.get('bundle');
+if(bundle!==null){
+if(!account)return page(res,401,'Login required','<p><a href="/account/login">Login</a></p>');
+const client=await pool.connect();
+try{
+await client.query('BEGIN');
+const pkg=(await client.query('SELECT * FROM sandbox_catalog_packages WHERE id=$1 AND enabled FOR SHARE',[bundle])).rows[0];
+if(!pkg){await client.query('ROLLBACK');return page(res,404,'Test package unavailable','');}
+const items=(await client.query('SELECT m.id FROM sandbox_package_materials i JOIN premium_materials m ON m.id=i.material_id JOIN sandbox_material_catalog c ON c.material_id=m.id JOIN material_documents d ON d.material_id=m.id WHERE i.package_id=$1 AND m.published AND c.enabled FOR SHARE OF m,c,d',[bundle])).rows;
+const count=(await client.query('SELECT count(*)::int AS n FROM sandbox_package_materials WHERE package_id=$1',[bundle])).rows[0].n;
+if(!items.length||items.length!==count){await client.query('ROLLBACK');return page(res,409,'Package contents unavailable','');}
+id=pkg.kind+'-'+crypto.randomUUID();
+await client.query('INSERT INTO sandbox_gateway_orders(transaction_uuid,package_id,amount_npr,account_id,catalog_package_id) VALUES($1,$2,$3,$4,$5)',[id,pkg.kind,pkg.price_npr,account.account_id,pkg.id]);
+await client.query('INSERT INTO sandbox_order_items(transaction_uuid,material_id) SELECT $1,unnest($2::text[])',[id,items.map(i=>i.id)]);
+await client.query('COMMIT');p={id:pkg.kind,name:pkg.title,priceNpr:pkg.price_npr};
+}catch(e){await client.query('ROLLBACK');throw e;}finally{client.release();}
+}else if(material!==null){
 if(!account)return page(res,401,'Login required','<p><a href="/account/login">Login</a></p>');
 id='subject-'+crypto.randomUUID();
 const row=(await pool.query("INSERT INTO sandbox_gateway_orders(transaction_uuid,package_id,amount_npr,account_id,material_id) SELECT $1,'subject',m.price_npr,$2,m.id FROM premium_materials m JOIN sandbox_material_catalog c ON c.material_id=m.id WHERE m.id=$3 AND m.published AND c.enabled RETURNING amount_npr",[id,account.account_id,material])).rows[0];
