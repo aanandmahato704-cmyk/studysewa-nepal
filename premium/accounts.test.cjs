@@ -84,13 +84,18 @@ test('account and payment authorization journey',{skip:!process.env.DATABASE_URL
  const realFetch=global.fetch;let providerState='PENDING',providerAmount='99',providerCalls=0;
  global.fetch=async(input,options)=>{if(String(input).startsWith('https://rc.esewa.com.np/api/epay/transaction/status/')){providerCalls++;return new Response(JSON.stringify({status:providerState,product_code:'EPAYTEST',transaction_uuid:gatewayId,total_amount:providerAmount,ref_id:'CI-'+suffix}));}return realFetch(input,options);};
  try{
- assert.equal((await call('/gateway-reconcile',{id:gatewayId},s)).status,409);
+ const pendingResult=await call('/gateway-reconcile',{id:gatewayId},s);assert.equal(pendingResult.status,409);assert.match(await pendingResult.text(),/Provider reports PENDING/);
+ for(const state of ['CANCELED','AMBIGUOUS','NOT_FOUND','FULL_REFUND','PARTIAL_REFUND']){
+ providerState=state;const observed=await call('/gateway-reconcile',{id:gatewayId},s);assert.equal(observed.status,409);assert.match(await observed.text(),new RegExp('Provider reports '+state));
+ assert.equal((await p.query('SELECT status FROM sandbox_gateway_orders WHERE transaction_uuid=$1',[gatewayId])).rows[0].status,'pending');
+ }
+ providerState='PENDING';
  providerState='COMPLETE';providerAmount='1';
  assert.equal((await call('/gateway-reconcile',{id:gatewayId},s)).status,409);
  providerAmount='99';
  assert.equal((await call('/gateway-reconcile',{id:gatewayId},s)).status,200);
  assert.equal((await call('/gateway-reconcile',{id:gatewayId},s)).status,200);
- assert.equal(providerCalls,3);
+ assert.equal(providerCalls,8);
  assert.equal((await p.query('SELECT status FROM sandbox_gateway_orders WHERE transaction_uuid=$1',[gatewayId])).rows[0].status,'verified');
  }finally{global.fetch=realFetch;}
  const receipt=await call('/sandbox-receipt?id='+gatewayId,null,s);assert.equal(receipt.status,200);assert.match(await receipt.text(),/No real money received/);
