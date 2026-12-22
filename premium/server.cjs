@@ -56,7 +56,19 @@ if(u.pathname.startsWith('/manual-demo'))return manualDemo(req,res,u);
 if(req.method==='GET'&&u.pathname==='/healthz')return json(res,200,{status:'ok',mode:'sandbox',paymentsEnabled:false,testCheckoutEnabled:!!secret});
 if(req.method==='GET'&&u.pathname==='/api/packages')return json(res,200,{packages,currency:'NPR',mode:'sandbox'});
 if(req.method==='POST'&&u.pathname==='/api/checkout')return json(res,503,{error:'Real checkout disabled'});
-if(req.method==='GET'&&u.pathname==='/checkout/esewa'){
+if(['GET','POST'].includes(req.method)&&u.pathname==='/checkout/esewa'){
+if(req.method==='POST'){
+ if(req.headers.origin!==BASE)return page(res,403,'Invalid checkout origin','');
+ if(!String(req.headers['content-type']).startsWith('application/x-www-form-urlencoded'))return page(res,415,'Unsupported checkout form','');
+ let body='';for await(const chunk of req){body+=chunk;if(body.length>4096)return page(res,413,'Checkout form too large','');}
+ u.search=new URLSearchParams(body).toString();
+}
+if(req.method==='GET'&&(u.searchParams.has('material')||u.searchParams.has('bundle'))){
+ const material=u.searchParams.get('material'),bundle=u.searchParams.get('bundle');
+ if(material!==null&&bundle!==null)return page(res,400,'Select one purchase type','');
+ const key=material!==null?'material':'bundle',value=material??bundle;
+ return page(res,200,'Confirm sandbox checkout','<form method="POST" action="/checkout/esewa"><input type="hidden" name="'+key+'" value="'+esc(value)+'"><label>Coupon (optional) <input name="coupon" maxlength="32" value="'+esc(u.searchParams.get('coupon')||'')+'"></label><button>Continue to test payment</button></form>');
+}
 if(req.headers['sec-fetch-site']==='cross-site'&&(u.searchParams.has('material')||u.searchParams.has('bundle')))return page(res,403,'Open checkout from your student dashboard','<p><a href="/account/">Student dashboard</a></p>');
 if(!secret)return page(res,503,'Sandbox not configured','<p>Test gateway setup is pending.</p>');
 let p=packages.find(p=>p.id===u.searchParams.get('package')),id,amount;
