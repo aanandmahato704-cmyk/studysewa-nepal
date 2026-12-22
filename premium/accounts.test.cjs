@@ -33,9 +33,17 @@ test('account and payment authorization journey',{skip:!process.env.DATABASE_URL
  assert.equal((await call('/admin/materials',null,s)).status,403);
  assert.equal((await call('/staff',{title:'Staff fixture',body:'Original pending note'},s)).status,200);
  const note=(await p.query("SELECT n.id FROM staff_note_submissions n JOIN accounts a ON a.id=n.account_id WHERE a.email=$1",[student])).rows[0];
+ const staffPdf=Buffer.from('%PDF-1.4\nStaff fixture\n%%EOF');
+ const uploadStaff=(cookie,bytes=staffPdf,origin='https://studysewa-premium-api.onrender.com')=>fetch(base+'/staff/document?id='+note.id,{method:'POST',headers:{cookie,origin,'content-type':'application/pdf'},body:bytes});
+ assert.equal((await uploadStaff(o)).status,403);
+ assert.equal((await uploadStaff(s,Buffer.from('invalid'))).status,400);
+ assert.equal((await uploadStaff(s,staffPdf,'https://example.invalid')).status,403);
+ assert.equal((await uploadStaff(s)).status,201);
  assert.equal((await call('/admin/staff-review',{id:note.id,decision:'accepted'},s)).status,403);
  assert.equal((await call('/admin/staff-review',{id:note.id,decision:'accepted'},a)).status,200);
- const draft=(await p.query('SELECT published,price_npr FROM premium_materials WHERE id=$1',['staff-'+note.id])).rows[0];assert.equal(draft.published,false);
+ const staffDraft=(await p.query('SELECT published,price_npr FROM premium_materials WHERE id=$1',['staff-'+note.id])).rows[0];assert.equal(staffDraft.published,false);
+ assert.deepEqual((await p.query('SELECT pdf_data FROM material_documents WHERE material_id=$1',['staff-'+note.id])).rows[0].pdf_data,staffPdf);
+ assert.equal((await uploadStaff(s)).status,404);
  assert.equal((await call('/staff',{id:note.id,title:'Changed',body:'Changed'},s)).status,404);
  assert.equal((await call('/admin/staff',{slot:'1',email:''},a)).status,200);
  assert.equal((await call('/staff',null,s)).status,403);
