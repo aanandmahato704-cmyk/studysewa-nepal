@@ -71,7 +71,7 @@ CREATE TABLE IF NOT EXISTS sandbox_material_catalog (
 );
 ALTER TABLE sandbox_gateway_orders ADD COLUMN IF NOT EXISTS material_id text REFERENCES premium_materials(id);
 CREATE TABLE IF NOT EXISTS sandbox_catalog_packages (
- id text PRIMARY KEY CHECK(id ~ '^[a-z0-9-]{1,80}
+ id text PRIMARY KEY CHECK(char_length(id) BETWEEN 1 AND 80 AND id !~ '[^a-z0-9-]'),
  title text NOT NULL CHECK(char_length(title) BETWEEN 1 AND 200),
  kind text NOT NULL CHECK(kind IN ('subject','pyq','semester')),
  price_npr integer NOT NULL CHECK(price_npr BETWEEN 1 AND 1000000),
