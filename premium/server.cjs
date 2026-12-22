@@ -78,14 +78,15 @@ const items=(await client.query('SELECT m.id FROM sandbox_package_materials i JO
 const count=(await client.query('SELECT count(*)::int AS n FROM sandbox_package_materials WHERE package_id=$1',[bundle])).rows[0].n;
 if(!items.length||items.length!==count){await client.query('ROLLBACK');return page(res,409,'Package contents unavailable','');}
 id=pkg.kind+'-'+crypto.randomUUID();
-await client.query('INSERT INTO sandbox_gateway_orders(transaction_uuid,package_id,amount_npr,account_id,catalog_package_id,access_duration_days) VALUES($1,$2,$3,$4,$5,$6)',[id,pkg.kind,pkg.price_npr,account.account_id,pkg.id,pkg.kind==='annual'?365:null]);
+const discounted=Math.max(1,Math.ceil(pkg.price_npr*(100-pkg.discount_percent)/100));
+await client.query('INSERT INTO sandbox_gateway_orders(transaction_uuid,package_id,amount_npr,account_id,catalog_package_id,access_duration_days,original_amount_npr,discount_percent) VALUES($1,$2,$3,$4,$5,$6,$7,$8)',[id,pkg.kind,discounted,account.account_id,pkg.id,pkg.kind==='annual'?365:null,pkg.price_npr,pkg.discount_percent]);
 await client.query('INSERT INTO sandbox_order_items(transaction_uuid,material_id) SELECT $1,unnest($2::text[])',[id,items.map(i=>i.id)]);
-await client.query('COMMIT');p={id:pkg.kind,name:pkg.title,priceNpr:pkg.price_npr};
+await client.query('COMMIT');p={id:pkg.kind,name:pkg.title,priceNpr:discounted};
 }catch(e){await client.query('ROLLBACK');throw e;}finally{client.release();}
 }else if(material!==null){
 if(!account)return page(res,401,'Login required','<p><a href="/account/login">Login</a></p>');
 id='subject-'+crypto.randomUUID();
-const row=(await pool.query("INSERT INTO sandbox_gateway_orders(transaction_uuid,package_id,amount_npr,account_id,material_id) SELECT $1,'subject',m.price_npr,$2,m.id FROM premium_materials m JOIN sandbox_material_catalog c ON c.material_id=m.id WHERE m.id=$3 AND m.published AND c.enabled RETURNING amount_npr",[id,account.account_id,material])).rows[0];
+const row=(await pool.query("INSERT INTO sandbox_gateway_orders(transaction_uuid,package_id,amount_npr,account_id,material_id,original_amount_npr,discount_percent) SELECT $1,'subject',greatest(1,ceil(m.price_npr::numeric*(100-c.discount_percent)/100)::int),$2,m.id,m.price_npr,c.discount_percent FROM premium_materials m JOIN sandbox_material_catalog c ON c.material_id=m.id WHERE m.id=$3 AND m.published AND c.enabled RETURNING amount_npr",[id,account.account_id,material])).rows[0];
 if(!row)return page(res,404,'Test material unavailable','<p>No payment request issued.</p>');
 p={id:'subject',name:'Sandbox material '+material,priceNpr:row.amount_npr};
 }else{
