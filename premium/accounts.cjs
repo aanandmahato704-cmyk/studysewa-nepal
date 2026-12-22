@@ -18,6 +18,18 @@ async function account(req,res,u){
  if(req.method==='GET'&&route==='/login')return html(res,200,'Student login',form('login',credentials+'<button>Login</button>')+'<a href="/account/register">Register</a>');
  if(req.method==='GET'&&route==='/register')return html(res,200,'Test account registration',form('register',credentials+'<button>Register</button>'));
  let f;
+ if(req.method==='POST'&&route==='/staff/document'){
+ if(!user)return html(res,401,'Login required','');
+ if(!(await p.query('SELECT 1 FROM staff_slots WHERE account_id=$1',[user.id])).rowCount)return html(res,403,'Staff access denied','');
+ if(req.headers['content-type']!=='application/pdf')return html(res,415,'PDF required','');
+ const chunks=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>5242880)return html(res,413,'PDF exceeds 5 MiB','');chunks.push(chunk);}
+ const bytes=Buffer.concat(chunks);if(bytes.length<8||bytes.subarray(0,5).toString()!=='%PDF-'||!bytes.subarray(-1024).includes(Buffer.from('%%EOF')))return html(res,400,'Invalid PDF','');
+ const client=await p.connect();try{await client.query('BEGIN');
+ const n=(await client.query("SELECT n.id FROM staff_note_submissions n JOIN staff_slots s ON s.account_id=n.account_id WHERE n.id::text=$1 AND n.account_id=$2 AND n.status='pending' FOR UPDATE OF n FOR SHARE OF s",[u.searchParams.get('id'),user.id])).rows[0];
+ if(!n){await client.query('ROLLBACK');return html(res,404,'Pending submission unavailable','');}
+ await client.query('INSERT INTO staff_submission_documents(submission_id,pdf_data) VALUES($1,$2) ON CONFLICT(submission_id) DO UPDATE SET pdf_data=excluded.pdf_data',[n.id,bytes]);await client.query('COMMIT');return html(res,201,'Pending PDF saved','');
+ }catch(e){await client.query('ROLLBACK');throw e;}finally{client.release();}
+ }
  if(req.method==='POST'&&route==='/admin/document'){
  if(!user||user.role!=='admin')return html(res,403,'Access denied','');
  if(req.headers['content-type']!=='application/pdf')return html(res,415,'PDF required','');
@@ -68,10 +80,16 @@ async function account(req,res,u){
  try{await p.query('INSERT INTO staff_slots(slot,account_id) VALUES($1,$2) ON CONFLICT(slot) DO UPDATE SET account_id=excluded.account_id,assigned_at=now()',[slot,a.id]);}catch(e){if(e.code==='23505')return html(res,409,'Account already assigned','');throw e;}
  return html(res,200,'Staff assignment saved','<a href="/account/admin/staff">Staff management</a>');
  }
+ if(req.method==='GET'&&route==='/staff/document'){
+ const n=(await p.query("SELECT id FROM staff_note_submissions WHERE id::text=$1 AND account_id=$2 AND status='pending'",[u.searchParams.get('id'),user.id])).rows[0];if(!n)return html(res,404,'Pending submission unavailable','');
+ const nonce=crypto.randomBytes(16).toString('base64');
+ res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Content-Security-Policy':"default-src 'none'; script-src 'nonce-"+nonce+"'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'"});
+ return res.end('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><h1>Upload pending PDF</h1><p>Maximum 5 MiB.</p><input id="file" type="file" accept="application/pdf"><button id="upload">Upload</button><p id="status"></p><a href="/account/staff">Back</a><script nonce="'+nonce+'">document.getElementById("upload").onclick=async()=>{const f=document.getElementById("file").files[0];if(!f||f.size>5242880)return;try{const r=await fetch(location.pathname+location.search,{method:"POST",headers:{"Content-Type":"application/pdf"},body:f});document.getElementById("status").textContent=r.status===201?"Pending PDF saved":"Upload failed: "+r.status;}catch(e){document.getElementById("status").textContent="Network error";}};</script>');
+ }
  if(req.method==='GET'&&route==='/staff'){
  const rows=(await p.query('SELECT id,title,body,status FROM staff_note_submissions WHERE account_id=$1 ORDER BY created_at DESC LIMIT 100',[user.id])).rows;
  const editor=n=>form('staff','<input type="hidden" name="id" value="'+esc(n?.id||'')+'"><label>Title <input name="title" required maxlength="200" value="'+esc(n?.title||'')+'"></label><label>Note <textarea name="body" required rows="12">'+esc(n?.body||'')+'</textarea></label><button>Save pending note</button>');
- return html(res,200,'Staff note portal',editor(null)+rows.map(n=>'<article>'+esc(n.title)+' — '+esc(n.status)+(n.status==='pending'?editor(n):'')+'</article>').join(''));
+ return html(res,200,'Staff note portal',editor(null)+rows.map(n=>'<article>'+esc(n.title)+' — '+esc(n.status)+(n.status==='pending'?editor(n)+'<a href="/account/staff/document?id='+encodeURIComponent(n.id)+'">Upload pending PDF</a>':'')+'</article>').join(''));
  }
  if(req.method==='POST'&&route==='/staff'){
  const id=f.get('id'),title=(f.get('title')||'').trim(),body=(f.get('body')||'').trim();
@@ -83,6 +101,7 @@ async function account(req,res,u){
  const decision=f.get('decision');if(!['accepted','rejected'].includes(decision))return html(res,400,'Invalid decision','');
  const client=await p.connect();try{await client.query('BEGIN');const n=(await client.query("UPDATE staff_note_submissions SET status=$1 WHERE id::text=$2 AND status='pending' RETURNING id,title,body",[decision,f.get('id')])).rows[0];if(!n){await client.query('ROLLBACK');return html(res,404,'Submission unavailable','');}
  if(decision==='accepted')await client.query("INSERT INTO premium_materials(id,title,body,price_npr,published) VALUES($1,$2,$3,1,false)",['staff-'+n.id,n.title,n.body]);
+ if(decision==='accepted')await client.query("INSERT INTO material_documents(material_id,filename,pdf_data) SELECT $1,'staff-note.pdf',pdf_data FROM staff_submission_documents WHERE submission_id=$2",['staff-'+n.id,n.id]);
  await client.query('COMMIT');return html(res,200,'Submission reviewed','<a href="/account/admin/staff">Staff management</a>');}catch(e){await client.query('ROLLBACK');throw e;}finally{client.release();}
  }
 
