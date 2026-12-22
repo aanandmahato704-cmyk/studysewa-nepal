@@ -261,7 +261,16 @@ def main():
     items=[]; states=[]
     for name,base in SOURCES:
         try:
-            rows=collect(name,base)
+            # The faculty publishes a separate public JSON feed. Try it first;
+            # if unavailable, use the public HTML board without credentials.
+            if base == "https://pufoe.edu.np/notices-announcements/":
+                try:
+                    rows=collect_pufoe_public(name)
+                except (HTTPError, URLError, TimeoutError, ValueError) as exc:
+                    print(f"::warning::PU faculty public feed unavailable: {str(exc)[:180]}")
+                    rows=collect(name,base)
+            else:
+                rows=collect(name,base)
             if not rows and domain(base) == "puexam.edu.np":
                 rows=collect(name,"https://www.puexam.edu.np/result-event-new/all")
             if not rows and base == "https://nec.gov.np/notices":
