@@ -8,7 +8,7 @@ Real payments disabled. Main branch must not be merged. No paid resources.
 ## Implemented, not yet verified
 - schema, database module, password hashing, session tokens, account routes, transactional test review, offline admin bootstrap.
 ## Release gates
-- [ ] Set Render build command to npm install --ignore-scripts --no-fund && npm test (do not run migration tests against live DB; use env -u DATABASE_URL npm test).
+- [ ] Set Render build command to npm install --ignore-scripts --no-fund && env -u DATABASE_URL npm test.
 - [ ] Verify database health and migrations; test persistence across restart.
 - [ ] Run CI and inspect all test outcomes; add full HTTP integration tests.
 - [ ] Securely provision admin; no public bootstrap endpoint.
@@ -17,3 +17,8 @@ Real payments disabled. Main branch must not be merged. No paid resources.
 - [ ] Integrate frontend account links and mobile testing.
 - [ ] Verify sandbox gateway and full approval/rejection journeys.
 - [ ] Review security and backups; explicit owner authorization required before any real payment activation.
+
+
+## Verified subsequent checks
+- Commit 9e3ea5f fixed store fixture path; both workflows passed.
+- Commit d889c9c added HTTP account integration tests; runs 51073240336 and 51073240278 completed successfully. Tests use isolated PostgreSQL, not Neon. Live database remains unverified.
