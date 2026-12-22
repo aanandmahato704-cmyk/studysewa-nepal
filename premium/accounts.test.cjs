@@ -32,6 +32,13 @@ test('account and payment authorization journey',{skip:!process.env.DATABASE_URL
  const own=await call('/gateway-orders',null,s);assert.equal(own.status,200);assert.match(await own.text(),/subject — NPR 99 — pending/);
  const foreign=await call('/gateway-orders',null,o);assert.equal(foreign.status,200);assert.doesNotMatch(await foreign.text(),/subject — NPR 99 — pending/);
  const ledger=await call('/admin/gateway-orders',null,a);assert.equal(ledger.status,200);assert.ok((await ledger.text()).includes(student));
+ assert.equal((await call('/sandbox-reader')).status,401);
+ assert.equal((await call('/sandbox-reader',null,s)).status,403);
+ await p.query("UPDATE sandbox_gateway_orders SET status='verified',gateway_reference=$2,verified_at=now() WHERE transaction_uuid=$1",[gatewayId,'CI-'+suffix]);
+ const sample=await call('/sandbox-reader',null,s);assert.equal(sample.status,200);assert.match(await sample.text(),/Stacks and queues/);
+ assert.equal((await call('/sandbox-reader',null,o)).status,403);
+ assert.equal((await call('/read?id='+material,null,s)).status,403);
+
 
  assert.equal((await call('/read?id='+material,null,s)).status,403);
  const pdf=Buffer.from('%PDF-1.4\n% synthetic authorization fixture, not a study document\n%%EOF');
