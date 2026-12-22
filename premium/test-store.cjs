@@ -1,5 +1,5 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
-const html=fs.readFileSync('store.html','utf8');
+const html=fs.readFileSync(require('node:path').join(__dirname,'..','store.html'),'utf8');
 class El{constructor(){this.children=[];this.value='';this.selectedIndex=0;this.attrs={};this.textContent='';this.open=false;this.detail=new Object()}append(...x){this.children.push(...x)}replaceChildren(...x){this.children=x}setAttribute(k,v){this.attrs[k]=v}addEventListener(k,v){this[k]=v}querySelector(){return this.detail}showModal(){this.open=true}close(){this.open=false}}
 const nodes=new Map(),get=id=>{if(!nodes.has(id))nodes.set(id,new El());return nodes.get(id)};
 const context=vm.createContext({document:{getElementById:get,createElement:()=>new El(),querySelectorAll:()=>get('sem').children},window:{print(){}}});
