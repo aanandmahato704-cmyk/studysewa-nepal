@@ -76,6 +76,19 @@ jobs:
               assert.equal(await page.locator('#dashQuizzes').innerText(),'1');
               assert.equal(await page.locator('.premium-preview a').first().getAttribute('href'),'https://studysewa-nepal-premium.onrender.com/');
               console.log('PDF library, mobile overflow, completed quiz persistence and premium preview link passed');
+              await page.goto('http://127.0.0.1:8765/#home');
+              assert.equal(await page.locator('.mobile-study-nav a:visible').count(),5);
+              assert.equal(await page.locator('.hero-art a.artcard:visible').count(),3);
+              assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+              await page.locator('.hero-art a.artcard.b').click();
+              await page.waitForURL(/#loksewa$/);
+              await page.locator('.mobile-study-nav a[href="#saved"]').click();
+              await page.waitForURL(/#saved$/);
+              await page.locator('.mobile-study-nav a[href="#home"]').click();
+              await page.waitForURL(/#home$/);
+              await page.setViewportSize({width:1280,height:900});
+              assert.equal(await page.locator('.mobile-study-nav').isVisible(),false);
+              console.log('Mobile shortcuts, navigation and desktop visibility passed');
             } finally {await browser.close();}
           })().catch(e=>{console.error(e);process.exitCode=1});
           JS
