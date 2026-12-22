@@ -200,6 +200,7 @@ async function account(req,res,u){
  if(valid.length!==items.length){await client.query('ROLLBACK');return html(res,400,'Unavailable material','');}
  await client.query('DELETE FROM sandbox_package_materials WHERE package_id=$1',[id]);
  await client.query('INSERT INTO sandbox_package_materials(package_id,material_id) SELECT $1,unnest($2::text[])',[id,items]);
+ await client.query('INSERT INTO owner_activity_log(actor_id,action,target) VALUES($1,$2,$3)',[user.id,'package-settings',id]);
  await client.query('COMMIT');return html(res,200,'Package saved','<a href="/account/admin/packages">Packages</a>');
  }catch(e){await client.query('ROLLBACK');throw e;}finally{client.release();}
  }
