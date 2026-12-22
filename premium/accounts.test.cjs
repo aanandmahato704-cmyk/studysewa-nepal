@@ -29,6 +29,11 @@ test('account and payment authorization journey',{skip:!process.env.DATABASE_URL
  await p.query("INSERT INTO sandbox_gateway_orders(transaction_uuid,package_id,amount_npr,account_id) SELECT $1,'subject',99,id FROM accounts WHERE email=$2",[gatewayId,student]);
  assert.equal((await call('/gateway-orders')).status,401);
  assert.equal((await call('/admin/gateway-orders',null,s)).status,403);
+ assert.equal((await call('/admin/gateway-summary',null,s)).status,403);
+ assert.equal((await call('/admin/gateway-summary',null,o)).status,403);
+ const analytics=await call('/admin/gateway-summary',null,a);assert.equal(analytics.status,200);
+ const analyticsBody=await analytics.text();assert.match(analyticsBody,/Actual revenue: not measured/);assert.match(analyticsBody,/Last 7 days/);assert.match(analyticsBody,/By package/);
+
  const own=await call('/gateway-orders',null,s);assert.equal(own.status,200);assert.match(await own.text(),/subject — NPR 99 — pending/);
  const foreign=await call('/gateway-orders',null,o);assert.equal(foreign.status,200);assert.doesNotMatch(await foreign.text(),/subject — NPR 99 — pending/);
  const ledger=await call('/admin/gateway-orders',null,a);assert.equal(ledger.status,200);assert.ok((await ledger.text()).includes(student));
