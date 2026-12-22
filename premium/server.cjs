@@ -90,4 +90,5 @@ try{const pool=await gatewayPool();const order=(await pool.query('SELECT * FROM 
 }
 return json(res,404,{error:'Not found'});
 }
-http.createServer((req,res)=>handler(req,res).catch(()=>{if(!res.headersSent)json(res,500,{error:'Internal error'});else res.end()})).listen(Number(process.env.PORT)||3000,'0.0.0.0');
+module.exports={handler};
+if(require.main===module)http.createServer((req,res)=>handler(req,res).catch(()=>{if(!res.headersSent)json(res,500,{error:'Internal error'});else res.end()})).listen(Number(process.env.PORT)||3000,'0.0.0.0');
