@@ -39,3 +39,10 @@ Real payments disabled. Main branch must not be merged. No paid resources.
 - Private PDF storage, admin-only draft upload, browser upload form, entitled downloads and native inline PDF viewing implemented. Limit 5 MiB; basic signature checks only, not malware scanning.
 - Latest reader test commit 8d10f804420814ad9bf62fe29286e08efa02f1d0. Workflow results: [{"name":"Premium preview regression","status":"completed","conclusion":"success","id":51088772200},{"name":"Premium live health","status":"in_progress","conclusion":null,"id":51088772007},{"name":"Premium checks","status":"in_progress","conclusion":null,"id":51088772070}]
 - Next: actual syllabus-verified original content, secure admin provisioning, browser acceptance tests and persistence checks. No real payments or main merge.
+
+## eSewa sandbox checkpoint — 2026-12-22
+- Persistent gateway ledger, signed callbacks, provider status checks, unique references, student-linked orders, private student history and administrator-only ledger implemented.
+- Concurrent schema migration race fixed with transaction advisory lock.
+- Verified student subject orders unlock an isolated original sample lesson, not commercial material entitlements.
+- Tested commit 26dc633f5191e22dbf65714b4f4008d4b7f13e1e: checks 51103294547, regression 51103294441, health 51103294717 all success. Render backend deployment dep-dcl9t7go1q8c738scfm0 live at exact commit.
+- Tests use synthetic verified database records; actual provider checkout completion not yet observed. Next: actual sandbox acceptance, material-specific price snapshots and separate test entitlements, owner provisioning, merchant eligibility and production authorization. No real payments, no main merge, no PR #3 changes, no additional expenditure.
