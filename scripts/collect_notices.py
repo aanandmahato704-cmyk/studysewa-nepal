@@ -157,6 +157,54 @@ def collect_nec_public(name):
         raise ValueError("NEC response too large")
     return extract_nec_public(json.loads(raw), name)
 
+def extract_psc_public(payload, name):
+    try:
+        category = payload["data"]["category"]
+        records = payload["data"]["children"]["data"]
+    except (KeyError, TypeError) as exc:
+        raise ValueError("Unexpected PSC public notice response") from exc
+    if not isinstance(category, dict) or category.get("slug") != "notice-advertisement" or not isinstance(records, list):
+        raise ValueError("Unexpected PSC public notice records")
+    found = {}
+    for record in records:
+        if not isinstance(record, dict) or record.get("status") != 1 or record.get("category_id") != category.get("id"):
+            continue
+        date, title = record.get("upload_date"), record.get("title_np") or record.get("title")
+        if not isinstance(date, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date) or not isinstance(title, str):
+            continue
+        try:
+            datetime.fromisoformat(date)
+        except ValueError:
+            continue
+        title = " ".join(title.split())
+        if not 12 <= len(title) <= 315 or GENERIC.fullmatch(title):
+            continue
+        files = record.get("files")
+        if not isinstance(files, list):
+            continue
+        for file in files:
+            link = file.get("location") if isinstance(file, dict) else None
+            if not isinstance(link, str):
+                continue
+            url = urlsplit(link)
+            if (url.scheme == "https" and url.netloc == "psc.gov.np" and not url.query and not url.fragment
+                    and re.fullmatch(r"/site_uploads/files/[A-Za-z0-9_.-]+[.]pdf", url.path, re.I)):
+                found[link] = {"title": f"PSC notice ({date}): {title}", "source": name, "url": link, "stale": False}
+    return list(found.values())[:18]
+
+def collect_psc_public(name):
+    url = "https://psc.gov.np/front/category/notice-advertisement?page=1"
+    request = Request(url, headers={"Accept": "application/json", "X-Requested-With": "XMLHttpRequest",
+                                    "User-Agent": "StudySewaNepalNoticeDirectory/1.0 (public notice links; daily check)"})
+    with urlopen(request, timeout=20) as response:
+        final = urlsplit(response.geturl())
+        if final.scheme != "https" or final.netloc != "psc.gov.np" or final.path != "/front/category/notice-advertisement":
+            raise ValueError("Unexpected PSC public endpoint redirect")
+        raw = response.read(2_000_001)
+    if len(raw) > 2_000_000:
+        raise ValueError("PSC response too large")
+    return extract_psc_public(json.loads(raw), name)
+
 def main():
     path=Path("notices.json")
     try: old=json.loads(path.read_text(encoding="utf-8")).get("items",[])
@@ -169,6 +217,8 @@ def main():
                 rows=collect(name,"https://www.puexam.edu.np/result-event-new/all")
             if not rows and base == "https://nec.gov.np/notices":
                 rows=collect_nec_public(name)
+            if not rows and base == "https://psc.gov.np/category/notice-advertisement":
+                rows=collect_psc_public(name)
             if not rows: raise ValueError("No matching notice titles; page layout may require manual review")
             items.extend(rows); states.append({"source":name,"url":base,"status":"collected","count":len(rows)})
         except Exception as exc:

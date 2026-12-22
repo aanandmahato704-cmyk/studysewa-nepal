@@ -1,5 +1,5 @@
 import unittest
-from collect_notices import Links, extract, extract_nec_public
+from collect_notices import Links, extract, extract_nec_public, extract_psc_public
 class ExtractTests(unittest.TestCase):
     def test_specific_links_only(self):
         base="https://www.puexam.edu.np/notice_new/all-notice/2026?off=0"
@@ -48,4 +48,16 @@ class ExtractTests(unittest.TestCase):
         self.assertEqual(len(result), 1)
         self.assertEqual(result[0]["url"], "https://nec.gov.np/notices/6aed90ac23e6adb5dfcb61f3")
         self.assertIn("2026-11-06", result[0]["title"])
+    def test_psc_public_records_require_dated_same_category_and_official_pdf(self):
+        url = "https://psc.gov.np/site_uploads/files/kathmandu--1058948970.pdf"
+        row = {"status": 1, "category_id": 61, "upload_date": "2026-12-15",
+               "title": "Recruitment advertisement correction notice", "files": [
+                   {"location": url}, {"location": "https://elsewhere.example/site_uploads/files/notice.pdf"},
+                   {"location": "https://psc.gov.np/site_uploads/files/../notice.pdf"}
+               ]}
+        response = {"data": {"category": {"id": 61, "slug": "notice-advertisement"},
+                             "children": {"data": [row, dict(row, upload_date="2026-40-12"), dict(row, category_id=62)]}}}
+        result = extract_psc_public(response, "PSC")
+        self.assertEqual([item["url"] for item in result], [url])
+        self.assertIn("2026-12-15", result[0]["title"])
 if __name__=="__main__": unittest.main()
