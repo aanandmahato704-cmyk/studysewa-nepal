@@ -172,6 +172,19 @@ test('account and payment authorization journey',{skip:!process.env.DATABASE_URL
  assert.equal((await call(sandboxPath,null,s)).status,403);
  assert.doesNotMatch(await (await call('/sandbox-library',null,s)).text(),/Read now/);
  assert.match(await (await call('/gateway-orders',null,s)).text(),/fully refunded/);
+ const refundAnalytics=await call('/admin/gateway-summary',null,a);
+ assert.equal(refundAnalytics.status,200);
+ const refundHtml=await refundAnalytics.text();
+ assert.match(refundHtml,/NPR 99 fully refunded/);
+ assert.match(refundHtml,/retained/);
+ const refundCsv=await (await call('/admin/gateway-export',null,a)).text();
+ assert.match(refundCsv,/full_refunded_at,original_amount_npr,discount_percent/);
+ const refundLine=refundCsv.split('\r\n').find(line=>line.startsWith('"'+refund.id+'"'));
+ assert.ok(refundLine);
+ assert.match(refundLine,/"CI-PDF-/);
+ assert.equal(refundLine.split(',').length,10);
+ assert.notEqual(refundLine.split(',')[7],'""');
+
  const grant={email:student,material,decision:'grant'};
  assert.equal((await call('/admin/free-grants',grant,a)).status,200);
  assert.equal((await call(sandboxPath,null,s)).status,200);
