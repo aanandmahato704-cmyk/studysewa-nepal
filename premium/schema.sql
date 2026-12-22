@@ -116,4 +116,10 @@ CREATE TABLE IF NOT EXISTS owner_activity_log (
  created_at timestamptz NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS owner_activity_log_recent ON owner_activity_log(created_at DESC);
+CREATE TABLE IF NOT EXISTS sandbox_free_grants (
+ account_id uuid NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ material_id text NOT NULL REFERENCES premium_materials(id) ON DELETE CASCADE,
+ granted_at timestamptz NOT NULL DEFAULT now(),
+ PRIMARY KEY(account_id,material_id)
+);
 COMMIT;
