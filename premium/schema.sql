@@ -51,4 +51,14 @@ CREATE TABLE IF NOT EXISTS material_documents (
  pdf_data bytea NOT NULL CHECK (octet_length(pdf_data) BETWEEN 8 AND 5242880),
  updated_at timestamptz NOT NULL DEFAULT now()
 );
+CREATE TABLE IF NOT EXISTS sandbox_gateway_orders (
+ transaction_uuid text PRIMARY KEY,
+ package_id text NOT NULL CHECK(package_id IN ('subject','pyq','semester','annual')),
+ amount_npr integer NOT NULL CHECK(amount_npr>0),
+ status text NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','verified')),
+ gateway_reference text UNIQUE,
+ created_at timestamptz NOT NULL DEFAULT now(),
+ verified_at timestamptz,
+ CHECK ((status='pending' AND gateway_reference IS NULL AND verified_at IS NULL) OR (status='verified' AND gateway_reference IS NOT NULL AND verified_at IS NOT NULL))
+);
 COMMIT;
