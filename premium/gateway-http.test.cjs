@@ -90,7 +90,18 @@ test('material checkout HTTP authorization and price snapshot',{skip:!process.en
  await p.query("UPDATE sandbox_gateway_orders SET status='verified',gateway_reference=$2,verified_at=now()-interval '364 days' WHERE transaction_uuid=$1",[annualOrder.transaction_uuid,'ANNUAL-'+id]);
  assert.match(await (await fetch(library,{headers})).text(),/HTTP fixture/);
  await p.query("UPDATE sandbox_gateway_orders SET material_id=$2 WHERE transaction_uuid=$1",[order.transaction_uuid,id]);
- for(let i=0;i<17;i++)assert.equal((await fetch(url,{headers})).status,200);
+ await p.query('UPDATE sandbox_material_catalog SET discount_percent=25 WHERE material_id=$1',[id]);
+ await p.query('UPDATE sandbox_catalog_packages SET discount_percent=20 WHERE id=$1',[id]);
+ assert.match(await (await fetch(url+'&discount=90',{headers})).text(),/name="total_amount" value="150"/);
+ assert.match(await (await fetch(bundle+'&discount=90',{headers})).text(),/name="total_amount" value="800"/);
+ const discountedMaterial=(await p.query('SELECT * FROM sandbox_gateway_orders WHERE material_id=$1 AND discount_percent=25',[id])).rows[0];
+ const discountedBundle=(await p.query('SELECT * FROM sandbox_gateway_orders WHERE catalog_package_id=$1 AND discount_percent=20',[id])).rows[0];
+ assert.equal(discountedMaterial.original_amount_npr,200);assert.equal(discountedMaterial.amount_npr,150);
+ assert.equal(discountedBundle.original_amount_npr,999);assert.equal(discountedBundle.amount_npr,800);
+ await p.query('UPDATE sandbox_material_catalog SET discount_percent=0 WHERE material_id=$1',[id]);
+ await p.query('UPDATE sandbox_catalog_packages SET discount_percent=0 WHERE id=$1',[id]);
+ assert.equal((await p.query('SELECT amount_npr FROM sandbox_gateway_orders WHERE transaction_uuid=$1',[discountedBundle.transaction_uuid])).rows[0].amount_npr,800);
+ for(let i=0;i<15;i++)assert.equal((await fetch(url,{headers})).status,200);
  assert.equal((await fetch(url,{headers})).status,429);
  assert.equal((await p.query('SELECT count(*)::int AS n FROM sandbox_gateway_orders WHERE account_id=$1',[a])).rows[0].n,20);
 
