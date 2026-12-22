@@ -117,7 +117,10 @@ test('material checkout HTTP authorization and price snapshot',{skip:!process.en
  assert.equal((await checkout(url+'&coupon='+coupon,{headers})).status,400);
  await p.query("UPDATE sandbox_coupons SET enabled=true,expires_at=now()-interval '1 day' WHERE code=$1",[coupon]);
  assert.equal((await checkout(url+'&coupon='+coupon,{headers})).status,400);
- for(let i=0;i<13;i++)assert.equal((await checkout(url,{headers})).status,200);
+ const burst=await Promise.all(Array.from({length:18},()=>checkout(url,{headers})));
+ assert.equal(burst.filter(x=>x.status===200).length,13);
+ assert.equal(burst.filter(x=>x.status===429).length,5);
+ await Promise.all(burst.map(x=>x.text()));
  assert.equal((await checkout(url,{headers})).status,429);
  assert.equal((await p.query('SELECT count(*)::int AS n FROM sandbox_gateway_orders WHERE account_id=$1',[a])).rows[0].n,20);
 
