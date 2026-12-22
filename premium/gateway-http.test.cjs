@@ -41,6 +41,11 @@ test('material checkout HTTP authorization and price snapshot',{skip:!process.en
  await p.query("UPDATE sandbox_gateway_orders SET status='verified',gateway_reference=$2,verified_at=now() WHERE transaction_uuid=$1",[bo.transaction_uuid,'BUNDLE-'+id]);
  assert.equal((await fetch(pdf,{headers})).status,200);
  assert.equal((await fetch(pdf)).status,401);
+ await p.query("UPDATE sandbox_gateway_orders SET access_duration_days=365,verified_at=now()-interval '366 days' WHERE transaction_uuid=$1",[bo.transaction_uuid]);
+ assert.equal((await fetch(pdf,{headers})).status,403);
+ await p.query("UPDATE sandbox_gateway_orders SET verified_at=now()-interval '364 days' WHERE transaction_uuid=$1",[bo.transaction_uuid]);
+ assert.equal((await fetch(pdf,{headers})).status,200);
+
  const fields={transaction_code:'CI-'+id,status:'COMPLETE',total_amount:'137',transaction_uuid:order.transaction_uuid,product_code:'EPAYTEST',signed_field_names:'transaction_code,status,total_amount,transaction_uuid,product_code,signed_field_names'};
  const sign=d=>crypto.createHmac('sha256',process.env.ESEWA_TEST_SECRET).update(d.signed_field_names.split(',').map(k=>k+'='+d[k]).join(',')).digest('base64');
  const callback=d=>base+'/payment/esewa/success?data='+encodeURIComponent(Buffer.from(JSON.stringify(d)).toString('base64'));
