@@ -50,7 +50,10 @@ test('account and payment authorization journey',{skip:!process.env.DATABASE_URL
  assert.match(await (await call('/',null,s)).text(),/Staff note portal/);
  assert.doesNotMatch(await (await call('/',null,o)).text(),/Staff note portal/);
  assert.equal((await call('/admin/staff-review',{id:note.id,decision:'accepted'},s)).status,403);
- assert.equal((await call('/admin/staff-review',{id:note.id,decision:'accepted'},a)).status,200);
+ assert.equal((await call('/admin/staff-review',{id:note.id,decision:'accepted'},a)).status,400);
+ assert.equal((await call('/admin/staff-review',{id:note.id,decision:'accepted',price:'0'},a)).status,400);
+ assert.equal((await call('/admin/staff-review',{id:note.id,decision:'accepted',price:'149'},a)).status,200);
+ assert.equal((await p.query('SELECT price_npr FROM premium_materials WHERE id=$1',['staff-'+note.id])).rows[0].price_npr,149);
  const staffDraft=(await p.query('SELECT published,price_npr FROM premium_materials WHERE id=$1',['staff-'+note.id])).rows[0];assert.equal(staffDraft.published,false);
  assert.deepEqual((await p.query('SELECT pdf_data FROM material_documents WHERE material_id=$1',['staff-'+note.id])).rows[0].pdf_data,staffPdf);
  assert.equal((await uploadStaff(s)).status,404);
