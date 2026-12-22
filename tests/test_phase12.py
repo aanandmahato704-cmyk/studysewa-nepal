@@ -27,7 +27,10 @@ class Validation(unittest.TestCase):
                 self.assertEqual([s["number"] for s in p["semesters"]], list(range(1,9)))
                 for sem in p["semesters"]:
                     for subject in sem["subjects"]:
-                        self.assertIn(subject["note"], ids)
+                        if subject.get("note"):
+                            self.assertIn(subject["note"], ids)
+                        else:
+                            self.assertEqual(subject["coverage"], "catalog-only")
                         self.assertTrue(subject["source"].startswith("https://"))
         self.assertIn('library.html', Path("index.html").read_text())
 
