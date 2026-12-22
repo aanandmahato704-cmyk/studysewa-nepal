@@ -132,6 +132,9 @@ async function account(req,res,u){
  const response=await fetch(q,{signal:AbortSignal.timeout(10000),redirect:'error'});
  if(!response.ok)throw Error('provider unavailable');
  const s=await response.json();
+ if(s.product_code==='EPAYTEST'&&s.transaction_uuid===o.transaction_uuid&&Number(String(s.total_amount).replace(/,/g,''))===o.amount_npr&&['PENDING','AMBIGUOUS','NOT_FOUND','CANCELED','FULL_REFUND','PARTIAL_REFUND'].includes(s.status)){
+ return html(res,409,'Provider reports '+s.status,'<p>No new access granted. This observation does not permanently close the order; check again if the provider status changes.</p>'+back);
+ }
  if(s.status!=='COMPLETE'||s.product_code!=='EPAYTEST'||s.transaction_uuid!==o.transaction_uuid||Number(String(s.total_amount).replace(/,/g,''))!==o.amount_npr||typeof s.ref_id!=='string'||!s.ref_id.trim()||s.ref_id.length>200)return html(res,409,'Test payment not verified',back);
  const saved=await p.query("UPDATE sandbox_gateway_orders SET status='verified',gateway_reference=$2,verified_at=now() WHERE transaction_uuid=$1 AND status='pending' RETURNING transaction_uuid",[o.transaction_uuid,s.ref_id]);
  if(!saved.rowCount){const existing=(await p.query('SELECT gateway_reference FROM sandbox_gateway_orders WHERE transaction_uuid=$1',[o.transaction_uuid])).rows[0];if(existing?.gateway_reference!==s.ref_id)return html(res,409,'Reference mismatch',back);}
