@@ -62,6 +62,11 @@ let p=packages.find(p=>p.id===u.searchParams.get('package')),id,amount;
 try{const pool=await gatewayPool();const raw=(req.headers.cookie||'').match(/(?:^|;\s*)__Host-studysewa=([a-f0-9]{64})(?:;|$)/)?.[1];const account=raw?(await pool.query('SELECT account_id FROM sessions WHERE token_hash=$1 AND expires_at>now()',[db.tokenHash(raw)])).rows[0]:null;
 const material=u.searchParams.get('material');
 const bundle=u.searchParams.get('bundle');
+if(material!==null&&bundle!==null)return page(res,400,'Select one purchase type','');
+if((material!==null||bundle!==null)&&account){
+const recent=(await pool.query("SELECT count(*)::int AS n FROM sandbox_gateway_orders WHERE account_id=$1 AND created_at>now()-interval '10 minutes'",[account.account_id])).rows[0].n;
+if(recent>=20)return page(res,429,'Too many checkout attempts','<p>Try again in ten minutes.</p>');
+}
 if(bundle!==null){
 if(!account)return page(res,401,'Login required','<p><a href="/account/login">Login</a></p>');
 const client=await pool.connect();
