@@ -1,0 +1,14 @@
+name: Phase 1 and 2 validation
+on:
+  pull_request:
+  push:
+    branches: ['dev/phase-1-2-library-stability']
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s tests -p 'test_phase12.py'
+      - run: node --check library.js
