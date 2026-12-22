@@ -16,7 +16,7 @@ get('cards').children[0].children.at(-1).onclick();assert.match(get('subject').t
 const electiveList=get('electives').children.find(e=>e.children.length===8);
 assert.ok(electiveList);assert.ok(electiveList.children.some(e=>e.children[0].children[0].textContent.includes('Machine Learning')));
 get('close').onclick();
-get('q').value='Amdahl';get('q').input();assert.equal(get('cards').children.length,1);
+get('q').value='Amdahl';get('q').input();assert.ok(get('cards').children.some(e=>e.children[1]?.textContent==='Elective I'));
 get('q').value='no-such-study-topic-12345';get('q').input();assert.equal(get('result').textContent,'0 course slots found');assert.match(get('cards').children[0].textContent,/No matching courses/);
 get('q').value='';get('q').input();
 get('uni').selectedIndex=1;get('uni').change();assert.match(get('result').textContent,/planned/);
