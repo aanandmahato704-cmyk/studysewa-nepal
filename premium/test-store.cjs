@@ -8,6 +8,17 @@ assert.equal(get('cards').children.length,50);assert.equal(get('sem').children.l
 get('sem').children[3].onclick();assert.equal(get('cards').children.length,7);
 get('q').value='Data Structure';get('q').input();assert.equal(get('cards').children.length,1);
 get('cards').children[0].children.at(-1).onclick();assert.equal(get('detail').open,true);assert.match(get('answer').textContent,/11/);get('close').onclick();assert.equal(get('detail').open,false);
+assert.equal(vm.runInContext('Object.keys(electiveGuides).length',context),29);
+assert.ok(vm.runInContext('electives.flat().every(e=>typeof electiveGuides[e]==="string" && electiveGuides[e].length>100)',context));
+get('q').value='';get('sem').children[0].onclick();
+get('q').value='BCE6804';get('q').input();assert.equal(get('cards').children.length,1);
+get('cards').children[0].children.at(-1).onclick();assert.match(get('subject').textContent,/Elective I/);
+const electiveList=get('electives').children.find(e=>e.children.length===8);
+assert.ok(electiveList);assert.ok(electiveList.children.some(e=>e.children[0].children[0].textContent.includes('Machine Learning')));
+get('close').onclick();
+get('q').value='Amdahl';get('q').input();assert.equal(get('cards').children.length,1);
+get('q').value='no-such-study-topic-12345';get('q').input();assert.equal(get('cards').children.length,0);
+get('q').value='';get('q').input();
 get('uni').selectedIndex=1;get('uni').change();assert.match(get('result').textContent,/planned/);
 assert.equal(get('plans').children.length,4);assert.ok(get('plans').children.every(e=>e.children.at(-1).disabled));
 assert.ok(!/khalti/i.test(html));assert.match(html,/Real payments and purchases are disabled/);
