@@ -17,7 +17,7 @@ const electiveList=get('electives').children.find(e=>e.children.length===8);
 assert.ok(electiveList);assert.ok(electiveList.children.some(e=>e.children[0].children[0].textContent.includes('Machine Learning')));
 get('close').onclick();
 get('q').value='Amdahl';get('q').input();assert.equal(get('cards').children.length,1);
-get('q').value='no-such-study-topic-12345';get('q').input();assert.equal(get('cards').children.length,0);
+get('q').value='no-such-study-topic-12345';get('q').input();assert.equal(get('result').textContent,'0 course slots found');assert.match(get('cards').children[0].textContent,/No matching courses/);
 get('q').value='';get('q').input();
 get('uni').selectedIndex=1;get('uni').change();assert.match(get('result').textContent,/planned/);
 assert.equal(get('plans').children.length,4);assert.ok(get('plans').children.every(e=>e.children.at(-1).disabled));
