@@ -18,11 +18,11 @@ GENERIC = re.compile(r"^(notice[s]?|announcement[s]?|exam|exams schedule|exam sc
 class Links(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.links=[]; self.href=None; self.parts=[]; self.row=None; self.rowlinks=[]; self.recent=[]
+        self.links=[]; self.href=None; self.parts=[]; self.row=None; self.rowlinks=[]; self.recent=[]; self.anchor_label=""
     def handle_starttag(self, tag, attrs):
         if tag == "tr": self.row=[]; self.rowlinks=[]
         if tag == "a":
-            self.href=dict(attrs).get("href"); self.parts=[]
+            a=dict(attrs); self.href=a.get("href"); self.parts=[]; self.anchor_label=a.get("title") or a.get("aria-label") or ""
     def handle_data(self, data):
         if data.strip() and self.href is None: self.recent.append(data.strip()); self.recent=self.recent[-6:]
         if self.href is not None: self.parts.append(data)
@@ -30,6 +30,8 @@ class Links(HTMLParser):
     def handle_endtag(self, tag):
         if tag=="a" and self.href is not None:
             title=" ".join(" ".join(self.parts).split())
+            if not title or GENERIC.fullmatch(title):
+                title=self.anchor_label.strip() or title
             if title.lower()=="view details" and re.search(r"/(?:general|exam)-notice/\d+/?$", self.href):
                 title=" ".join(" ".join(self.recent[-2:]).split())
             self.links.append((self.href, title))
@@ -45,6 +47,7 @@ def domain(url):
 def extract(name, base, resolved, parser):
     found={}
     for href,title in parser.links:
+        title=" ".join(title.split())
         if not href or href.startswith("#"): continue
         url=urljoin(resolved,href).split("#")[0]
         u=urlsplit(url)
@@ -54,13 +57,14 @@ def extract(name, base, resolved, parser):
         # Do not treat menu links or undated event titles as announcements.
         if domain(base) == "puexam.edu.np" and urlsplit(base).path in ("", "/"):
             event = re.fullmatch(r"/(exam|result)-event-new/\d+/?", u.path)
-            if not event or not re.match(r"^\(\d{4}[./-]\d{1,2}[./-]\d{1,2}\)\s*:", title):
+            if not event or not re.search(r"\d{4}[./-]\d{1,2}[./-]\d{1,2}", title):
                 continue
             title = ("Exam update: " if event.group(1) == "exam" else "Result update: ") + title
         if not 12<=len(title)<=350 or GENERIC.fullmatch(title) or not PATTERN.search(title): continue
         # Historical dates must not be presented as current announcements.
         historical=bool(re.search(r"\b20(?:[01]\d|2[0-5]|7\d|8[01])[./-]\d{1,2}[./-]\d{1,2}\b", title))
-        found[url]={"title":title,"source":name,"url":url,"stale":historical}
+        if url not in found:
+            found[url]={"title":title,"source":name,"url":url,"stale":historical}
     return list(found.values())[:18]
 
 def collect_once(name, base):
@@ -95,7 +99,7 @@ def main():
             items.extend(rows); states.append({"source":name,"url":base,"status":"collected","count":len(rows)})
         except Exception as exc:
             print(f"::warning::{name}: {str(exc)[:180]}")
-            items.extend(dict(x,stale=True) for x in old if x.get("source")==name and not GENERIC.fullmatch(x.get("title","")) and x.get("url","").rstrip("/")!= "https://www.puexam.edu.np/exam-schedule-new")
+            items.extend(dict(x,stale=True) for x in old if isinstance(x,dict) and domain(x.get("url",""))==domain(base) and urlsplit(x.get("url","")).scheme=="https" and x.get("source")==name and not GENERIC.fullmatch(x.get("title","")) and x.get("url","").rstrip("/")!= "https://www.puexam.edu.np/exam-schedule-new")
             states.append({"source":name,"url":base,"status":"unavailable or no matching links","detail":str(exc)[:180]})
         time.sleep(2)
     ok=sum(s["status"]=="collected" for s in states)
