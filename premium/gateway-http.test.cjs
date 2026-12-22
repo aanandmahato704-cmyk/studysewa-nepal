@@ -69,7 +69,22 @@ test('material checkout HTTP authorization and price snapshot',{skip:!process.en
  assert.equal(verified.status,'verified');assert.equal(verified.gateway_reference,fields.transaction_code);
  }finally{global.fetch=originalFetch;}
  assert.equal((await fetch(url+'&bundle='+id,{headers})).status,400);
- for(let i=0;i<18;i++)assert.equal((await fetch(url,{headers})).status,200);
+ await p.query("UPDATE sandbox_catalog_packages SET kind='annual',price_npr=999 WHERE id=$1",[id]);
+ await p.query("INSERT INTO sandbox_package_materials(package_id,material_id) VALUES($1,$1)",[id]);
+ const annual=await fetch(bundle,{headers});assert.equal(annual.status,200);
+ assert.match(await annual.text(),/name="total_amount" value="999"/);
+ const annualOrder=(await p.query("SELECT * FROM sandbox_gateway_orders WHERE catalog_package_id=$1 AND package_id='annual'",[id])).rows[0];
+ assert.equal(annualOrder.access_duration_days,365);
+ assert.equal(annualOrder.amount_npr,999);
+ assert.equal(annualOrder.account_id,a);
+ const library=base+'/account/sandbox-library';
+ await p.query("UPDATE sandbox_gateway_orders SET verified_at=now()-interval '366 days' WHERE transaction_uuid=$1",[bo.transaction_uuid]);
+ await p.query("UPDATE sandbox_gateway_orders SET material_id=NULL WHERE transaction_uuid=$1",[order.transaction_uuid]);
+ assert.doesNotMatch(await (await fetch(library,{headers})).text(),/HTTP fixture/);
+ await p.query("UPDATE sandbox_gateway_orders SET status='verified',gateway_reference=$2,verified_at=now()-interval '364 days' WHERE transaction_uuid=$1",[annualOrder.transaction_uuid,'ANNUAL-'+id]);
+ assert.match(await (await fetch(library,{headers})).text(),/HTTP fixture/);
+ await p.query("UPDATE sandbox_gateway_orders SET material_id=$2 WHERE transaction_uuid=$1",[order.transaction_uuid,id]);
+ for(let i=0;i<17;i++)assert.equal((await fetch(url,{headers})).status,200);
  assert.equal((await fetch(url,{headers})).status,429);
  assert.equal((await p.query('SELECT count(*)::int AS n FROM sandbox_gateway_orders WHERE account_id=$1',[a])).rows[0].n,20);
 
