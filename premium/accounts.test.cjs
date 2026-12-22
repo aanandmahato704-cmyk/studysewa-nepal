@@ -36,6 +36,9 @@ test('account and payment authorization journey',{skip:!process.env.DATABASE_URL
  const order=(await p.query('SELECT id,amount_npr FROM payment_orders WHERE reference=$1',[ref])).rows[0];
  assert.equal(order.amount_npr,99);
  const draft=material+'-draft',note='Original CI fixture. '.repeat(12);
+ assert.equal((await call('/admin/material-content',{id:material,title:'Replacement',body:note,mode:'edit'},a)).status,409);
+ const original=(await p.query('SELECT title,body,published FROM premium_materials WHERE id=$1',[material])).rows[0];
+ assert.equal(original.title,'CI fixture');assert.equal(original.body,'CI content');assert.equal(original.published,true);
  assert.equal((await call('/admin/material-content',{id:draft,title:'Draft fixture',body:note,mode:'create'},s)).status,403);
  assert.equal((await call('/admin/material-content',{id:draft,title:'Draft fixture',body:note,mode:'create'},a)).status,200);
  assert.equal((await call('/admin/material-content',{id:draft,title:'Duplicate',body:note,mode:'create'},a)).status,409);
