@@ -67,6 +67,14 @@ if((material!==null||bundle!==null)&&account){
 const recent=(await pool.query("SELECT count(*)::int AS n FROM sandbox_gateway_orders WHERE account_id=$1 AND created_at>now()-interval '10 minutes'",[account.account_id])).rows[0].n;
 if(recent>=20)return page(res,429,'Too many checkout attempts','<p>Try again in ten minutes.</p>');
 }
+const couponCode=(u.searchParams.get('coupon')||'').trim().toUpperCase();
+let coupon=null;
+if(couponCode){
+ if(!account||(!material&&!bundle))return page(res,400,'Coupon requires a signed-in catalogue purchase','');
+ if(!/^[A-Z0-9-]{3,32}$/.test(couponCode))return page(res,400,'Invalid coupon','');
+ coupon=(await pool.query('SELECT code,discount_percent FROM sandbox_coupons WHERE code=$1 AND enabled AND expires_at>now()',[couponCode])).rows[0];
+ if(!coupon)return page(res,400,'Coupon unavailable or expired','');
+}
 if(bundle!==null){
 if(!account)return page(res,401,'Login required','<p><a href="/account/login">Login</a></p>');
 const client=await pool.connect();
@@ -78,15 +86,16 @@ const items=(await client.query('SELECT m.id FROM sandbox_package_materials i JO
 const count=(await client.query('SELECT count(*)::int AS n FROM sandbox_package_materials WHERE package_id=$1',[bundle])).rows[0].n;
 if(!items.length||items.length!==count){await client.query('ROLLBACK');return page(res,409,'Package contents unavailable','');}
 id=pkg.kind+'-'+crypto.randomUUID();
-const discounted=Math.max(1,Math.ceil(pkg.price_npr*(100-pkg.discount_percent)/100));
-await client.query('INSERT INTO sandbox_gateway_orders(transaction_uuid,package_id,amount_npr,account_id,catalog_package_id,access_duration_days,original_amount_npr,discount_percent) VALUES($1,$2,$3,$4,$5,$6,$7,$8)',[id,pkg.kind,discounted,account.account_id,pkg.id,pkg.kind==='annual'?365:null,pkg.price_npr,pkg.discount_percent]);
+const effectiveDiscount=Math.max(pkg.discount_percent,coupon?.discount_percent||0);
+const discounted=Math.max(1,Math.ceil(pkg.price_npr*(100-effectiveDiscount)/100));
+await client.query('INSERT INTO sandbox_gateway_orders(transaction_uuid,package_id,amount_npr,account_id,catalog_package_id,access_duration_days,original_amount_npr,discount_percent,coupon_code) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9)',[id,pkg.kind,discounted,account.account_id,pkg.id,pkg.kind==='annual'?365:null,pkg.price_npr,effectiveDiscount,coupon?.code||null]);
 await client.query('INSERT INTO sandbox_order_items(transaction_uuid,material_id) SELECT $1,unnest($2::text[])',[id,items.map(i=>i.id)]);
 await client.query('COMMIT');p={id:pkg.kind,name:pkg.title,priceNpr:discounted};
 }catch(e){await client.query('ROLLBACK');throw e;}finally{client.release();}
 }else if(material!==null){
 if(!account)return page(res,401,'Login required','<p><a href="/account/login">Login</a></p>');
 id='subject-'+crypto.randomUUID();
-const row=(await pool.query("INSERT INTO sandbox_gateway_orders(transaction_uuid,package_id,amount_npr,account_id,material_id,original_amount_npr,discount_percent) SELECT $1,'subject',greatest(1,ceil(m.price_npr::numeric*(100-c.discount_percent)/100)::int),$2,m.id,m.price_npr,c.discount_percent FROM premium_materials m JOIN sandbox_material_catalog c ON c.material_id=m.id WHERE m.id=$3 AND m.published AND c.enabled RETURNING amount_npr",[id,account.account_id,material])).rows[0];
+const row=(await pool.query("INSERT INTO sandbox_gateway_orders(transaction_uuid,package_id,amount_npr,account_id,material_id,original_amount_npr,discount_percent,coupon_code) SELECT $1,'subject',greatest(1,ceil(m.price_npr::numeric*(100-greatest(c.discount_percent,$4::int))/100)::int),$2,m.id,m.price_npr,greatest(c.discount_percent,$4::int),$5 FROM premium_materials m JOIN sandbox_material_catalog c ON c.material_id=m.id WHERE m.id=$3 AND m.published AND c.enabled RETURNING amount_npr",[id,account.account_id,material,coupon?.discount_percent||0,coupon?.code||null])).rows[0];
 if(!row)return page(res,404,'Test material unavailable','<p>No payment request issued.</p>');
 p={id:'subject',name:'Sandbox material '+material,priceNpr:row.amount_npr};
 }else{
