@@ -1,0 +1,44 @@
+const db=require('./database.cjs');
+const crypto=require('node:crypto');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const origin='https://studysewa-premium-api.onrender.com';
+let ready;
+const limits=new Map();
+function limited(key){const now=Date.now();for(const [k,v] of limits)if(v.until<now)limits.delete(k);if(limits.size>10000)return true;let v=limits.get(key);if(!v){v={n:0,until:now+600000};limits.set(key,v);}return ++v.n>10;}
+function html(res,status,title,body){res.writeHead(status,{'Content-Type':'text/html; charset=utf-8','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'"});res.end('<!doctype html><html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><style>body{font:16px system-ui;max-width:720px;margin:auto;padding:24px}input,button,select{font:inherit;padding:10px;max-width:100%;box-sizing:border-box}label{display:block;margin:12px 0}article{border:1px solid #aaa;padding:12px;margin:12px 0}</style><h1>'+esc(title)+'</h1><p>TEST ONLY — do not transfer money.</p>'+body+'</html>');}
+const form=(action,body)=>'<form method="post" action="/account/'+action+'">'+body+'</form>';
+const credentials='<label>Email <input type="email" name="email" required maxlength="254"></label><label>Password <input type="password" name="password" required minlength="12" maxlength="128"></label>';
+async function account(req,res,u){
+ const route=u.pathname.slice('/account'.length)||'/';
+ if(req.method==='POST'&&req.headers.origin!==origin)return html(res,403,'Request denied','Invalid origin.');
+ if(!ready)ready=db.migrate().catch(e=>{ready=null;throw e;});
+ await ready;const p=db.getPool();
+ const raw=(req.headers.cookie||'').match(/(?:^|;\s*)__Host-studysewa=([a-f0-9]{64})(?:;|$)/)?.[1];
+ const user=raw?(await p.query('SELECT a.id,a.email,a.role FROM sessions s JOIN accounts a ON a.id=s.account_id WHERE s.token_hash=$1 AND s.expires_at>now()',[db.tokenHash(raw)])).rows[0]:null;
+ if(req.method==='GET'&&route==='/login')return html(res,200,'Student login',form('login',credentials+'<button>Login</button>')+'<a href="/account/register">Register</a>');
+ if(req.method==='GET'&&route==='/register')return html(res,200,'Test account registration',form('register',credentials+'<button>Register</button>'));
+ let f;
+ if(req.method==='POST'){
+ if(!String(req.headers['content-type']).startsWith('application/x-www-form-urlencoded'))return html(res,415,'Invalid form','');
+ let body='';for await(const c of req){body+=c;if(Buffer.byteLength(body)>4096)return html(res,413,'Request too large','');}f=new URLSearchParams(body);
+ }
+ if(req.method==='POST'&&['/login','/register'].includes(route)){
+ const email=(f.get('email')||'').trim().toLowerCase(),password=f.get('password')||'';
+ if(limited('ip:'+req.socket.remoteAddress)||limited('email:'+email))return html(res,429,'Try again later','');
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>254||password.length<12||Buffer.byteLength(password)>256)return html(res,400,'Invalid credentials','');
+ if(route==='/register'){const hash=await db.hashPassword(password);await p.query("INSERT INTO accounts(email,password_hash,role) VALUES($1,$2,'student') ON CONFLICT(email) DO NOTHING",[email,hash]);return html(res,200,'Registration processed','<a href="/account/login">Login</a>');}
+ const a=(await p.query('SELECT id,password_hash FROM accounts WHERE email=$1',[email])).rows[0];
+ if(!a||!await db.verifyPassword(password,a.password_hash))return html(res,401,'Invalid credentials','');
+ const t=db.sessionToken();await p.query("INSERT INTO sessions(token_hash,account_id,expires_at) VALUES($1,$2,now()+interval '8 hours')",[db.tokenHash(t),a.id]);res.setHeader('Set-Cookie','__Host-studysewa='+t+'; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=28800');res.writeHead(303,{Location:'/account/'});return res.end();
+ }
+ if(!user)return html(res,401,'Login required','<a href="/account/login">Login</a>');
+ if(req.method==='POST'&&route==='/logout'){await p.query('DELETE FROM sessions WHERE token_hash=$1',[db.tokenHash(raw)]);res.setHeader('Set-Cookie','__Host-studysewa=; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=0');return html(res,200,'Logged out','<a href="/account/login">Login</a>');}
+ if(route.startsWith('/admin')&&user.role!=='admin')return html(res,403,'Access denied','');
+ if(req.method==='GET'&&route==='/'){const materials=(await p.query('SELECT id,title,price_npr FROM premium_materials WHERE published ORDER BY title')).rows;const orders=(await p.query('SELECT o.status,o.amount_npr,m.title,m.id FROM payment_orders o JOIN premium_materials m ON m.id=o.material_id WHERE o.account_id=$1 ORDER BY o.created_at DESC',[user.id])).rows;return html(res,200,'Student dashboard',form('logout','<button>Logout</button>')+(user.role==='admin'?'<a href="/account/admin">Admin review</a>':'')+'<h2>Materials</h2>'+materials.map(m=>'<article>'+esc(m.title)+' — NPR '+m.price_npr+form('order','<input type="hidden" name="material" value="'+esc(m.id)+'"><label>Fictional TEST reference <input name="reference" required></label><button>Submit test order</button>')+'</article>').join('')+'<h2>Purchase history</h2>'+orders.map(o=>'<p>'+esc(o.title)+' — '+esc(o.status)+(o.status==='approved'?' <a href="/account/read?id='+encodeURIComponent(o.id)+'">Read</a>':'')+'</p>').join(''));}
+ if(req.method==='POST'&&route==='/order'){if(limited('order:'+user.id))return html(res,429,'Try later','');const ref=(f.get('reference')||'').toUpperCase();if(!/^TEST-[A-Z0-9]{6,40}$/.test(ref))return html(res,400,'Fictional reference required','');const r=await p.query("INSERT INTO payment_orders(account_id,material_id,amount_npr,reference) SELECT $1,id,price_npr,$3 FROM premium_materials WHERE id=$2 AND published ON CONFLICT(reference) DO NOTHING RETURNING id",[user.id,f.get('material'),ref]);return html(res,r.rowCount?201:409,r.rowCount?'Test order saved':'Invalid or duplicate order','<a href="/account/">Dashboard</a>');}
+ if(req.method==='GET'&&route==='/read'){const r=await p.query('SELECT m.title,m.body FROM premium_materials m JOIN entitlements e ON e.material_id=m.id WHERE m.id=$1 AND e.account_id=$2',[u.searchParams.get('id'),user.id]);return r.rowCount?html(res,200,r.rows[0].title,'<article style="white-space:pre-wrap">'+esc(r.rows[0].body)+'</article>'):html(res,403,'Purchase required','');}
+ if(req.method==='GET'&&route==='/admin'){const rows=(await p.query('SELECT o.id,o.reference,o.amount_npr,o.status,a.email FROM payment_orders o JOIN accounts a ON a.id=o.account_id ORDER BY o.created_at DESC LIMIT 100')).rows;return html(res,200,'Administrator test review',rows.map(o=>'<article>'+esc(o.email)+' '+esc(o.reference)+' NPR '+o.amount_npr+' '+esc(o.status)+(o.status==='pending'?form('admin/review','<input type="hidden" name="id" value="'+o.id+'"><button name="decision" value="approved">Approve test</button><button name="decision" value="rejected">Reject test</button>'):'')+'</article>').join(''));}
+ if(req.method==='POST'&&route==='/admin/review'){const decision=f.get('decision'),id=f.get('id');if(!['approved','rejected'].includes(decision)||! /^[a-f0-9-]{36}$/.test(id||''))return html(res,400,'Invalid review','');const c=await p.connect();try{await c.query('BEGIN');const r=await c.query("UPDATE payment_orders SET status=$1,reviewed_at=now(),reviewed_by=$2 WHERE id=$3 AND status='pending' RETURNING account_id,material_id,id",[decision,user.id,id]);if(!r.rowCount){await c.query('ROLLBACK');return html(res,409,'Already reviewed or missing','');}const o=r.rows[0];if(decision==='approved')await c.query('INSERT INTO entitlements(account_id,material_id,order_id) VALUES($1,$2,$3) ON CONFLICT(account_id,material_id) DO NOTHING',[o.account_id,o.material_id,o.id]);await c.query('COMMIT');return html(res,200,'Review saved','<a href="/account/admin">Review dashboard</a>');}catch(e){await c.query('ROLLBACK');throw e;}finally{c.release();}}
+ return html(res,404,'Not found','');
+}
+module.exports={account};
