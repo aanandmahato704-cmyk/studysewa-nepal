@@ -1,0 +1,14 @@
+name: Phase 3 curriculum validation
+on:
+  pull_request:
+  push:
+    branches: [dev/phase-3-academic-content]
+permissions:
+  contents: read
+jobs:
+  catalog:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tests/test_phase3.py
+      - run: node --check library.js
