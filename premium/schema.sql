@@ -1,4 +1,6 @@
 BEGIN;
+-- Serialize schema migrations across concurrent application and test processes.
+SELECT pg_advisory_xact_lock(1937012089, 1);
 CREATE TABLE IF NOT EXISTS accounts (
  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
  email text NOT NULL UNIQUE CHECK (email=lower(email)),
