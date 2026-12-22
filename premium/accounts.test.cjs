@@ -31,6 +31,13 @@ test('account and payment authorization journey',{skip:!process.env.DATABASE_URL
  assert.equal((await call('/order',{material,reference:ref},s)).status,409);
  const order=(await p.query('SELECT id,amount_npr FROM payment_orders WHERE reference=$1',[ref])).rows[0];
  assert.equal(order.amount_npr,99);
+ const draft=material+'-draft',note='Original CI fixture. '.repeat(12);
+ assert.equal((await call('/admin/material-content',{id:draft,title:'Draft fixture',body:note,mode:'create'},s)).status,403);
+ assert.equal((await call('/admin/material-content',{id:draft,title:'Draft fixture',body:note,mode:'create'},a)).status,200);
+ assert.equal((await call('/admin/material-content',{id:draft,title:'Duplicate',body:note,mode:'create'},a)).status,409);
+ assert.equal((await call('/admin/material-content',{id:draft,title:'Edited fixture',body:note+'Edited.',mode:'edit'},a)).status,200);
+ const saved=(await p.query('SELECT title,published FROM premium_materials WHERE id=$1',[draft])).rows[0];
+ assert.equal(saved.title,'Edited fixture');assert.equal(saved.published,false);
  assert.equal((await call('/admin/materials',null,s)).status,403);
  assert.equal((await call('/admin/materials',null,a)).status,200);
  assert.equal((await call('/admin/material-settings',{id:material,price:'199',published:'false'},s)).status,403);
@@ -59,5 +66,5 @@ test('account and payment authorization journey',{skip:!process.env.DATABASE_URL
  const newCookie=changed.headers.get('set-cookie').split(';')[0];
  assert.equal((await call('/logout',{},newCookie)).status,200);
  assert.equal((await call('/read?id='+material,null,s)).status,401);
- }finally{await new Promise(r=>server.close(r));await p.query('DELETE FROM entitlements WHERE material_id=$1',[material]);await p.query('DELETE FROM payment_orders WHERE material_id=$1',[material]);await p.query('DELETE FROM premium_materials WHERE id=$1',[material]);await p.query('DELETE FROM accounts WHERE email=ANY($1)',[[student,admin,other]]);await p.end();}
+ }finally{await new Promise(r=>server.close(r));await p.query('DELETE FROM entitlements WHERE material_id=$1',[material]);await p.query('DELETE FROM payment_orders WHERE material_id=$1',[material]);await p.query('DELETE FROM premium_materials WHERE id=ANY($1)',[[material,material+'-draft']]);await p.query('DELETE FROM accounts WHERE email=ANY($1)',[[student,admin,other]]);await p.end();}
 });
