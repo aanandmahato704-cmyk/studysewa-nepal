@@ -24,6 +24,7 @@ test('account and payment authorization journey',{skip:!process.env.DATABASE_URL
  assert.equal((await call('/register',{email:other,password})).status,200);
  assert.equal((await call('/login',{email:student,password:'incorrect-password'})).status,401);
  const s=await login(student),a=await login(admin),o=await login(other);
+ {
  assert.equal((await call('/staff',null,s)).status,403);
  assert.equal((await call('/admin/staff',{slot:'1',email:student},s)).status,403);
  assert.equal((await call('/admin/staff',{slot:'6',email:student},a)).status,400);
@@ -48,6 +49,7 @@ test('account and payment authorization journey',{skip:!process.env.DATABASE_URL
  assert.equal((await call('/admin/staff',{slot:'1',email:''},a)).status,200);
  assert.equal((await call('/staff',null,s)).status,403);
 
+ }
  assert.equal((await call('/admin',null,s)).status,403);
  const gatewayId='subject-'+suffix;
  await p.query("INSERT INTO sandbox_gateway_orders(transaction_uuid,package_id,amount_npr,account_id) SELECT $1,'subject',99,id FROM accounts WHERE email=$2",[gatewayId,student]);
