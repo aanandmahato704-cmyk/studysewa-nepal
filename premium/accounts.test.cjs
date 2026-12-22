@@ -26,6 +26,10 @@ test('account and payment authorization journey',{skip:!process.env.DATABASE_URL
  const s=await login(student),a=await login(admin),o=await login(other);
  assert.equal((await call('/admin',null,s)).status,403);
  assert.equal((await call('/read?id='+material,null,s)).status,403);
+ const pdf=Buffer.from('%PDF-1.4\n% synthetic authorization fixture, not a study document\n%%EOF');
+ await p.query("INSERT INTO material_documents(material_id,filename,pdf_data) VALUES($1,'fixture.pdf',$2)",[material,pdf]);
+ assert.equal((await call('/document?id='+material,null,s)).status,403);
+ assert.equal((await call('/document?id='+material)).status,401);
  const ref='TEST-'+suffix.toUpperCase();
  assert.equal((await call('/order',{material,reference:ref,amount:'1'},s)).status,201);
  assert.equal((await call('/order',{material,reference:ref},s)).status,409);
@@ -38,6 +42,12 @@ test('account and payment authorization journey',{skip:!process.env.DATABASE_URL
  assert.equal((await call('/admin/material-content',{id:draft,title:'Edited fixture',body:note+'Edited.',mode:'edit'},a)).status,200);
  const saved=(await p.query('SELECT title,published FROM premium_materials WHERE id=$1',[draft])).rows[0];
  assert.equal(saved.title,'Edited fixture');assert.equal(saved.published,false);
+ async function upload(id,cookie,bytes=pdf,origin='https://studysewa-premium-api.onrender.com'){return fetch(base+'/admin/document?id='+id,{method:'POST',headers:{origin,cookie,'content-type':'application/pdf'},body:bytes});}
+ assert.equal((await upload(draft,s)).status,403);
+ assert.equal((await upload(draft,a,pdf,'https://example.invalid')).status,403);
+ assert.equal((await upload(draft,a,Buffer.from('not a PDF'))).status,400);
+ assert.equal((await upload(draft,a)).status,201);
+ assert.equal((await upload(draft,a)).status,409);
  assert.equal((await call('/admin/materials',null,s)).status,403);
  assert.equal((await call('/admin/materials',null,a)).status,200);
  assert.equal((await call('/admin/material-settings',{id:material,price:'199',published:'false'},s)).status,403);
@@ -56,6 +66,9 @@ test('account and payment authorization journey',{skip:!process.env.DATABASE_URL
  assert.equal((await call('/admin/review',{id:order.id,decision:'approved'},a)).status,200);
  assert.equal((await call('/admin/review',{id:order.id,decision:'approved'},a)).status,409);
  assert.equal((await call('/read?id='+material,null,s)).status,200);
+ const download=await call('/document?id='+material,null,s);
+ assert.equal(download.status,200);assert.equal(download.headers.get('content-type'),'application/pdf');assert.deepEqual(Buffer.from(await download.arrayBuffer()),pdf);
+ assert.equal((await call('/document?id='+material,null,o)).status,403);
  assert.equal((await call('/read?id='+material,null,o)).status,403);
  assert.equal((await call('/password',{current:'wrong-password',next:'New-test-password-456!'},s)).status,401);
  assert.equal((await call('/password',{current:password,next:'New-test-password-456!'},s)).status,200);
