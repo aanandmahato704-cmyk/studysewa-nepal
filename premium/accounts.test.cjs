@@ -25,6 +25,14 @@ test('account and payment authorization journey',{skip:!process.env.DATABASE_URL
  assert.equal((await call('/login',{email:student,password:'incorrect-password'})).status,401);
  const s=await login(student),a=await login(admin),o=await login(other);
  assert.equal((await call('/admin',null,s)).status,403);
+ const gatewayId='subject-'+suffix;
+ await p.query("INSERT INTO sandbox_gateway_orders(transaction_uuid,package_id,amount_npr,account_id) SELECT $1,'subject',99,id FROM accounts WHERE email=$2",[gatewayId,student]);
+ assert.equal((await call('/gateway-orders')).status,401);
+ assert.equal((await call('/admin/gateway-orders',null,s)).status,403);
+ const own=await call('/gateway-orders',null,s);assert.equal(own.status,200);assert.match(await own.text(),/subject — NPR 99 — pending/);
+ const foreign=await call('/gateway-orders',null,o);assert.equal(foreign.status,200);assert.doesNotMatch(await foreign.text(),/subject — NPR 99 — pending/);
+ const ledger=await call('/admin/gateway-orders',null,a);assert.equal(ledger.status,200);assert.ok((await ledger.text()).includes(student));
+
  assert.equal((await call('/read?id='+material,null,s)).status,403);
  const pdf=Buffer.from('%PDF-1.4\n% synthetic authorization fixture, not a study document\n%%EOF');
  await p.query("INSERT INTO material_documents(material_id,filename,pdf_data) VALUES($1,'fixture.pdf',$2)",[material,pdf]);
@@ -95,5 +103,5 @@ test('account and payment authorization journey',{skip:!process.env.DATABASE_URL
  const newCookie=changed.headers.get('set-cookie').split(';')[0];
  assert.equal((await call('/logout',{},newCookie)).status,200);
  assert.equal((await call('/read?id='+material,null,s)).status,401);
- }finally{await new Promise(r=>server.close(r));await p.query('DELETE FROM entitlements WHERE material_id=$1',[material]);await p.query('DELETE FROM payment_orders WHERE material_id=$1',[material]);await p.query('DELETE FROM premium_materials WHERE id=ANY($1)',[[material,material+'-draft']]);await p.query('DELETE FROM accounts WHERE email=ANY($1)',[[student,admin,other]]);await p.end();}
+ }finally{await new Promise(r=>server.close(r));await p.query('DELETE FROM entitlements WHERE material_id=$1',[material]);await p.query('DELETE FROM payment_orders WHERE material_id=$1',[material]);await p.query('DELETE FROM premium_materials WHERE id=ANY($1)',[[material,material+'-draft']]);await p.query('DELETE FROM sandbox_gateway_orders WHERE transaction_uuid=$1',['subject-'+suffix]);await p.query('DELETE FROM accounts WHERE email=ANY($1)',[[student,admin,other]]);await p.end();}
 });
