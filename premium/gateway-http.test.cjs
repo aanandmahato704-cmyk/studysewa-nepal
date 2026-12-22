@@ -33,6 +33,12 @@ test('material checkout HTTP authorization and price snapshot',{skip:!process.en
  const bo=(await p.query('SELECT * FROM sandbox_gateway_orders WHERE catalog_package_id=$1',[id])).rows[0];
  assert.equal(bo.account_id,a);assert.equal(bo.amount_npr,399);
  assert.equal((await p.query('SELECT material_id FROM sandbox_order_items WHERE transaction_uuid=$1',[bo.transaction_uuid])).rows[0].material_id,id);
+ const history=await fetch(base+'/account/gateway-orders',{headers});assert.equal(history.status,200);
+ const historyHtml=await history.text();
+ assert.ok(historyHtml.includes('/checkout/esewa?material='+id));
+ assert.ok(historyHtml.includes('/checkout/esewa?bundle='+id));
+ assert.match(historyHtml,/Check the previous payment status first/);
+ assert.equal((await fetch(base+'/account/gateway-orders')).status,401);
  const pdf=base+'/account/sandbox-document?id='+id;
  assert.equal((await fetch(pdf,{headers})).status,403);
  await p.query('UPDATE sandbox_catalog_packages SET price_npr=999 WHERE id=$1',[id]);
