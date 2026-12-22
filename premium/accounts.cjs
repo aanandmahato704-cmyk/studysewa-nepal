@@ -72,10 +72,14 @@ async function account(req,res,u){
  if(!d)return html(res,404,'Pending PDF unavailable','');
  res.writeHead(200,{'Content-Type':'application/pdf','Content-Disposition':'attachment; filename="pending-staff-note.pdf"','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; sandbox"});return res.end(d.pdf_data);
  }
+ if(req.method==='GET'&&route==='/admin/activity'){
+ const rows=(await p.query('SELECT l.action,l.target,l.created_at,a.email FROM owner_activity_log l LEFT JOIN accounts a ON a.id=l.actor_id ORDER BY l.id DESC LIMIT 200')).rows;
+ return html(res,200,'Owner activity history',rows.map(x=>'<p>'+esc(new Date(x.created_at).toISOString())+' · '+esc(x.email||'Deleted account')+' · '+esc(x.action)+' · '+esc(x.target)+'</p>').join('')+'<a href="/account/admin/staff">Staff management</a>');
+ }
  if(req.method==='GET'&&route==='/admin/staff'){
  const rows=(await p.query('SELECT s.slot,a.email FROM staff_slots s JOIN accounts a ON a.id=s.account_id ORDER BY s.slot')).rows;
  const notes=(await p.query("SELECT n.id,n.title,n.body,EXISTS(SELECT 1 FROM staff_submission_documents d WHERE d.submission_id=n.id) AS has_pdf FROM staff_note_submissions n WHERE status='pending' ORDER BY created_at LIMIT 100")).rows;
- return html(res,200,'Owner staff management',rows.map(s=>'<p>Slot '+s.slot+' — '+esc(s.email)+'</p>').join('')+form('admin/staff','<label>Slot <input name="slot" type="number" min="1" max="5" required></label><label>Registered student email (blank removes assignment) <input name="email" type="email"></label><button>Save assignment</button>')+notes.map(n=>'<article><h2>'+esc(n.title)+'</h2><pre>'+esc(n.body)+'</pre>'+(n.has_pdf?'<p><a href="/account/admin/staff-document?id='+encodeURIComponent(n.id)+'">Download pending PDF for review</a></p>':'<p>No PDF attached</p>')+form('admin/staff-review','<input type="hidden" name="id" value="'+esc(n.id)+'"><label>Owner price NPR (required to accept) <input type="number" name="price" min="1" max="100000"></label><button name="decision" value="accepted">Accept as draft</button><button name="decision" value="rejected">Reject</button>')+'</article>').join(''));
+ return html(res,200,'Owner staff management','<p><a href="/account/admin/activity">Owner activity history</a></p>'+rows.map(s=>'<p>Slot '+s.slot+' — '+esc(s.email)+'</p>').join('')+form('admin/staff','<label>Slot <input name="slot" type="number" min="1" max="5" required></label><label>Registered student email (blank removes assignment) <input name="email" type="email"></label><button>Save assignment</button>')+notes.map(n=>'<article><h2>'+esc(n.title)+'</h2><pre>'+esc(n.body)+'</pre>'+(n.has_pdf?'<p><a href="/account/admin/staff-document?id='+encodeURIComponent(n.id)+'">Download pending PDF for review</a></p>':'<p>No PDF attached</p>')+form('admin/staff-review','<input type="hidden" name="id" value="'+esc(n.id)+'"><label>Owner price NPR (required to accept) <input type="number" name="price" min="1" max="100000"></label><button name="decision" value="accepted">Accept as draft</button><button name="decision" value="rejected">Reject</button>')+'</article>').join(''));
  }
  if(req.method==='POST'&&route==='/admin/staff'){
  const slot=Number(f.get('slot')),email=(f.get('email')||'').trim().toLowerCase();
@@ -107,6 +111,7 @@ async function account(req,res,u){
  const client=await p.connect();try{await client.query('BEGIN');const n=(await client.query("UPDATE staff_note_submissions SET status=$1 WHERE id::text=$2 AND status='pending' RETURNING id,title,body",[decision,f.get('id')])).rows[0];if(!n){await client.query('ROLLBACK');return html(res,404,'Submission unavailable','');}
  if(decision==='accepted')await client.query("INSERT INTO premium_materials(id,title,body,price_npr,published) VALUES($1,$2,$3,$4,false)",['staff-'+n.id,n.title,n.body,price]);
  if(decision==='accepted')await client.query("INSERT INTO material_documents(material_id,filename,pdf_data) SELECT $1,'staff-note.pdf',pdf_data FROM staff_submission_documents WHERE submission_id=$2",['staff-'+n.id,n.id]);
+ await client.query('INSERT INTO owner_activity_log(actor_id,action,target) VALUES($1,$2,$3)',[user.id,'staff-note-'+decision,String(n.id)]);
  await client.query('COMMIT');return html(res,200,'Submission reviewed','<a href="/account/admin/staff">Staff management</a>');}catch(e){await client.query('ROLLBACK');throw e;}finally{client.release();}
  }
 
