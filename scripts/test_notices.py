@@ -1,5 +1,5 @@
 import unittest
-from collect_notices import Links, extract
+from collect_notices import Links, extract, extract_nec_public
 class ExtractTests(unittest.TestCase):
     def test_specific_links_only(self):
         base="https://www.puexam.edu.np/notice_new/all-notice/2026?off=0"
@@ -37,4 +37,15 @@ class ExtractTests(unittest.TestCase):
                '<div class="card"><a href="/index.php/result-event-new/999">View Details</a></div>')
         rows=extract("PU",base,base,p)
         self.assertEqual([x["url"] for x in rows], ["https://www.puexam.edu.np/index.php/result-event-new/912"])
+    def test_nec_public_records_require_published_dated_local_id(self):
+        row = {"_id": "6aed90ac23e6adb5dfcb61f3", "title": "Engineering registration examination notice",
+               "status": "PUBLISHED", "isDeleted": False, "createdAt": "2026-11-06T09:30:00.000Z"}
+        response = [{"result": {"data": {"notices": [
+            row, dict(row, _id="https://example.net/notice"), dict(row, status="DRAFT"),
+            dict(row, isDeleted=True), dict(row, createdAt="not-a-date")
+        ]}}}]
+        result = extract_nec_public(response, "NEC")
+        self.assertEqual(len(result), 1)
+        self.assertEqual(result[0]["url"], "https://nec.gov.np/notices/6aed90ac23e6adb5dfcb61f3")
+        self.assertIn("2026-11-06", result[0]["title"])
 if __name__=="__main__": unittest.main()

@@ -4,7 +4,7 @@ from urllib.error import URLError, HTTPError
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import urlencode, urljoin, urlsplit
 from urllib.request import Request, urlopen
 
 SOURCES = [
@@ -117,6 +117,46 @@ def collect(name, base):
             if attempt:
                 raise
         time.sleep(4)
+def extract_nec_public(payload, name):
+    try:
+        records = payload[0]["result"]["data"]["notices"]
+    except (KeyError, IndexError, TypeError) as exc:
+        raise ValueError("Unexpected NEC public notice response") from exc
+    if not isinstance(records, list):
+        raise ValueError("Unexpected NEC public notice records")
+    found = {}
+    for record in records:
+        if not isinstance(record, dict) or record.get("status") != "PUBLISHED" or record.get("isDeleted") is not False:
+            continue
+        identifier, title, timestamp = (record.get(k) for k in ("_id", "title", "createdAt"))
+        if not all(isinstance(v, str) for v in (identifier, title, timestamp)) or not re.fullmatch(r"[0-9a-f]{24}", identifier):
+            continue
+        title = " ".join(title.split())
+        if not 12 <= len(title) <= 300 or GENERIC.fullmatch(title):
+            continue
+        try:
+            date = datetime.fromisoformat(timestamp).date().isoformat()
+        except ValueError:
+            continue
+        url = "https://nec.gov.np/notices/" + identifier
+        found[url] = {"title": f"NEC notice ({date}): {title}", "source": name, "url": url, "stale": False}
+    return list(found.values())[:18]
+
+def collect_nec_public(name):
+    query = urlencode({"batch": "1", "input": json.dumps({"0": {
+        "page": 1, "limit": 10, "sortBy": "createdAt", "sortOrder": "desc"
+    }})})
+    url = "https://nec.gov.np/api/trpc/notice.getNoticesPublic?" + query
+    request = Request(url, headers={"Accept": "application/json", "User-Agent": "StudySewaNepalNoticeDirectory/1.0 (public notice links; daily check)"})
+    with urlopen(request, timeout=20) as response:
+        final = urlsplit(response.geturl())
+        if final.scheme != "https" or final.netloc != "nec.gov.np" or final.path != "/api/trpc/notice.getNoticesPublic":
+            raise ValueError("Unexpected NEC public endpoint redirect")
+        raw = response.read(2_000_001)
+    if len(raw) > 2_000_000:
+        raise ValueError("NEC response too large")
+    return extract_nec_public(json.loads(raw), name)
+
 def main():
     path=Path("notices.json")
     try: old=json.loads(path.read_text(encoding="utf-8")).get("items",[])
@@ -127,6 +167,8 @@ def main():
             rows=collect(name,base)
             if not rows and domain(base) == "puexam.edu.np":
                 rows=collect(name,"https://www.puexam.edu.np/result-event-new/all")
+            if not rows and base == "https://nec.gov.np/notices":
+                rows=collect_nec_public(name)
             if not rows: raise ValueError("No matching notice titles; page layout may require manual review")
             items.extend(rows); states.append({"source":name,"url":base,"status":"collected","count":len(rows)})
         except Exception as exc:
