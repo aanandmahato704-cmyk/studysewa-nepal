@@ -43,7 +43,20 @@ test('account and payment authorization journey',{skip:!process.env.DATABASE_URL
  const ledger=await call('/admin/gateway-orders',null,a);assert.equal(ledger.status,200);assert.ok((await ledger.text()).includes(student));
  assert.equal((await call('/sandbox-reader')).status,401);
  assert.equal((await call('/sandbox-reader',null,s)).status,403);
- await p.query("UPDATE sandbox_gateway_orders SET status='verified',gateway_reference=$2,verified_at=now() WHERE transaction_uuid=$1",[gatewayId,'CI-'+suffix]);
+ assert.equal((await call('/gateway-reconcile',{id:gatewayId},o)).status,404);
+ assert.equal((await call('/gateway-reconcile',{id:gatewayId},s,'https://example.invalid')).status,403);
+ const realFetch=global.fetch;let providerState='PENDING',providerAmount='99',providerCalls=0;
+ global.fetch=async(input,options)=>{if(String(input).startsWith('https://rc.esewa.com.np/api/epay/transaction/status/')){providerCalls++;return new Response(JSON.stringify({status:providerState,product_code:'EPAYTEST',transaction_uuid:gatewayId,total_amount:providerAmount,ref_id:'CI-'+suffix}));}return realFetch(input,options);};
+ try{
+ assert.equal((await call('/gateway-reconcile',{id:gatewayId},s)).status,409);
+ providerState='COMPLETE';providerAmount='1';
+ assert.equal((await call('/gateway-reconcile',{id:gatewayId},s)).status,409);
+ providerAmount='99';
+ assert.equal((await call('/gateway-reconcile',{id:gatewayId},s)).status,200);
+ assert.equal((await call('/gateway-reconcile',{id:gatewayId},s)).status,200);
+ assert.equal(providerCalls,3);
+ assert.equal((await p.query('SELECT status FROM sandbox_gateway_orders WHERE transaction_uuid=$1',[gatewayId])).rows[0].status,'verified');
+ }finally{global.fetch=realFetch;}
  const receipt=await call('/sandbox-receipt?id='+gatewayId,null,s);assert.equal(receipt.status,200);assert.match(await receipt.text(),/No real money received/);
  assert.equal((await call('/sandbox-receipt?id='+gatewayId,null,o)).status,404);
  assert.equal((await call('/sandbox-receipt?id='+gatewayId)).status,401);
