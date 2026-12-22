@@ -2,6 +2,7 @@
 import json, re, time
 from urllib.error import URLError, HTTPError
 from datetime import datetime, timezone
+from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlencode, urljoin, urlsplit
@@ -205,6 +206,54 @@ def collect_psc_public(name):
         raise ValueError("PSC response too large")
     return extract_psc_public(json.loads(raw), name)
 
+def pufoe_document_url(link):
+    if not isinstance(link, str):
+        return None
+    url = urlsplit(link)
+    if url.scheme != "https" or url.fragment:
+        return None
+    if (url.netloc == "drive.google.com" and re.fullmatch(r"/file/d/[A-Za-z0-9_-]{15,}/view/?", url.path)
+            and url.query in ("", "usp=sharing")):
+        return url._replace(query="").geturl()
+    if (url.netloc == "pufoe.edu.np" and re.fullmatch(r"/wp-content/uploads/[A-Za-z0-9_./%()-]+[.]pdf", url.path, re.I)
+            and not url.query and ".." not in url.path and "%" not in url.path):
+        return link
+    return None
+
+def extract_pufoe_public(data, name):
+    if not isinstance(data, list):
+        raise ValueError("Unexpected PU faculty public notice response")
+    found = {}
+    for row in data:
+        if not isinstance(row, dict) or type(row.get("id")) is not int or row["id"] <= 0:
+            continue
+        title, timestamp = row.get("title"), row.get("date")
+        link = pufoe_document_url(row.get("document"))
+        if not link or not isinstance(title, str) or not isinstance(timestamp, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", timestamp):
+            continue
+        title = " ".join(unescape(re.sub(r"<[^>]+>", " ", title)).split())
+        if not 12 <= len(title) <= 310 or GENERIC.fullmatch(title):
+            continue
+        try:
+            date = datetime.fromisoformat(timestamp).date().isoformat()
+        except ValueError:
+            continue
+        found.setdefault(link, {"title": f"PU engineering notice ({date}): {title}", "source": name, "url": link, "stale": False})
+    return list(found.values())[:18]
+
+def collect_pufoe_public(name):
+    endpoint = "https://pufoe.edu.np/wp-json/pufoe/v1/notices"
+    request = Request(endpoint, headers={"Accept": "application/json",
+                                         "User-Agent": "StudySewaNepalNoticeDirectory/1.0 (public notice links; daily check)"})
+    with urlopen(request, timeout=20) as response:
+        final = urlsplit(response.geturl())
+        if final.scheme != "https" or final.netloc != "pufoe.edu.np" or final.path != "/wp-json/pufoe/v1/notices":
+            raise ValueError("Unexpected PU faculty public endpoint redirect")
+        raw = response.read(2_000_001)
+    if len(raw) > 2_000_000:
+        raise ValueError("PU faculty response too large")
+    return extract_pufoe_public(json.loads(raw), name)
+
 def main():
     path=Path("notices.json")
     try: old=json.loads(path.read_text(encoding="utf-8")).get("items",[])
@@ -219,11 +268,13 @@ def main():
                 rows=collect_nec_public(name)
             if not rows and base == "https://psc.gov.np/category/notice-advertisement":
                 rows=collect_psc_public(name)
+            if not rows and base == "https://pufoe.edu.np/notices-announcements/":
+                rows=collect_pufoe_public(name)
             if not rows: raise ValueError("No matching notice titles; page layout may require manual review")
             items.extend(rows); states.append({"source":name,"url":base,"status":"collected","count":len(rows)})
         except Exception as exc:
             print(f"::warning::{name}: {str(exc)[:180]}")
-            items.extend(dict(x,stale=True) for x in old if isinstance(x,dict) and domain(x.get("url",""))==domain(base) and urlsplit(x.get("url","")).scheme=="https" and x.get("source")==name and not GENERIC.fullmatch(x.get("title","")) and x.get("url","").rstrip("/")!= "https://www.puexam.edu.np/exam-schedule-new")
+            items.extend(dict(x,stale=True) for x in old if isinstance(x,dict) and (domain(x.get("url",""))==domain(base) or (base == "https://pufoe.edu.np/notices-announcements/" and pufoe_document_url(x.get("url")) is not None)) and urlsplit(x.get("url","")).scheme=="https" and x.get("source")==name and not GENERIC.fullmatch(x.get("title","")) and x.get("url","").rstrip("/")!= "https://www.puexam.edu.np/exam-schedule-new")
             states.append({"source":name,"url":base,"status":"unavailable or no matching links","detail":str(exc)[:180]})
         time.sleep(2)
     ok=sum(s["status"]=="collected" for s in states)

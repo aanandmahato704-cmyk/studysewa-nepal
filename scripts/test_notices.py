@@ -1,5 +1,5 @@
 import unittest
-from collect_notices import Links, extract, extract_nec_public, extract_psc_public
+from collect_notices import Links, extract, extract_nec_public, extract_psc_public, extract_pufoe_public
 class ExtractTests(unittest.TestCase):
     def test_specific_links_only(self):
         base="https://www.puexam.edu.np/notice_new/all-notice/2026?off=0"
@@ -60,4 +60,14 @@ class ExtractTests(unittest.TestCase):
         result = extract_psc_public(response, "PSC")
         self.assertEqual([item["url"] for item in result], [url])
         self.assertIn("2026-12-15", result[0]["title"])
+    def test_pufoe_public_records_require_dated_document_on_allowlist(self):
+        url = "https://drive.google.com/file/d/1laerherO9ad44Cq83i_LWK01QpgSg7h5/view"
+        row = {"id": 8637, "date": "2026-12-21", "document": url + "?usp=sharing",
+               "title": "Master Degree Test &#038; Online Application"}
+        rows = extract_pufoe_public([row, dict(row, id=None),
+                                    dict(row, document="https://drive.google.com.evil.example/file/d/1laerherO9ad44Cq83i_LWK01QpgSg7h5/view"),
+                                    dict(row, document=url + "?redirect=evil.example"),
+                                    dict(row, date="invalid")], "PU faculty")
+        self.assertEqual([item["url"] for item in rows], [url])
+        self.assertIn("(2026-12-21): Master Degree Test & Online Application", rows[0]["title"])
 if __name__=="__main__": unittest.main()
