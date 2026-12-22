@@ -84,9 +84,9 @@ async function account(req,res,u){
  if(req.method==='POST'&&route==='/admin/staff'){
  const slot=Number(f.get('slot')),email=(f.get('email')||'').trim().toLowerCase();
  if(!Number.isInteger(slot)||slot<1||slot>5)return html(res,400,'Invalid slot','');
- if(!email){await p.query('DELETE FROM staff_slots WHERE slot=$1',[slot]);return html(res,200,'Staff removed','');}
+ if(!email){await p.query("WITH changed AS (DELETE FROM staff_slots WHERE slot=$1 RETURNING slot,account_id) INSERT INTO owner_activity_log(actor_id,action,target) SELECT $2,'staff-removed',slot::text||':'||account_id::text FROM changed",[slot,user.id]);return html(res,200,'Staff removed','');}
  const a=(await p.query("SELECT id FROM accounts WHERE email=$1 AND role='student'",[email])).rows[0];if(!a)return html(res,404,'Registered student not found','');
- try{await p.query('INSERT INTO staff_slots(slot,account_id) VALUES($1,$2) ON CONFLICT(slot) DO UPDATE SET account_id=excluded.account_id,assigned_at=now()',[slot,a.id]);}catch(e){if(e.code==='23505')return html(res,409,'Account already assigned','');throw e;}
+ try{await p.query("WITH changed AS (INSERT INTO staff_slots(slot,account_id) VALUES($1,$2) ON CONFLICT(slot) DO UPDATE SET account_id=excluded.account_id,assigned_at=now() RETURNING slot,account_id) INSERT INTO owner_activity_log(actor_id,action,target) SELECT $3,'staff-assigned',slot::text||':'||account_id::text FROM changed",[slot,a.id,user.id]);}catch(e){if(e.code==='23505')return html(res,409,'Account already assigned','');throw e;}
  return html(res,200,'Staff assignment saved','<a href="/account/admin/staff">Staff management</a>');
  }
  if(req.method==='GET'&&route==='/staff/document'){
@@ -178,7 +178,7 @@ async function account(req,res,u){
  }
  if(req.method==='POST'&&route==='/admin/sandbox-material'){
  const id=f.get('id'),enabled=f.get('enabled');if(!id||!['true','false'].includes(enabled))return html(res,400,'Invalid test setting','');
- const result=await p.query("INSERT INTO sandbox_material_catalog(material_id,enabled) SELECT id,$2 FROM premium_materials WHERE id=$1 AND (published OR NOT $2::boolean) ON CONFLICT(material_id) DO UPDATE SET enabled=EXCLUDED.enabled RETURNING material_id",[id,enabled==='true']);
+ const result=await p.query("WITH changed AS (INSERT INTO sandbox_material_catalog(material_id,enabled) SELECT id,$2 FROM premium_materials WHERE id=$1 AND (published OR NOT $2::boolean) ON CONFLICT(material_id) DO UPDATE SET enabled=EXCLUDED.enabled RETURNING material_id) INSERT INTO owner_activity_log(actor_id,action,target) SELECT $3,'sandbox-availability',material_id FROM changed RETURNING target",[id,enabled==='true',user.id]);
  return html(res,result.rowCount?200:409,result.rowCount?'Sandbox setting saved':'Published material required','<a href="/account/admin/materials">Materials</a>');
  }
  if(req.method==='GET'&&route==='/packages'){
@@ -210,7 +210,7 @@ async function account(req,res,u){
  if(req.method==='POST'&&route==='/admin/material-settings'){
  const price=Number(f.get('price')),published=f.get('published'),id=f.get('id');
  if(!id||!Number.isSafeInteger(price)||price<1||price>100000||!['true','false'].includes(published))return html(res,400,'Invalid settings','');
- const r=await p.query('UPDATE premium_materials SET price_npr=$1,published=$2 WHERE id=$3 RETURNING id',[price,published==='true',id]);
+ const r=await p.query("WITH changed AS (UPDATE premium_materials SET price_npr=$1,published=$2 WHERE id=$3 RETURNING id) INSERT INTO owner_activity_log(actor_id,action,target) SELECT $4,'material-settings',id FROM changed RETURNING target",[price,published==='true',id,user.id]);
  return html(res,r.rowCount?200:404,r.rowCount?'Settings saved':'Material not found','<a href="/account/admin/materials">Materials</a>');
  }
  if(req.method==='GET'&&route==='/admin/gateway-summary'){
