@@ -1,0 +1,42 @@
+BEGIN;
+CREATE TABLE IF NOT EXISTS accounts (
+ id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+ email text NOT NULL UNIQUE CHECK (email=lower(email)),
+ password_hash text NOT NULL,
+ role text NOT NULL DEFAULT 'student' CHECK(role IN ('student','admin')),
+ created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS sessions (
+ token_hash text PRIMARY KEY,
+ account_id uuid NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ expires_at timestamptz NOT NULL
+);
+CREATE TABLE IF NOT EXISTS premium_materials (
+ id text PRIMARY KEY,
+ title text NOT NULL,
+ body text NOT NULL,
+ price_npr integer NOT NULL CHECK(price_npr>0),
+ published boolean NOT NULL DEFAULT false
+);
+CREATE TABLE IF NOT EXISTS payment_orders (
+ id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+ account_id uuid NOT NULL REFERENCES accounts(id),
+ material_id text NOT NULL REFERENCES premium_materials(id),
+ amount_npr integer NOT NULL CHECK(amount_npr>0),
+ reference text NOT NULL UNIQUE CHECK(reference ~ '^TEST-[A-Z0-9]{6,40}$'),
+ status text NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','approved','rejected')),
+ created_at timestamptz NOT NULL DEFAULT now(),
+ reviewed_at timestamptz,
+ reviewed_by uuid REFERENCES accounts(id),
+ CHECK ((status='pending' AND reviewed_at IS NULL AND reviewed_by IS NULL) OR (status<>'pending' AND reviewed_at IS NOT NULL AND reviewed_by IS NOT NULL))
+);
+CREATE TABLE IF NOT EXISTS entitlements (
+ account_id uuid NOT NULL REFERENCES accounts(id),
+ material_id text NOT NULL REFERENCES premium_materials(id),
+ order_id uuid NOT NULL UNIQUE REFERENCES payment_orders(id),
+ granted_at timestamptz NOT NULL DEFAULT now(),
+ PRIMARY KEY(account_id,material_id)
+);
+CREATE INDEX IF NOT EXISTS payment_account_idx ON payment_orders(account_id);
+CREATE INDEX IF NOT EXISTS session_expiry_idx ON sessions(expires_at);
+COMMIT;
