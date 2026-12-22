@@ -46,3 +46,10 @@ Real payments disabled. Main branch must not be merged. No paid resources.
 - Verified student subject orders unlock an isolated original sample lesson, not commercial material entitlements.
 - Tested commit 26dc633f5191e22dbf65714b4f4008d4b7f13e1e: checks 51103294547, regression 51103294441, health 51103294717 all success. Render backend deployment dep-dcl9t7go1q8c738scfm0 live at exact commit.
 - Tests use synthetic verified database records; actual provider checkout completion not yet observed. Next: actual sandbox acceptance, material-specific price snapshots and separate test entitlements, owner provisioning, merchant eligibility and production authorization. No real payments, no main merge, no PR #3 changes, no additional expenditure.
+
+## Material-specific checkout milestone
+- Opt-in sandbox catalogue, admin controls, authenticated checkout, server price snapshot, verified order-bound PDF reader, private purchase history links implemented.
+- PDF authorization tests passed at 7039aef19fc78cb10c46687cf48763cdf2b16416 (checks #63), completion navigation passed at 0d04e3880edd42e57c4c29246af9885bb31c4fc7 (#64).
+- Latest HTTP integration tests at 75439fec502cde6dde3681489e2021a2d50fa23f simulate provider status, signature and amount tampering, and replay. Regression #78 and health #55 passed; checks #67 pending at inspection. Render dep-dcla19jp4sls73b5gstg live at exact commit.
+- Acceptance procedure: register a dedicated test student, sign in, select an explicitly enabled test material (admin must provision a noncommercial PDF), verify displayed price, submit only official eSewa sandbox credentials, return to purchase history, read the PDF, verify another student cannot access it. Record provider reference and result without storing credentials. No real payment or production activation.
+- Interactive browser capability not available in current tool set; actual gateway acceptance remains unverified. Do not mark complete based on simulated tests.
