@@ -108,4 +108,12 @@ CREATE TABLE IF NOT EXISTS staff_submission_documents (
  submission_id uuid PRIMARY KEY REFERENCES staff_note_submissions(id) ON DELETE CASCADE,
  pdf_data bytea NOT NULL CHECK(octet_length(pdf_data) BETWEEN 8 AND 5242880)
 );
+CREATE TABLE IF NOT EXISTS owner_activity_log (
+ id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+ actor_id uuid REFERENCES accounts(id) ON DELETE SET NULL,
+ action text NOT NULL CHECK (char_length(action) BETWEEN 1 AND 80),
+ target text NOT NULL CHECK (char_length(target) BETWEEN 1 AND 200),
+ created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS owner_activity_log_recent ON owner_activity_log(created_at DESC);
 COMMIT;
