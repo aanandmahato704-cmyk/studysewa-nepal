@@ -122,4 +122,8 @@ CREATE TABLE IF NOT EXISTS sandbox_free_grants (
  granted_at timestamptz NOT NULL DEFAULT now(),
  PRIMARY KEY(account_id,material_id)
 );
+ALTER TABLE sandbox_material_catalog ADD COLUMN IF NOT EXISTS discount_percent integer NOT NULL DEFAULT 0 CHECK(discount_percent BETWEEN 0 AND 90);
+ALTER TABLE sandbox_catalog_packages ADD COLUMN IF NOT EXISTS discount_percent integer NOT NULL DEFAULT 0 CHECK(discount_percent BETWEEN 0 AND 90);
+ALTER TABLE sandbox_gateway_orders ADD COLUMN IF NOT EXISTS original_amount_npr integer CHECK(original_amount_npr>0);
+ALTER TABLE sandbox_gateway_orders ADD COLUMN IF NOT EXISTS discount_percent integer NOT NULL DEFAULT 0 CHECK(discount_percent BETWEEN 0 AND 90);
 COMMIT;
