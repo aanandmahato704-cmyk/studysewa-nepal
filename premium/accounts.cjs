@@ -18,6 +18,15 @@ async function account(req,res,u){
  if(req.method==='GET'&&route==='/login')return html(res,200,'Student login',form('login',credentials+'<button>Login</button>')+'<a href="/account/register">Register</a>');
  if(req.method==='GET'&&route==='/register')return html(res,200,'Test account registration',form('register',credentials+'<button>Register</button>'));
  let f;
+ if(req.method==='POST'&&route==='/admin/document'){
+ if(!user||user.role!=='admin')return html(res,403,'Access denied','');
+ if(req.headers['content-type']!=='application/pdf')return html(res,415,'PDF required','');
+ const id=u.searchParams.get('id')||'';if(!/^[a-z0-9][a-z0-9-]{0,99}$/.test(id))return html(res,400,'Invalid material','');
+ const chunks=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>5242880)return html(res,413,'PDF exceeds 5 MiB','');chunks.push(chunk);}
+ const bytes=Buffer.concat(chunks);if(bytes.length<8||bytes.subarray(0,5).toString()!=='%PDF-'||!bytes.subarray(-1024).includes(Buffer.from('%%EOF')))return html(res,400,'Invalid PDF','');
+ const result=await p.query("INSERT INTO material_documents(material_id,filename,pdf_data) SELECT id,'study-material.pdf',$2 FROM premium_materials WHERE id=$1 AND NOT published ON CONFLICT(material_id) DO NOTHING RETURNING material_id",[id,bytes]);
+ return html(res,result.rowCount?201:409,result.rowCount?'Draft PDF saved':'Draft required or document already exists','');
+ }
  if(req.method==='POST'){
  if(!String(req.headers['content-type']).startsWith('application/x-www-form-urlencoded'))return html(res,415,'Invalid form','');
  let body='';for await(const c of req){body+=c;if(Buffer.byteLength(body)>(route==='/admin/material-content'?262144:4096))return html(res,413,'Request too large','');}f=new URLSearchParams(body);
