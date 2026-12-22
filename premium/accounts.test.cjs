@@ -37,7 +37,14 @@ test('account and payment authorization journey',{skip:!process.env.DATABASE_URL
  assert.equal((await call('/admin/review',{id:order.id,decision:'approved'},a)).status,409);
  assert.equal((await call('/read?id='+material,null,s)).status,200);
  assert.equal((await call('/read?id='+material,null,o)).status,403);
- assert.equal((await call('/logout',{},s)).status,200);
+ assert.equal((await call('/password',{current:'wrong-password',next:'New-test-password-456!'},s)).status,401);
+ assert.equal((await call('/password',{current:password,next:'New-test-password-456!'},s)).status,200);
+ assert.equal((await call('/read?id='+material,null,s)).status,401);
+ assert.equal((await call('/login',{email:student,password})).status,401);
+ const changed=await call('/login',{email:student,password:'New-test-password-456!'});
+ assert.equal(changed.status,303);
+ const newCookie=changed.headers.get('set-cookie').split(';')[0];
+ assert.equal((await call('/logout',{},newCookie)).status,200);
  assert.equal((await call('/read?id='+material,null,s)).status,401);
  }finally{await new Promise(r=>server.close(r));await p.query('DELETE FROM entitlements WHERE material_id=$1',[material]);await p.query('DELETE FROM payment_orders WHERE material_id=$1',[material]);await p.query('DELETE FROM premium_materials WHERE id=$1',[material]);await p.query('DELETE FROM accounts WHERE email=ANY($1)',[[student,admin,other]]);await p.end();}
 });
