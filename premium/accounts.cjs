@@ -64,6 +64,14 @@ async function account(req,res,u){
  return res.end(bytes);
  }
  if(req.method==='GET'&&route==='/read'){const r=await p.query('SELECT m.title,m.body,m.id,EXISTS(SELECT 1 FROM material_documents d WHERE d.material_id=m.id) AS has_pdf FROM premium_materials m JOIN entitlements e ON e.material_id=m.id WHERE m.id=$1 AND e.account_id=$2',[u.searchParams.get('id'),user.id]);return r.rowCount?html(res,200,r.rows[0].title,'<article style="white-space:pre-wrap">'+esc(r.rows[0].body)+'</article>'+(r.rows[0].has_pdf?'<p><a href="/account/document?id='+encodeURIComponent(r.rows[0].id)+'">Download PDF</a></p>':'')):html(res,403,'Purchase required','');}
+ if(req.method==='GET'&&route==='/admin/document'){
+ const id=u.searchParams.get('id')||'';
+ const m=(await p.query('SELECT id,title,published FROM premium_materials WHERE id=$1',[id])).rows[0];
+ if(!m||m.published)return html(res,409,'Unpublished draft required','');
+ const nonce=crypto.randomBytes(18).toString('base64');
+ res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','Content-Security-Policy':"default-src 'none'; script-src 'nonce-"+nonce+"'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'"});
+ return res.end('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Upload draft PDF</title><h1>Upload PDF: '+esc(m.title)+'</h1><p>Original study material only. Maximum 5 MiB. Existing files cannot be overwritten.</p><input id="file" type="file" accept="application/pdf"><button id="upload">Upload PDF</button><p id="status" role="status"></p><a href="/account/admin/materials">Back to materials</a><script nonce="'+nonce+'">document.getElementById("upload").addEventListener("click",async()=>{const f=document.getElementById("file").files[0],s=document.getElementById("status"),b=document.getElementById("upload");if(!f||f.size>5242880){s.textContent="Select a PDF under 5 MiB.";return;}b.disabled=true;try{const r=await fetch(location.pathname+location.search,{method:"POST",headers:{"Content-Type":"application/pdf"},body:f});s.textContent=r.status===201?"Draft PDF saved.":"Upload failed ("+r.status+").";}catch(e){s.textContent="Network error. Try again.";}finally{b.disabled=false;}});</script></html>');
+ }
  if(req.method==='GET'&&route==='/admin/material-content'){
  const id=u.searchParams.get('id');const m=id?(await p.query('SELECT id,title,body FROM premium_materials WHERE id=$1',[id])).rows[0]:null;
  if(id&&!m)return html(res,404,'Material not found','');
@@ -77,7 +85,7 @@ async function account(req,res,u){
  }
  if(req.method==='GET'&&route==='/admin/materials'){
  const rows=(await p.query('SELECT id,title,price_npr,published FROM premium_materials ORDER BY title LIMIT 500')).rows;
- return html(res,200,'Materials management','<p><a href="/account/admin/material-content">Create draft note</a></p>'+rows.map(m=>'<article>'+esc(m.title)+' — NPR '+m.price_npr+' <a href="/account/admin/material-content?id='+encodeURIComponent(m.id)+'">Edit content</a>'+form('admin/material-settings','<input type="hidden" name="id" value="'+esc(m.id)+'"><label>Price NPR <input type="number" name="price" min="1" max="100000" value="'+m.price_npr+'" required></label><label>Visibility <select name="published"><option value="false"'+(!m.published?' selected':'')+'>Draft</option><option value="true"'+(m.published?' selected':'')+'>Published</option></select></label><button>Save test settings</button>')+'</article>').join('')+'<a href="/account/admin">Review dashboard</a>');
+ return html(res,200,'Materials management','<p><a href="/account/admin/material-content">Create draft note</a></p>'+rows.map(m=>'<article>'+esc(m.title)+' — NPR '+m.price_npr+' <a href="/account/admin/material-content?id='+encodeURIComponent(m.id)+'">Edit content</a> <a href="/account/admin/document?id='+encodeURIComponent(m.id)+'">Upload draft PDF</a>'+form('admin/material-settings','<input type="hidden" name="id" value="'+esc(m.id)+'"><label>Price NPR <input type="number" name="price" min="1" max="100000" value="'+m.price_npr+'" required></label><label>Visibility <select name="published"><option value="false"'+(!m.published?' selected':'')+'>Draft</option><option value="true"'+(m.published?' selected':'')+'>Published</option></select></label><button>Save test settings</button>')+'</article>').join('')+'<a href="/account/admin">Review dashboard</a>');
  }
  if(req.method==='POST'&&route==='/admin/material-settings'){
  const price=Number(f.get('price')),published=f.get('published'),id=f.get('id');
