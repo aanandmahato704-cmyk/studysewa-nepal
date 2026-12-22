@@ -80,7 +80,7 @@ async function account(req,res,u){
  if(req.method==='POST'&&route==='/admin/material-content'){
  const id=f.get('id')||'',title=(f.get('title')||'').trim(),body=(f.get('body')||'').trim(),mode=f.get('mode');
  if(!/^[a-z0-9][a-z0-9-]{0,99}$/.test(id)||!title||title.length>200||body.length<100||Buffer.byteLength(body)>80000||!['create','edit'].includes(mode))return html(res,400,'Invalid material','');
- const r=mode==='create'?await p.query("INSERT INTO premium_materials(id,title,body,price_npr,published) VALUES($1,$2,$3,99,false) ON CONFLICT(id) DO NOTHING RETURNING id",[id,title,body]):await p.query('UPDATE premium_materials SET title=$2,body=$3,published=false WHERE id=$1 RETURNING id',[id,title,body]);
+ const r=mode==='create'?await p.query("INSERT INTO premium_materials(id,title,body,price_npr,published) VALUES($1,$2,$3,99,false) ON CONFLICT(id) DO NOTHING RETURNING id",[id,title,body]):await p.query('UPDATE premium_materials SET title=$2,body=$3,published=false WHERE id=$1 AND NOT EXISTS(SELECT 1 FROM payment_orders WHERE material_id=$1) RETURNING id',[id,title,body]);
  return html(res,r.rowCount?200:409,r.rowCount?'Draft saved':'Material conflict','<a href="/account/admin/materials">Materials</a>');
  }
  if(req.method==='GET'&&route==='/admin/materials'){
