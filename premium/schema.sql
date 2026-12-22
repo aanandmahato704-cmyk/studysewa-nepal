@@ -63,4 +63,6 @@ CREATE TABLE IF NOT EXISTS sandbox_gateway_orders (
  verified_at timestamptz,
  CHECK ((status='pending' AND gateway_reference IS NULL AND verified_at IS NULL) OR (status='verified' AND gateway_reference IS NOT NULL AND verified_at IS NOT NULL))
 );
+ALTER TABLE sandbox_gateway_orders ADD COLUMN IF NOT EXISTS account_id uuid REFERENCES accounts(id);
+CREATE INDEX IF NOT EXISTS sandbox_gateway_account_idx ON sandbox_gateway_orders(account_id,created_at);
 COMMIT;
