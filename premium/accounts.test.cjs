@@ -154,6 +154,30 @@ test('account and payment authorization journey',{skip:!process.env.DATABASE_URL
  const sandboxPdf=await call(sandboxPath,null,s);assert.equal(sandboxPdf.status,200);assert.deepEqual(Buffer.from(await sandboxPdf.arrayBuffer()),pdf);
  assert.equal((await call(sandboxPath,null,o)).status,403);
  assert.equal((await call('/document?id='+material,null,s)).status,403);
+ {
+ const refund={id:gatewayId+'-pdf'};
+ assert.equal((await call('/admin/refund-check',refund,s)).status,403);
+ assert.equal((await call('/admin/refund-check',refund)).status,401);
+ const originalFetch=global.fetch;
+ let providerStatus='PARTIAL_REFUND',providerRef='CI-PDF-'+suffix;
+ global.fetch=async(input,options)=>String(input).startsWith('https://rc.esewa.com.np/api/epay/transaction/status/')?new Response(JSON.stringify({status:providerStatus,product_code:'EPAYTEST',transaction_uuid:refund.id,total_amount:'99',ref_id:providerRef})):originalFetch(input,options);
+ try{
+ assert.equal((await call('/admin/refund-check',refund,a)).status,409);
+ providerStatus='FULL_REFUND';providerRef='wrong';
+ assert.equal((await call('/admin/refund-check',refund,a)).status,409);
+ assert.equal((await call(sandboxPath,null,s)).status,200);
+ providerRef='CI-PDF-'+suffix;
+ assert.equal((await call('/admin/refund-check',refund,a)).status,200);
+ assert.equal((await call('/admin/refund-check',refund,a)).status,200);
+ assert.equal((await call(sandboxPath,null,s)).status,403);
+ assert.doesNotMatch(await (await call('/sandbox-library',null,s)).text(),/Read now/);
+ assert.match(await (await call('/gateway-orders',null,s)).text(),/fully refunded/);
+ const grant={email:student,material,decision:'grant'};
+ assert.equal((await call('/admin/free-grants',grant,a)).status,200);
+ assert.equal((await call(sandboxPath,null,s)).status,200);
+ assert.equal((await call('/admin/free-grants',{...grant,decision:'revoke'},a)).status,200);
+ }finally{global.fetch=originalFetch;}
+ }
  assert.equal((await call('/admin/sandbox-material',{id:material,enabled:'false'},a)).status,200);
  assert.doesNotMatch(await (await call('/sandbox-library',null,s)).text(),/Read now/);
  assert.equal((await call(sandboxPath,null,s)).status,403);
