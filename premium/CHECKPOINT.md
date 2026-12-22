@@ -22,3 +22,5 @@ Real payments disabled. Main branch must not be merged. No paid resources.
 ## Verified subsequent checks
 - Commit 9e3ea5f fixed store fixture path; both workflows passed.
 - Commit d889c9c added HTTP account integration tests; runs 51073240336 and 51073240278 completed successfully. Tests use isolated PostgreSQL, not Neon. Live database remains unverified.
+
+- Runs 51075150495 and 51076302811 passed: password rotation, pricing, draft purchase protection, rejected payments. Admin text draft editor added in 064e933; targeted tests added in 804f56b, results pending. PDF uploads and recovery remain outstanding. Live Neon not verified.
