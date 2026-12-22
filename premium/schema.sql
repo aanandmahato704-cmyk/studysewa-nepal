@@ -104,4 +104,8 @@ CREATE TABLE IF NOT EXISTS staff_note_submissions (
  status text NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','accepted','rejected')),
  created_at timestamptz NOT NULL DEFAULT now()
 );
+CREATE TABLE IF NOT EXISTS staff_submission_documents (
+ submission_id uuid PRIMARY KEY REFERENCES staff_note_submissions(id) ON DELETE CASCADE,
+ pdf_data bytea NOT NULL CHECK(octet_length(pdf_data) BETWEEN 8 AND 5242880)
+);
 COMMIT;
