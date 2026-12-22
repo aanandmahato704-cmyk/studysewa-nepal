@@ -60,10 +60,10 @@ async function account(req,res,u){
  const result=await p.query('SELECT d.pdf_data FROM material_documents d JOIN entitlements e ON e.material_id=d.material_id WHERE d.material_id=$1 AND e.account_id=$2',[u.searchParams.get('id'),user.id]);
  if(!result.rowCount)return html(res,403,'Document unavailable','');
  const bytes=result.rows[0].pdf_data;
- res.writeHead(200,{'Content-Type':'application/pdf','Content-Disposition':'attachment; filename="study-material.pdf"','Content-Length':bytes.length,'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; sandbox"});
+ res.writeHead(200,{'Content-Type':'application/pdf','Content-Disposition':(u.searchParams.get('view')==='inline'?'inline':'attachment')+'; filename="study-material.pdf"','Content-Length':bytes.length,'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; sandbox"});
  return res.end(bytes);
  }
- if(req.method==='GET'&&route==='/read'){const r=await p.query('SELECT m.title,m.body,m.id,EXISTS(SELECT 1 FROM material_documents d WHERE d.material_id=m.id) AS has_pdf FROM premium_materials m JOIN entitlements e ON e.material_id=m.id WHERE m.id=$1 AND e.account_id=$2',[u.searchParams.get('id'),user.id]);return r.rowCount?html(res,200,r.rows[0].title,'<article style="white-space:pre-wrap">'+esc(r.rows[0].body)+'</article>'+(r.rows[0].has_pdf?'<p><a href="/account/document?id='+encodeURIComponent(r.rows[0].id)+'">Download PDF</a></p>':'')):html(res,403,'Purchase required','');}
+ if(req.method==='GET'&&route==='/read'){const r=await p.query('SELECT m.title,m.body,m.id,EXISTS(SELECT 1 FROM material_documents d WHERE d.material_id=m.id) AS has_pdf FROM premium_materials m JOIN entitlements e ON e.material_id=m.id WHERE m.id=$1 AND e.account_id=$2',[u.searchParams.get('id'),user.id]);return r.rowCount?html(res,200,r.rows[0].title,'<article style="white-space:pre-wrap">'+esc(r.rows[0].body)+'</article>'+(r.rows[0].has_pdf?'<p><a href="/account/document?id='+encodeURIComponent(r.rows[0].id)+'">Download PDF</a> · <a href="/account/document?view=inline&amp;id='+encodeURIComponent(r.rows[0].id)+'">Read PDF in browser</a></p>':'')):html(res,403,'Purchase required','');}
  if(req.method==='GET'&&route==='/admin/document'){
  const id=u.searchParams.get('id')||'';
  const m=(await p.query('SELECT id,title,published FROM premium_materials WHERE id=$1',[id])).rows[0];
