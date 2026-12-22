@@ -1,31 +1,290 @@
 {
-  "checked_at": "2026-12-22T09:28:19.093624+00:00",
-  "status": "0/4 sources yielded candidate links; publication dates not verified",
+  "checked_at": "2026-12-22T18:49:32.355186+00:00",
+  "status": "4/4 sources yielded candidate links; publication dates not verified",
   "sources": [
     {
       "source": "Purbanchal University Faculty of Engineering",
       "url": "https://pufoe.edu.np/notices-announcements/",
-      "status": "unavailable or no matching links",
-      "detail": "No matching notice titles; page layout may require manual review"
+      "status": "collected",
+      "count": 14
     },
     {
       "source": "Purbanchal University Examination Office",
       "url": "https://www.puexam.edu.np/",
-      "status": "unavailable or no matching links",
-      "detail": "No matching notice titles; page layout may require manual review"
+      "status": "collected",
+      "count": 10
     },
     {
       "source": "Public Service Commission",
       "url": "https://psc.gov.np/category/notice-advertisement",
-      "status": "unavailable or no matching links",
-      "detail": "No matching notice titles; page layout may require manual review"
+      "status": "collected",
+      "count": 9
     },
     {
       "source": "Nepal Engineering Council",
       "url": "https://nec.gov.np/notices",
-      "status": "unavailable or no matching links",
-      "detail": "No matching notice titles; page layout may require manual review"
+      "status": "collected",
+      "count": 10
     }
   ],
-  "items": []
+  "items": [
+    {
+      "title": "PU engineering notice (2026-12-21): Master Degree Entrance Examination Eligibility Criteria & Marks Distribution For 2027 Intake",
+      "source": "Purbanchal University Faculty of Engineering",
+      "url": "https://drive.google.com/file/d/1laerherO9ad44Cq83i_LWK01QpgSg7h5/view",
+      "stale": false
+    },
+    {
+      "title": "PU engineering notice (2026-12-21): PUFOE Master Degree Online Application For 2027 Intake",
+      "source": "Purbanchal University Faculty of Engineering",
+      "url": "https://drive.google.com/file/d/10S6xRAQIDaEYXOg-DB19Ub5KQoD00uNw/view",
+      "stale": false
+    },
+    {
+      "title": "PU engineering notice (2026-12-18): Regarding Providing B.E./B. Arch. Student Enrollment Details of 2026 Intake",
+      "source": "Purbanchal University Faculty of Engineering",
+      "url": "https://drive.google.com/file/d/1rnsrAVWiuwGGglVaGj-4GTsjKb4o546Z/view",
+      "stale": false
+    },
+    {
+      "title": "PU engineering notice (2026-12-04): PUFOE B.E./B.Arch. Re-Entrance Result 2026",
+      "source": "Purbanchal University Faculty of Engineering",
+      "url": "https://drive.google.com/file/d/19lD_opDpVCcFTaxTwj0tuoG1YalDtKDa/view",
+      "stale": false
+    },
+    {
+      "title": "PU engineering notice (2026-12-04): PUFOE Re-Entrance Reservation Scholarhip Result 2026",
+      "source": "Purbanchal University Faculty of Engineering",
+      "url": "https://drive.google.com/file/d/1QKyzzozz7-_ZIjybSKEZqUtGqO77fGZH/view",
+      "stale": false
+    },
+    {
+      "title": "PU engineering notice (2026-12-01): Notice Regarding BE/B Arch Re-Entrance Examination 2026",
+      "source": "Purbanchal University Faculty of Engineering",
+      "url": "https://drive.google.com/file/d/1b6D3JC0Oby0wypuhjEQQbuxG-2XlGFU_/view",
+      "stale": false
+    },
+    {
+      "title": "PU engineering notice (2026-11-06): Official Notice on University Holidays for Tihar and Chhaith Festivals",
+      "source": "Purbanchal University Faculty of Engineering",
+      "url": "https://drive.google.com/file/d/18jq5KB43ZAOqQEv266-MPKwLiPnPl2FO/view",
+      "stale": false
+    },
+    {
+      "title": "PU engineering notice (2026-11-02): Regarding Office Working Hours",
+      "source": "Purbanchal University Faculty of Engineering",
+      "url": "https://drive.google.com/file/d/1FKDQ9_vYSk6IKFc_K4eRJCUZCU55iouw/view",
+      "stale": false
+    },
+    {
+      "title": "PU engineering notice (2026-10-24): Claims and Objections on PUFOE BE/B. Arch Reservation Result 2026",
+      "source": "Purbanchal University Faculty of Engineering",
+      "url": "https://drive.google.com/file/d/1sMlFjln--h7biGqOggfqTuNKAw7fH75_/view",
+      "stale": false
+    },
+    {
+      "title": "PU engineering notice (2026-10-24): PUFOE BE/B.Arch Reservation Scholarship Result 2026",
+      "source": "Purbanchal University Faculty of Engineering",
+      "url": "https://drive.google.com/file/d/1qpmuIIhg49_ZHkfbXu5aWdG1_TTTAzi2/view",
+      "stale": false
+    },
+    {
+      "title": "PU engineering notice (2026-10-24): PU Integrated Bylaws 2082 for Entrance Examination and Scholarship",
+      "source": "Purbanchal University Faculty of Engineering",
+      "url": "https://drive.google.com/file/d/1didXeQvp3_RODM-Yf7heiZVxQnFZPI8N/view",
+      "stale": false
+    },
+    {
+      "title": "PU engineering notice (2026-10-24): BE/B.Arch Entrance Examination Model Questions",
+      "source": "Purbanchal University Faculty of Engineering",
+      "url": "https://drive.google.com/file/d/1TuSZf2RAU5Wth6JijY1QW-gwrjqaQ1E-/view",
+      "stale": false
+    },
+    {
+      "title": "PU engineering notice (2026-10-24): BE/Brch. Entrance Examination Syllabus",
+      "source": "Purbanchal University Faculty of Engineering",
+      "url": "https://drive.google.com/file/d/1ULR6b5k9zrCX68oGgUDPLdZFzh0Zq2V0/view",
+      "stale": false
+    },
+    {
+      "title": "PU engineering notice (2026-10-24): PUFOE BE/B.Arch Entrance Result 2026",
+      "source": "Purbanchal University Faculty of Engineering",
+      "url": "https://drive.google.com/file/d/1PH_ZohaxJFJ9NhfHw7f-kddyP6jrKaOJ/view",
+      "stale": false
+    },
+    {
+      "title": "Result update: (2083.09.07): MTS - II, IV Sem (Fall) / BTTS - II, IV, VI, VIII Sem /MPH, MPharm - I Sem",
+      "source": "Purbanchal University Examination Office",
+      "url": "https://www.puexam.edu.np/result-event-new/934",
+      "stale": false
+    },
+    {
+      "title": "Result update: (2083.08.18): BE (Electrical) - VIII Sem (Chance)",
+      "source": "Purbanchal University Examination Office",
+      "url": "https://www.puexam.edu.np/result-event-new/928",
+      "stale": false
+    },
+    {
+      "title": "Result update: (2083.08.17): BHM, BHCM, BFDM - VIII Sem / BE (Civil / Biomedical / Computer) - VIII Sem Chance",
+      "source": "Purbanchal University Examination Office",
+      "url": "https://www.puexam.edu.np/result-event-new/927",
+      "stale": false
+    },
+    {
+      "title": "Result update: (2083.08.10): BBA - III Sem / MIT, MScAg, MScMeat, MScND, MCA-IT, MCA - I Sem / PGDCA, PGDCA-IT - II Sem",
+      "source": "Purbanchal University Examination Office",
+      "url": "https://www.puexam.edu.np/result-event-new/926",
+      "stale": false
+    },
+    {
+      "title": "Result update: (2083.08.09): BPharmacy - VIII Sem",
+      "source": "Purbanchal University Examination Office",
+      "url": "https://www.puexam.edu.np/result-event-new/925",
+      "stale": false
+    },
+    {
+      "title": "Exam update: (2083.09.07): BEd, MEd - 2nd Year",
+      "source": "Purbanchal University Examination Office",
+      "url": "https://www.puexam.edu.np/exam-event-new/933",
+      "stale": false
+    },
+    {
+      "title": "Exam update: (2083.09.03): Revised BE - VI Sem / BArch - VI, IX Sem",
+      "source": "Purbanchal University Examination Office",
+      "url": "https://www.puexam.edu.np/exam-event-new/932",
+      "stale": false
+    },
+    {
+      "title": "Exam update: (2083.09.02): BALLB - 2nd and 3rd Yr",
+      "source": "Purbanchal University Examination Office",
+      "url": "https://www.puexam.edu.np/exam-event-new/930",
+      "stale": false
+    },
+    {
+      "title": "Exam update: (2083.08.25): BSc Nursing, PBNS - 2nd Yr",
+      "source": "Purbanchal University Examination Office",
+      "url": "https://www.puexam.edu.np/exam-event-new/929",
+      "stale": false
+    },
+    {
+      "title": "Exam update: (2083.08.07): EMBA - I, II, III, IV Sem (Spring / Fall)",
+      "source": "Purbanchal University Examination Office",
+      "url": "https://www.puexam.edu.np/exam-event-new/924",
+      "stale": false
+    },
+    {
+      "title": "PSC notice (2026-12-15): लोक सेवा आयोग, काठमाडौं कार्यालयको इञ्जि. सेवा, केमिष्ट्री समूह र सुर्खेत कार्यालयको इञ्जि. सेवा, सर्भे समूहको बढुवा तथा खुलाको विज्ञापन संशोधन सम्बन्धी सुचना",
+      "source": "Public Service Commission",
+      "url": "https://psc.gov.np/site_uploads/files/kathmandu--1058948970.pdf",
+      "stale": false
+    },
+    {
+      "title": "PSC notice (2026-12-15): नेपाल शिक्षा सेवा, मुद्रण व्यवस्थापन समूह, मुद्रण व्यवस्थापन उपसमूह, राजपत्राङ्कित तृतीय श्रेणी, मुद्रण अधिकृत/अपसेट प्रेस सुपरभाइजर पदको पुन:विज्ञापन सम्बन्धमा",
+      "source": "Public Service Commission",
+      "url": "https://psc.gov.np/site_uploads/files/mudran-adh-1065469773.pdf",
+      "stale": false
+    },
+    {
+      "title": "PSC notice (2026-12-09): मिति २०८३/८/२३ गते प्रकाशित भएको राजपत्र अनङ्कित प्रथम श्रेणी, नायब सुब्बा वा सो सरहको विज्ञापन संशोधन सम्बन्धी सूचना",
+      "source": "Public Service Commission",
+      "url": "https://psc.gov.np/site_uploads/files/-742291633.pdf",
+      "stale": false
+    },
+    {
+      "title": "PSC notice (2026-12-09): राजपत्र अनङ्कित प्रथम श्रेणी, नायब सुब्बा वा सो सरह (अप्राविधिक/प्राविधिक) पदहरु, मानव अधिकार र स्वास्थ्य सेवाका बढुवा, खुला/आ.प्र तथा समावेशी पदहरुको विज्ञापन सम्बन्धी सूचना",
+      "source": "Public Service Commission",
+      "url": "https://psc.gov.np/site_uploads/files/-483206495.pdf",
+      "stale": false
+    },
+    {
+      "title": "PSC notice (2026-11-11): निजामती सेवा र सङ्घीय संसद सेवाका राजपत्राङ्कित तृतीय श्रेणी, राष्ट्रिय मानव अधिकार सेवाका अधिकृत तृतीय श्रेणी शाखा अधिकृत वा सो सरह (अप्राविधिक/प्राविधिक) तथा स्वास्थ्य सेवा आठौं र सातौं तहका पदहरूको बढुवा, आ.प्र., खुला तथा समावेशी प्रतियोगितात्मक लिखित परीक्षाको विज्ञापन सम्बन्धी सूचना",
+      "source": "Public Service Commission",
+      "url": "https://psc.gov.np/site_uploads/files/-1492371771.pdf",
+      "stale": false
+    },
+    {
+      "title": "PSC notice (2026-11-03): नेपाल स्वास्थ्य सेवा, मेडिसिन समूह, मेडिकल अंकोलोजी उपसमूह, कन्सल्टेन्ट मेडिकल अंकोलोजिष्ट पद, तह नवौंको विज्ञापन संशोधन सम्बन्धी सुचना।",
+      "source": "Public Service Commission",
+      "url": "https://psc.gov.np/site_uploads/files/-E0-A4-AA-E0-A5-81-E0-A4-A8--1096927516.pdf",
+      "stale": false
+    },
+    {
+      "title": "PSC notice (2026-10-14): निजामती सेवाका राजपत्राङ्कित द्वितीय श्रेणी (अप्राविधिक/प्राविधिक) उपसचिव वा सो सरह, स्वास्थ्य सेवा नवौं तह र राष्ट्रिय मानव अधिकार सेवाका अधिकृत द्वितीय श्रेणीका पदको (बढुवा, आ.प्र., खुला तथा समावेशी) विज्ञापन सम्बन्धी सूचना",
+      "source": "Public Service Commission",
+      "url": "https://psc.gov.np/site_uploads/files/-1402896909.pdf",
+      "stale": false
+    },
+    {
+      "title": "PSC notice (2026-10-08): विद्यालय निरीक्षक र पाठयक्रम अधिकृत (नेपाली) पदको आर्थिक वर्ष ०७७/७८ को विज्ञापन रद्द गरिएको सूचना",
+      "source": "Public Service Commission",
+      "url": "https://psc.gov.np/site_uploads/files/-1813745439.pdf",
+      "stale": false
+    },
+    {
+      "title": "PSC notice (2026-09-16): ( २०८३/५/३१) निजामती सेवाका राजपत्राङ्कित प्रथम श्रेणी (अप्राविधिक/प्राविधिक) तथा स्वास्थ्य सेवा एघारौं तहका पदहरुकाे विज्ञापन (सहसचिव वा सो सरह - बढुवा, आ.प्र., खुला तथा समावेशी)",
+      "source": "Public Service Commission",
+      "url": "https://psc.gov.np/site_uploads/files/-1748023133.pdf",
+      "stale": false
+    },
+    {
+      "title": "NEC notice (2026-12-18): नेपाल इन्जिनियरिङ्ग परिषद्को अत्यन्त जरुरी सूचना !",
+      "source": "Nepal Engineering Council",
+      "url": "https://nec.gov.np/notices/6b24c0cdebbc9125695d6951",
+      "stale": false
+    },
+    {
+      "title": "NEC notice (2026-11-19): तालिम कार्यक्रममा सहभागीता सम्बन्धी सूचना ।",
+      "source": "Nepal Engineering Council",
+      "url": "https://nec.gov.np/notices/6afec5a3ebbc912569b2fd54",
+      "stale": false
+    },
+    {
+      "title": "NEC notice (2026-11-06): पन्ध्रौं साधारण दर्तावाला इन्जिनियरको दर्ता परीक्षाको लागि आवेदन फाराम आह्वान गरिएको सूचना !",
+      "source": "Nepal Engineering Council",
+      "url": "https://nec.gov.np/notices/6aed90ac23e6adb5dfcb61f3",
+      "stale": false
+    },
+    {
+      "title": "NEC notice (2026-10-29): विज्ञहरुलाई सूचीकृत हुने सम्बन्धी सूचना ।",
+      "source": "Nepal Engineering Council",
+      "url": "https://nec.gov.np/notices/6ae2cf0e23e6adb5dfa45d9f",
+      "stale": false
+    },
+    {
+      "title": "NEC notice (2026-10-27): नाम दर्ता प्रमाणपत्र वितरण सम्बन्धी सूचना !",
+      "source": "Nepal Engineering Council",
+      "url": "https://nec.gov.np/notices/6ae08b9fd74cb212d9016c05",
+      "stale": false
+    },
+    {
+      "title": "NEC notice (2026-10-14): मिति २०८३-०६-२८ गतेको चौधौं साधारण दर्तावाला इन्जिनियरिङ व्यवसायी नाम दर्ता परीक्षा (दोस्रो चरण) को परीक्षाफल प्रकाशित गरिएको सूचना !",
+      "source": "Nepal Engineering Council",
+      "url": "https://nec.gov.np/notices/6acf6adfd74cb212d9e6ff1b",
+      "stale": false
+    },
+    {
+      "title": "NEC notice (2026-10-13): मिति २०८३-०६-२७ गतेको चौधौं साधारण दर्तावाला इन्जिनियरिङ व्यवसायी नाम दर्ता परीक्षा (दोस्रो चरण) को परीक्षाफल प्रकाशित गरिएको सूचना !",
+      "source": "Nepal Engineering Council",
+      "url": "https://nec.gov.np/notices/6ace15500a87e6e53d43e152",
+      "stale": false
+    },
+    {
+      "title": "NEC notice (2026-10-12): मिति २०८३-०६-२६ गतेको चौधौं साधारण दर्तावाला इन्जिनियरिङ व्यवसायी नाम दर्ता परीक्षा (दोस्रो चरण) को परीक्षाफल प्रकाशित गरिएको सूचना !",
+      "source": "Nepal Engineering Council",
+      "url": "https://nec.gov.np/notices/6accc2ec0a87e6e53d3928e7",
+      "stale": false
+    },
+    {
+      "title": "NEC notice (2026-10-08): मिति २०८३-०६-२२ गतेको चौधौं साधारण दर्तावाला इन्जिनियरिङ व्यवसायी नाम दर्ता परीक्षा (पहिलो चरण) को परीक्षाफल प्रकाशित गरिएको सूचना !",
+      "source": "Nepal Engineering Council",
+      "url": "https://nec.gov.np/notices/6ac7546f0a87e6e53d15e228",
+      "stale": false
+    },
+    {
+      "title": "NEC notice (2026-10-07): मिति २०८३-०६-२१ गतेको चौधौं साधारण दर्तावाला इन्जिनियरिङ व्यवसायी नाम दर्ता परीक्षा (पहिलो चरण) को परीक्षाफल प्रकाशित गरिएको सूचना !",
+      "source": "Nepal Engineering Council",
+      "url": "https://nec.gov.np/notices/6ac62bad5bf85ff3a054592b",
+      "stale": false
+    }
+  ]
 }
