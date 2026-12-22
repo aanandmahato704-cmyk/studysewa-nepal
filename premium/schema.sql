@@ -65,4 +65,9 @@ CREATE TABLE IF NOT EXISTS sandbox_gateway_orders (
 );
 ALTER TABLE sandbox_gateway_orders ADD COLUMN IF NOT EXISTS account_id uuid REFERENCES accounts(id);
 CREATE INDEX IF NOT EXISTS sandbox_gateway_account_idx ON sandbox_gateway_orders(account_id,created_at);
+CREATE TABLE IF NOT EXISTS sandbox_material_catalog (
+ material_id text PRIMARY KEY REFERENCES premium_materials(id) ON DELETE CASCADE,
+ enabled boolean NOT NULL DEFAULT false
+);
+ALTER TABLE sandbox_gateway_orders ADD COLUMN IF NOT EXISTS material_id text REFERENCES premium_materials(id);
 COMMIT;
