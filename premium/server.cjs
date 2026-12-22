@@ -73,7 +73,7 @@ const items=(await client.query('SELECT m.id FROM sandbox_package_materials i JO
 const count=(await client.query('SELECT count(*)::int AS n FROM sandbox_package_materials WHERE package_id=$1',[bundle])).rows[0].n;
 if(!items.length||items.length!==count){await client.query('ROLLBACK');return page(res,409,'Package contents unavailable','');}
 id=pkg.kind+'-'+crypto.randomUUID();
-await client.query('INSERT INTO sandbox_gateway_orders(transaction_uuid,package_id,amount_npr,account_id,catalog_package_id) VALUES($1,$2,$3,$4,$5)',[id,pkg.kind,pkg.price_npr,account.account_id,pkg.id]);
+await client.query('INSERT INTO sandbox_gateway_orders(transaction_uuid,package_id,amount_npr,account_id,catalog_package_id,access_duration_days) VALUES($1,$2,$3,$4,$5,$6)',[id,pkg.kind,pkg.price_npr,account.account_id,pkg.id,pkg.kind==='annual'?365:null]);
 await client.query('INSERT INTO sandbox_order_items(transaction_uuid,material_id) SELECT $1,unnest($2::text[])',[id,items.map(i=>i.id)]);
 await client.query('COMMIT');p={id:pkg.kind,name:pkg.title,priceNpr:pkg.price_npr};
 }catch(e){await client.query('ROLLBACK');throw e;}finally{client.release();}
