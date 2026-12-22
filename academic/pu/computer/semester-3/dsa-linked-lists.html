@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DSA — Linked Lists | StudySewa Nepal</title><style>body{font:17px/1.65 system-ui,sans-serif;max-width:780px;margin:auto;padding:24px;color:#172b40}pre{white-space:pre-wrap;background:#edf2f7;padding:16px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #aaa;padding:8px}@media print{nav,button{display:none}body{font-size:11pt}details>*{display:block}}</style></head><body><nav><a href="../../../../library.html">University Library</a> · <a href="dsa-arrays.html">Arrays</a></nav><h1>Linked Lists</h1><p>BE Computer Engineering · Semester 3 · Original supplementary chapter</p><button onclick="document.querySelectorAll('details').forEach(d=>d.open=true);window.print()">Print / Save as PDF</button><h2>1. Representation</h2><p>A linked list stores elements in nodes connected by pointers. Unlike an array, nodes need not occupy consecutive addresses. The head pointer identifies the first node; a null head represents an empty list. Each singly linked node stores a value and a pointer to its successor.</p><pre>head → [10|next] → [20|next] → [30|null]</pre><p>A doubly linked node also stores a previous pointer, enabling backward traversal. A circular list connects the final node to the first; traversal must stop when it returns to its starting node, not when it encounters null.</p><h2>2. Insertion and deletion</h2><p>To insert at the front, allocate a node, point its next field to the old head, then update head. To insert after a known node p, point the new node to p's successor before changing p's next pointer. Reversing that order without preserving the successor loses the remainder of the list.</p><pre>struct Node { int value; Node* next; };
+void pushFront(Node*&amp; head, int x) {
+    head = new Node{x, head};
+}
+bool popFront(Node*&amp; head) {
+    if (!head) return false;
+    Node* old = head;
+    head = head-&gt;next;
+    delete old;
+    return true;
+}
+void clear(Node*&amp; head) {
+    while (popFront(head)) {}
+}</pre><p>Deletion after a known predecessor requires reconnecting the predecessor to the deleted node's successor, then releasing the deleted node. In a doubly linked list, update both adjacent links and handle head and tail separately.</p><h2>3. Reversal</h2><pre>Node* reverse(Node* head) {
+    Node* prev = nullptr;
+    while (head) {
+        Node* next = head-&gt;next;
+        head-&gt;next = prev;
+        prev = head;
+        head = next;
+    }
+    return prev;
+}</pre><p>The invariant is that prev points to the reversed prefix and head points to the unprocessed suffix. Saving next before changing the link prevents losing the suffix. Time is O(n); auxiliary space is O(1).</p><h2>4. Worked problems</h2><h3>Memory calculation</h3><p>Assume a 4-byte integer, an 8-byte pointer and no padding. For 100 singly linked nodes, payload plus links require 100(4+8)=1200 bytes. A doubly linked list needs 100(4+16)=2000 bytes. Actual allocations may be larger because of alignment and allocator overhead.</p><h3>Trace a reversal</h3><pre>Initial:  2 → 5 → 8 → null
+Step 1:   2 → null; remaining 5 → 8
+Step 2:   5 → 2 → null; remaining 8
+Step 3:   8 → 5 → 2 → null</pre><h2>5. Complexity comparison</h2><table><tr><th>Operation</th><th>Singly linked list</th></tr><tr><td>Access by index</td><td>O(n)</td></tr><tr><td>Insert at head</td><td>O(1)</td></tr><tr><td>Insert after known node</td><td>O(1)</td></tr><tr><td>Append</td><td>O(1) with tail pointer; otherwise O(n)</td></tr><tr><td>Search</td><td>O(n)</td></tr><tr><td>Reverse</td><td>O(n)</td></tr></table><h2>6. Original MCQs</h2><ol><li>Which pointer identifies the first node? A. Tail B. Head C. Previous D. Index<details><summary>Answer</summary>B. Head is the entry point.</details></li><li>Accessing the kth node generally takes: A. O(1) B. O(log n) C. O(k) D. O(k²)<details><summary>Answer</summary>C. Follow successive links.</details></li><li>Which operation must occur before overwriting a link during reversal? A. Sort B. Save successor C. Delete head D. Allocate array<details><summary>Answer</summary>B. Preserve the unprocessed suffix.</details></li><li>What terminates a full traversal of a nonempty circular list? A. Return to start B. Null pointer C. Negative value D. Full memory<details><summary>Answer</summary>A. The last node links back to the first.</details></li></ol><h2>7. Exam-style practice — not PYQs</h2><p>Compare arrays and linked lists for random access and frequent insertion. Implement deletion by value, including empty-list and missing-value cases. Explain how a tail pointer affects append complexity. Trace reversal for an empty list and a single node.</p><p><a href="https://www.whitehousecmt.edu.np/wp-content/uploads/2023/06/BE-Computer-Third-semester-New-Syllabus-effective-from-2021-Batch.pdf">Semester 3 syllabus reference</a>. Full chapter alignment and verified past papers remain pending.</p></body></html>

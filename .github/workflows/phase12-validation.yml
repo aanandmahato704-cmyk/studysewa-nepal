@@ -36,7 +36,9 @@ jobs:
               assert.match(await page.locator('#subjects').innerText(),/Computer Graphics/);
               await page.locator('#search').fill('');
               await page.locator('#programme').selectOption('be-civil');
-              assert.match(await page.locator('#status').innerText(),/not yet verified/);
+              assert.equal(await page.locator('#subjects article').count(),7);
+              assert.equal(await page.locator('#subjects a[href*="note="]').count(),0);
+              assert.match(await page.locator('#subjects').innerText(),/detailed notes and PYQs not yet available/);
               await page.locator('#university').selectOption('tu');
               assert.equal(await page.locator('#programme').isDisabled(),true);
               await page.locator('#university').selectOption('pu');
