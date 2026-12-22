@@ -71,7 +71,7 @@ jobs:
               }
               await page.goto('http://127.0.0.1:8765/#saved');
               assert.equal(await page.locator('#dashQuizzes').innerText(),'1');
-              assert.match(await page.locator('#dashAccuracy').innerText(),/^\\d+%$/);
+              assert.match(await page.locator('#dashAccuracy').innerText(),/^(?:100|[0-9]{1,2})%$/);
               await page.reload();
               assert.equal(await page.locator('#dashQuizzes').innerText(),'1');
               assert.equal(await page.locator('.premium-preview a').first().getAttribute('href'),'https://studysewa-nepal-premium.onrender.com/');
