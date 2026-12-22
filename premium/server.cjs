@@ -45,6 +45,9 @@ return json(res,404,{error:'Not found'});
 async function handler(req,res){
 res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('X-Robots-Tag','noindex');res.setHeader('Referrer-Policy','no-referrer');
 const u=new URL(req.url,'http://localhost');
+if(req.method==='GET'&&u.pathname==='/database-health'){
+try{await require('./database.cjs').health();return json(res,200,{database:'connected',paymentsEnabled:false});}catch{return json(res,503,{database:'unavailable',paymentsEnabled:false});}
+}
 if(u.pathname.startsWith('/manual-demo'))return manualDemo(req,res,u);
 if(req.method==='GET'&&u.pathname==='/healthz')return json(res,200,{status:'ok',mode:'sandbox',paymentsEnabled:false,testCheckoutEnabled:!!secret});
 if(req.method==='GET'&&u.pathname==='/api/packages')return json(res,200,{packages,currency:'NPR',mode:'sandbox'});
