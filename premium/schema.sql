@@ -89,21 +89,3 @@ CREATE TABLE IF NOT EXISTS sandbox_order_items (
  PRIMARY KEY(transaction_uuid,material_id)
 );
 COMMIT;
-),
- title text NOT NULL CHECK(char_length(title) BETWEEN 1 AND 200),
- kind text NOT NULL CHECK(kind IN ('subject','pyq','semester')),
- price_npr integer NOT NULL CHECK(price_npr BETWEEN 1 AND 1000000),
- enabled boolean NOT NULL DEFAULT false
-);
-CREATE TABLE IF NOT EXISTS sandbox_package_materials (
- package_id text NOT NULL REFERENCES sandbox_catalog_packages(id) ON DELETE CASCADE,
- material_id text NOT NULL REFERENCES premium_materials(id),
- PRIMARY KEY(package_id,material_id)
-);
-ALTER TABLE sandbox_gateway_orders ADD COLUMN IF NOT EXISTS catalog_package_id text REFERENCES sandbox_catalog_packages(id);
-CREATE TABLE IF NOT EXISTS sandbox_order_items (
- transaction_uuid text NOT NULL REFERENCES sandbox_gateway_orders(transaction_uuid) ON DELETE CASCADE,
- material_id text NOT NULL REFERENCES premium_materials(id),
- PRIMARY KEY(transaction_uuid,material_id)
-);
-COMMIT;
