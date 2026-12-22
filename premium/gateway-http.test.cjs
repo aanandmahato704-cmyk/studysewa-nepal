@@ -24,6 +24,23 @@ test('material checkout HTTP authorization and price snapshot',{skip:!process.en
  assert.equal(order.amount_npr,137);assert.equal(order.account_id,a);assert.equal(order.status,'pending');
  await p.query("UPDATE premium_materials SET price_npr=200 WHERE id=$1",[id]);
  assert.equal((await p.query("SELECT amount_npr FROM sandbox_gateway_orders WHERE material_id=$1",[id])).rows[0].amount_npr,137);
+ await p.query("INSERT INTO material_documents(material_id,filename,pdf_data) VALUES($1,'fixture.pdf',$2)",[id,Buffer.from('%PDF-1.4 fixture')]);
+ await p.query("INSERT INTO sandbox_catalog_packages(id,title,kind,price_npr,enabled) VALUES($1,'Bundle fixture','semester',399,true)",[id]);
+ await p.query("INSERT INTO sandbox_package_materials(package_id,material_id) VALUES($1,$1)",[id]);
+ const bundle=base+'/checkout/esewa?bundle='+id+'&amount=1';
+ assert.equal((await fetch(bundle)).status,401);
+ const br=await fetch(bundle,{headers});assert.equal(br.status,200);assert.match(await br.text(),/name="total_amount" value="399"/);
+ const bo=(await p.query('SELECT * FROM sandbox_gateway_orders WHERE catalog_package_id=$1',[id])).rows[0];
+ assert.equal(bo.account_id,a);assert.equal(bo.amount_npr,399);
+ assert.equal((await p.query('SELECT material_id FROM sandbox_order_items WHERE transaction_uuid=$1',[bo.transaction_uuid])).rows[0].material_id,id);
+ const pdf=base+'/account/sandbox-document?id='+id;
+ assert.equal((await fetch(pdf,{headers})).status,403);
+ await p.query('UPDATE sandbox_catalog_packages SET price_npr=999 WHERE id=$1',[id]);
+ await p.query('DELETE FROM sandbox_package_materials WHERE package_id=$1',[id]);
+ assert.equal((await p.query('SELECT amount_npr FROM sandbox_gateway_orders WHERE transaction_uuid=$1',[bo.transaction_uuid])).rows[0].amount_npr,399);
+ await p.query("UPDATE sandbox_gateway_orders SET status='verified',gateway_reference=$2,verified_at=now() WHERE transaction_uuid=$1",[bo.transaction_uuid,'BUNDLE-'+id]);
+ assert.equal((await fetch(pdf,{headers})).status,200);
+ assert.equal((await fetch(pdf)).status,401);
  const fields={transaction_code:'CI-'+id,status:'COMPLETE',total_amount:'137',transaction_uuid:order.transaction_uuid,product_code:'EPAYTEST',signed_field_names:'transaction_code,status,total_amount,transaction_uuid,product_code,signed_field_names'};
  const sign=d=>crypto.createHmac('sha256',process.env.ESEWA_TEST_SECRET).update(d.signed_field_names.split(',').map(k=>k+'='+d[k]).join(',')).digest('base64');
  const callback=d=>base+'/payment/esewa/success?data='+encodeURIComponent(Buffer.from(JSON.stringify(d)).toString('base64'));
@@ -46,5 +63,5 @@ test('material checkout HTTP authorization and price snapshot',{skip:!process.en
  const verified=(await p.query('SELECT status,gateway_reference FROM sandbox_gateway_orders WHERE transaction_uuid=$1',[order.transaction_uuid])).rows[0];
  assert.equal(verified.status,'verified');assert.equal(verified.gateway_reference,fields.transaction_code);
  }finally{global.fetch=originalFetch;}
- }finally{await new Promise(r=>server.close(r));await p.query('DELETE FROM sandbox_gateway_orders WHERE material_id=$1',[id]);await p.query('DELETE FROM premium_materials WHERE id=$1',[id]);await p.query('DELETE FROM accounts WHERE email=$1',[email]);await p.end();}
+ }finally{await new Promise(r=>server.close(r));await p.query('DELETE FROM sandbox_gateway_orders WHERE material_id=$1 OR catalog_package_id=$1',[id]);await p.query('DELETE FROM sandbox_catalog_packages WHERE id=$1',[id]);await p.query('DELETE FROM premium_materials WHERE id=$1',[id]);await p.query('DELETE FROM accounts WHERE email=$1',[email]);await p.end();}
 });
