@@ -75,6 +75,12 @@ test('account and payment authorization journey',{skip:!process.env.DATABASE_URL
  assert.equal((await call('/read?id='+material,null,s)).status,200);
  const download=await call('/document?id='+material,null,s);
  assert.equal(download.status,200);assert.equal(download.headers.get('content-type'),'application/pdf');assert.deepEqual(Buffer.from(await download.arrayBuffer()),pdf);
+ const inline=await call('/document?view=inline&id='+material,null,s);
+ assert.equal(inline.status,200);
+ assert.match(inline.headers.get('content-disposition'),/^inline;/);
+ assert.deepEqual(Buffer.from(await inline.arrayBuffer()),pdf);
+ assert.match(download.headers.get('content-disposition'),/^attachment;/);
+ assert.equal((await call('/document?view=inline&id='+material,null,o)).status,403);
  assert.equal((await call('/document?id='+material,null,o)).status,403);
  assert.equal((await call('/read?id='+material,null,o)).status,403);
  assert.equal((await call('/password',{current:'wrong-password',next:'New-test-password-456!'},s)).status,401);
