@@ -14,11 +14,15 @@ test('material checkout HTTP authorization and price snapshot',{skip:!process.en
  const a=(await p.query("INSERT INTO accounts(email,password_hash) VALUES($1,'fixture') RETURNING id",[email])).rows[0].id;
  await p.query("INSERT INTO sessions(token_hash,account_id,expires_at) VALUES($1,$2,now()+interval '1 hour')",[db.tokenHash(token),a]);
  await p.query("INSERT INTO premium_materials(id,title,body,price_npr,published) VALUES($1,'HTTP fixture','Test only',137,true)",[id]);
+ const checkout=(url,opts={})=>fetch(base+'/checkout/esewa',{method:'POST',headers:{...opts.headers,origin:'https://studysewa-premium-api.onrender.com','content-type':'application/x-www-form-urlencoded'},body:new URL(url).searchParams.toString()});
  const url=base+'/checkout/esewa?material='+id+'&amount=1';
- assert.equal((await fetch(url)).status,401);
- assert.equal((await fetch(url,{headers})).status,404);
+ assert.equal((await fetch(url,{headers})).status,200);
+ assert.equal((await p.query('SELECT count(*)::int AS n FROM sandbox_gateway_orders WHERE account_id=$1',[a])).rows[0].n,0);
+ assert.equal((await fetch(base+'/checkout/esewa',{method:'POST',headers:{...headers,origin:'https://example.invalid','content-type':'application/x-www-form-urlencoded'},body:'material='+id})).status,403);
+ assert.equal((await checkout(url)).status,401);
+ assert.equal((await checkout(url,{headers})).status,404);
  await p.query("INSERT INTO sandbox_material_catalog(material_id,enabled) VALUES($1,true)",[id]);
- const response=await fetch(url,{headers});assert.equal(response.status,200);
+ const response=await checkout(url,{headers});assert.equal(response.status,200);
  const body=await response.text();assert.match(body,/name="total_amount" value="137"/);assert.match(body,/rc-epay\.esewa\.com\.np/);
  const order=(await p.query("SELECT * FROM sandbox_gateway_orders WHERE material_id=$1",[id])).rows[0];
  assert.equal(order.amount_npr,137);assert.equal(order.account_id,a);assert.equal(order.status,'pending');
@@ -28,8 +32,8 @@ test('material checkout HTTP authorization and price snapshot',{skip:!process.en
  await p.query("INSERT INTO sandbox_catalog_packages(id,title,kind,price_npr,enabled) VALUES($1,'Bundle fixture','semester',399,true)",[id]);
  await p.query("INSERT INTO sandbox_package_materials(package_id,material_id) VALUES($1,$1)",[id]);
  const bundle=base+'/checkout/esewa?bundle='+id+'&amount=1';
- assert.equal((await fetch(bundle)).status,401);
- const br=await fetch(bundle,{headers});assert.equal(br.status,200);assert.match(await br.text(),/name="total_amount" value="399"/);
+ assert.equal((await checkout(bundle)).status,401);
+ const br=await checkout(bundle,{headers});assert.equal(br.status,200);assert.match(await br.text(),/name="total_amount" value="399"/);
  const bo=(await p.query('SELECT * FROM sandbox_gateway_orders WHERE catalog_package_id=$1',[id])).rows[0];
  assert.equal(bo.account_id,a);assert.equal(bo.amount_npr,399);
  assert.equal((await p.query('SELECT material_id FROM sandbox_order_items WHERE transaction_uuid=$1',[bo.transaction_uuid])).rows[0].material_id,id);
@@ -74,10 +78,10 @@ test('material checkout HTTP authorization and price snapshot',{skip:!process.en
  const verified=(await p.query('SELECT status,gateway_reference FROM sandbox_gateway_orders WHERE transaction_uuid=$1',[order.transaction_uuid])).rows[0];
  assert.equal(verified.status,'verified');assert.equal(verified.gateway_reference,fields.transaction_code);
  }finally{global.fetch=originalFetch;}
- assert.equal((await fetch(url+'&bundle='+id,{headers})).status,400);
+ assert.equal((await checkout(url+'&bundle='+id,{headers})).status,400);
  await p.query("UPDATE sandbox_catalog_packages SET kind='annual',price_npr=999 WHERE id=$1",[id]);
  await p.query("INSERT INTO sandbox_package_materials(package_id,material_id) VALUES($1,$1)",[id]);
- const annual=await fetch(bundle,{headers});assert.equal(annual.status,200);
+ const annual=await checkout(bundle,{headers});assert.equal(annual.status,200);
  assert.match(await annual.text(),/name="total_amount" value="999"/);
  const annualOrder=(await p.query("SELECT * FROM sandbox_gateway_orders WHERE catalog_package_id=$1 AND package_id='annual'",[id])).rows[0];
  assert.equal(annualOrder.access_duration_days,365);
@@ -92,8 +96,8 @@ test('material checkout HTTP authorization and price snapshot',{skip:!process.en
  await p.query("UPDATE sandbox_gateway_orders SET material_id=$2 WHERE transaction_uuid=$1",[order.transaction_uuid,id]);
  await p.query('UPDATE sandbox_material_catalog SET discount_percent=25 WHERE material_id=$1',[id]);
  await p.query('UPDATE sandbox_catalog_packages SET discount_percent=20 WHERE id=$1',[id]);
- assert.match(await (await fetch(url+'&discount=90',{headers})).text(),/name="total_amount" value="150"/);
- assert.match(await (await fetch(bundle+'&discount=90',{headers})).text(),/name="total_amount" value="800"/);
+ assert.match(await (await checkout(url+'&discount=90',{headers})).text(),/name="total_amount" value="150"/);
+ assert.match(await (await checkout(bundle+'&discount=90',{headers})).text(),/name="total_amount" value="800"/);
  const discountedMaterial=(await p.query('SELECT * FROM sandbox_gateway_orders WHERE material_id=$1 AND discount_percent=25',[id])).rows[0];
  const discountedBundle=(await p.query('SELECT * FROM sandbox_gateway_orders WHERE catalog_package_id=$1 AND discount_percent=20',[id])).rows[0];
  assert.equal(discountedMaterial.original_amount_npr,200);assert.equal(discountedMaterial.amount_npr,150);
@@ -103,18 +107,18 @@ test('material checkout HTTP authorization and price snapshot',{skip:!process.en
  assert.equal((await p.query('SELECT amount_npr FROM sandbox_gateway_orders WHERE transaction_uuid=$1',[discountedBundle.transaction_uuid])).rows[0].amount_npr,800);
  const coupon='CI-'+id.slice(-12).toUpperCase();
  await p.query("INSERT INTO sandbox_coupons(code,discount_percent,enabled,expires_at) VALUES($1,30,true,now()+interval '1 day')",[coupon]);
- assert.equal((await fetch(url+'&coupon=INVALID',{headers})).status,400);
- assert.match(await (await fetch(url+'&coupon='+coupon,{headers})).text(),/name="total_amount" value="140"/);
+ assert.equal((await checkout(url+'&coupon=INVALID',{headers})).status,400);
+ assert.match(await (await checkout(url+'&coupon='+coupon,{headers})).text(),/name="total_amount" value="140"/);
  await p.query('UPDATE sandbox_catalog_packages SET discount_percent=40 WHERE id=$1',[id]);
- assert.match(await (await fetch(bundle+'&coupon='+coupon,{headers})).text(),/name="total_amount" value="600"/);
+ assert.match(await (await checkout(bundle+'&coupon='+coupon,{headers})).text(),/name="total_amount" value="600"/);
  const couponOrders=(await p.query('SELECT amount_npr,discount_percent FROM sandbox_gateway_orders WHERE coupon_code=$1 ORDER BY amount_npr',[coupon])).rows;
  assert.deepEqual(couponOrders,[{amount_npr:140,discount_percent:30},{amount_npr:600,discount_percent:40}]);
  await p.query('UPDATE sandbox_coupons SET enabled=false WHERE code=$1',[coupon]);
- assert.equal((await fetch(url+'&coupon='+coupon,{headers})).status,400);
+ assert.equal((await checkout(url+'&coupon='+coupon,{headers})).status,400);
  await p.query("UPDATE sandbox_coupons SET enabled=true,expires_at=now()-interval '1 day' WHERE code=$1",[coupon]);
- assert.equal((await fetch(url+'&coupon='+coupon,{headers})).status,400);
- for(let i=0;i<13;i++)assert.equal((await fetch(url,{headers})).status,200);
- assert.equal((await fetch(url,{headers})).status,429);
+ assert.equal((await checkout(url+'&coupon='+coupon,{headers})).status,400);
+ for(let i=0;i<13;i++)assert.equal((await checkout(url,{headers})).status,200);
+ assert.equal((await checkout(url,{headers})).status,429);
  assert.equal((await p.query('SELECT count(*)::int AS n FROM sandbox_gateway_orders WHERE account_id=$1',[a])).rows[0].n,20);
 
  }finally{await new Promise(r=>server.close(r));await p.query('DELETE FROM sandbox_gateway_orders WHERE account_id IN (SELECT id FROM accounts WHERE email=$1)',[email]);await p.query('DELETE FROM sandbox_coupons WHERE code=$1',['CI-'+id.slice(-12).toUpperCase()]);await p.query('DELETE FROM sandbox_catalog_packages WHERE id=$1',[id]);await p.query('DELETE FROM premium_materials WHERE id=$1',[id]);await p.query('DELETE FROM accounts WHERE email=$1',[email]);await p.end();}
