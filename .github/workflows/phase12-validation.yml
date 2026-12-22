@@ -48,6 +48,34 @@ jobs:
               await page.waitForURL(/note=math3/);
               await page.waitForSelector('dialog[open]');
               console.log('Mobile and desktop library navigation, search and reader passed');
+              await page.goto('http://127.0.0.1:8765/pu-study-books.html');
+              assert.equal(await page.locator('.book-grid article').count(),7);
+              assert.equal(await page.locator('.book-grid article .preview').count(),7);
+              await page.locator('#book-search').fill('nonexistent-subject-123');
+              assert.equal(await page.locator('.book-grid article:visible').count(),0);
+              await page.locator('#book-search').fill('');
+              assert.equal(await page.locator('.book-grid article:visible').count(),7);
+              for(const link of await page.locator('.book-grid .preview').evaluateAll(nodes=>nodes.map(n=>n.href))){
+                const response=await page.request.get(link);
+                assert.equal(response.status(),200);
+                assert.equal((await response.body()).subarray(0,5).toString(),'%PDF-');
+              }
+              await page.setViewportSize({width:390,height:844});
+              assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+              await page.goto('http://127.0.0.1:8765/#loksewa');
+              await page.locator('#startPractice').click();
+              await page.locator('#mockMode').selectOption('10');
+              for(let i=0;i<10;i++){
+                await page.locator('#questionArea .answer').first().click();
+                await page.locator('#nextQuestion').click();
+              }
+              await page.goto('http://127.0.0.1:8765/#saved');
+              assert.equal(await page.locator('#dashQuizzes').innerText(),'1');
+              assert.match(await page.locator('#dashAccuracy').innerText(),/^\\d+%$/);
+              await page.reload();
+              assert.equal(await page.locator('#dashQuizzes').innerText(),'1');
+              assert.equal(await page.locator('.premium-preview a').first().getAttribute('href'),'https://studysewa-nepal-premium.onrender.com/');
+              console.log('PDF library, mobile overflow, completed quiz persistence and premium preview link passed');
             } finally {await browser.close();}
           })().catch(e=>{console.error(e);process.exitCode=1});
           JS
