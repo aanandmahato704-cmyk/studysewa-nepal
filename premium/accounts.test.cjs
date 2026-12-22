@@ -30,6 +30,10 @@ test('account and payment authorization journey',{skip:!process.env.DATABASE_URL
  assert.equal((await call('/gateway-orders')).status,401);
  assert.equal((await call('/admin/gateway-orders',null,s)).status,403);
  assert.equal((await call('/admin/gateway-summary',null,s)).status,403);
+ assert.equal((await call('/admin/gateway-export',null,s)).status,403);
+ const exported=await call('/admin/gateway-export',null,a);assert.equal(exported.status,200);
+ const csv=await exported.text();assert.match(csv,/transaction_uuid,package_id,amount_npr,status/);assert.ok(csv.includes(gatewayId));
+
  assert.equal((await call('/admin/gateway-summary',null,o)).status,403);
  const analytics=await call('/admin/gateway-summary',null,a);assert.equal(analytics.status,200);
  const analyticsBody=await analytics.text();assert.match(analyticsBody,/Actual revenue: not measured/);assert.match(analyticsBody,/Last 7 days/);assert.match(analyticsBody,/By package/);
