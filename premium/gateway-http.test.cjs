@@ -68,5 +68,10 @@ test('material checkout HTTP authorization and price snapshot',{skip:!process.en
  const verified=(await p.query('SELECT status,gateway_reference FROM sandbox_gateway_orders WHERE transaction_uuid=$1',[order.transaction_uuid])).rows[0];
  assert.equal(verified.status,'verified');assert.equal(verified.gateway_reference,fields.transaction_code);
  }finally{global.fetch=originalFetch;}
+ assert.equal((await fetch(url+'&bundle='+id,{headers})).status,400);
+ for(let i=0;i<18;i++)assert.equal((await fetch(url,{headers})).status,200);
+ assert.equal((await fetch(url,{headers})).status,429);
+ assert.equal((await p.query('SELECT count(*)::int AS n FROM sandbox_gateway_orders WHERE account_id=$1',[a])).rows[0].n,20);
+
  }finally{await new Promise(r=>server.close(r));await p.query('DELETE FROM sandbox_gateway_orders WHERE material_id=$1 OR catalog_package_id=$1',[id]);await p.query('DELETE FROM sandbox_catalog_packages WHERE id=$1',[id]);await p.query('DELETE FROM premium_materials WHERE id=$1',[id]);await p.query('DELETE FROM accounts WHERE email=$1',[email]);await p.end();}
 });
