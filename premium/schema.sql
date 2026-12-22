@@ -88,4 +88,7 @@ CREATE TABLE IF NOT EXISTS sandbox_order_items (
  material_id text NOT NULL REFERENCES premium_materials(id),
  PRIMARY KEY(transaction_uuid,material_id)
 );
+ALTER TABLE sandbox_catalog_packages DROP CONSTRAINT IF EXISTS sandbox_catalog_packages_kind_check;
+ALTER TABLE sandbox_catalog_packages ADD CONSTRAINT sandbox_catalog_packages_kind_check CHECK(kind IN ('subject','pyq','semester','annual'));
+ALTER TABLE sandbox_gateway_orders ADD COLUMN IF NOT EXISTS access_duration_days integer CHECK(access_duration_days BETWEEN 1 AND 366);
 COMMIT;
