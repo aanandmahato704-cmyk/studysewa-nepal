@@ -34,3 +34,8 @@ Real payments disabled. Main branch must not be merged. No paid resources.
 - Student navigation integrated in c3b7944; CI 51077166478 passed.
 - Recovery schema 8835420 passed CI 51078166192 and live health 51078166319. Recovery interface not implemented; previous tool rejected update. Repeatable migration and recovery table assertions added in 3847510, pending CI.
 - Render free plan and corrected build command reconfirmed. Remaining master scope includes secure admin provisioning, recovery, audit, protected PDF storage, verified comprehensive curricula and PYQs, nationwide notices, mobile browser checks, persistence and release gates. Continue independent tasks; never enable real payments or merge main.
+
+## PDF library progress
+- Private PDF storage, admin-only draft upload, browser upload form, entitled downloads and native inline PDF viewing implemented. Limit 5 MiB; basic signature checks only, not malware scanning.
+- Latest reader test commit 8d10f804420814ad9bf62fe29286e08efa02f1d0. Workflow results: [{"name":"Premium preview regression","status":"completed","conclusion":"success","id":51088772200},{"name":"Premium live health","status":"in_progress","conclusion":null,"id":51088772007},{"name":"Premium checks","status":"in_progress","conclusion":null,"id":51088772070}]
+- Next: actual syllabus-verified original content, secure admin provisioning, browser acceptance tests and persistence checks. No real payments or main merge.
