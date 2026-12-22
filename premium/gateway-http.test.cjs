@@ -101,9 +101,21 @@ test('material checkout HTTP authorization and price snapshot',{skip:!process.en
  await p.query('UPDATE sandbox_material_catalog SET discount_percent=0 WHERE material_id=$1',[id]);
  await p.query('UPDATE sandbox_catalog_packages SET discount_percent=0 WHERE id=$1',[id]);
  assert.equal((await p.query('SELECT amount_npr FROM sandbox_gateway_orders WHERE transaction_uuid=$1',[discountedBundle.transaction_uuid])).rows[0].amount_npr,800);
- for(let i=0;i<15;i++)assert.equal((await fetch(url,{headers})).status,200);
+ const coupon='CI-'+id.slice(-12).toUpperCase();
+ await p.query("INSERT INTO sandbox_coupons(code,discount_percent,enabled,expires_at) VALUES($1,30,true,now()+interval '1 day')",[coupon]);
+ assert.equal((await fetch(url+'&coupon=INVALID',{headers})).status,400);
+ assert.match(await (await fetch(url+'&coupon='+coupon,{headers})).text(),/name="total_amount" value="140"/);
+ await p.query('UPDATE sandbox_catalog_packages SET discount_percent=40 WHERE id=$1',[id]);
+ assert.match(await (await fetch(bundle+'&coupon='+coupon,{headers})).text(),/name="total_amount" value="600"/);
+ const couponOrders=(await p.query('SELECT amount_npr,discount_percent FROM sandbox_gateway_orders WHERE coupon_code=$1 ORDER BY amount_npr',[coupon])).rows;
+ assert.deepEqual(couponOrders,[{amount_npr:140,discount_percent:30},{amount_npr:600,discount_percent:40}]);
+ await p.query('UPDATE sandbox_coupons SET enabled=false WHERE code=$1',[coupon]);
+ assert.equal((await fetch(url+'&coupon='+coupon,{headers})).status,400);
+ await p.query("UPDATE sandbox_coupons SET enabled=true,expires_at=now()-interval '1 day' WHERE code=$1",[coupon]);
+ assert.equal((await fetch(url+'&coupon='+coupon,{headers})).status,400);
+ for(let i=0;i<13;i++)assert.equal((await fetch(url,{headers})).status,200);
  assert.equal((await fetch(url,{headers})).status,429);
  assert.equal((await p.query('SELECT count(*)::int AS n FROM sandbox_gateway_orders WHERE account_id=$1',[a])).rows[0].n,20);
 
- }finally{await new Promise(r=>server.close(r));await p.query('DELETE FROM sandbox_gateway_orders WHERE account_id IN (SELECT id FROM accounts WHERE email=$1)',[email]);await p.query('DELETE FROM sandbox_catalog_packages WHERE id=$1',[id]);await p.query('DELETE FROM premium_materials WHERE id=$1',[id]);await p.query('DELETE FROM accounts WHERE email=$1',[email]);await p.end();}
+ }finally{await new Promise(r=>server.close(r));await p.query('DELETE FROM sandbox_gateway_orders WHERE account_id IN (SELECT id FROM accounts WHERE email=$1)',[email]);await p.query('DELETE FROM sandbox_coupons WHERE code=$1',['CI-'+id.slice(-12).toUpperCase()]);await p.query('DELETE FROM sandbox_catalog_packages WHERE id=$1',[id]);await p.query('DELETE FROM premium_materials WHERE id=$1',[id]);await p.query('DELETE FROM accounts WHERE email=$1',[email]);await p.end();}
 });
