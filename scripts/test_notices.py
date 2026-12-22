@@ -21,4 +21,20 @@ class ExtractTests(unittest.TestCase):
         self.assertTrue(rows[1]["title"].startswith("Exam update: "))
         self.assertFalse(rows[0]["stale"])
         self.assertTrue(rows[2]["stale"])
+    def test_pu_homepage_upgrades_only_official_event_links(self):
+        base="https://www.puexam.edu.np/"
+        p=Links()
+        p.feed('<a href="http://www.puexam.edu.np/exam-event-new/932">(2083.09.03): Revised BE - VI Sem</a>'
+               '<a href="http://example.com/exam-event-new/1">(2083.09.03): External exam</a>'
+               '<a href="http://www.puexam.edu.np@malicious.example/exam-event-new/2">(2083.09.03): External exam</a>'
+               '<a href="http://www.puexam.edu.np/result-event-new/all">(2083.09.03): All results</a>')
+        self.assertEqual([x["url"] for x in extract("PU",base,base,p)], [base+"exam-event-new/932"])
+    def test_archive_title_cannot_leak_to_the_next_card(self):
+        base="https://www.puexam.edu.np/result-event-new/all"
+        p=Links()
+        p.feed('<div class="card"><div class="card-header">(2083.06.16): BE (Civil, Computer) - III Sem</div>'
+               '<div class="card-body"><a href="http://www.puexam.edu.np/index.php/result-event-new/912">View Details</a></div></div>'
+               '<div class="card"><a href="/index.php/result-event-new/999">View Details</a></div>')
+        rows=extract("PU",base,base,p)
+        self.assertEqual([x["url"] for x in rows], ["https://www.puexam.edu.np/index.php/result-event-new/912"])
 if __name__=="__main__": unittest.main()
