@@ -48,6 +48,7 @@ const u=new URL(req.url,'http://localhost');
 if(req.method==='GET'&&u.pathname==='/database-health'){
 try{await require('./database.cjs').health();return json(res,200,{database:'connected',paymentsEnabled:false});}catch{return json(res,503,{database:'unavailable',paymentsEnabled:false});}
 }
+if(u.pathname==='/account'||u.pathname.startsWith('/account/'))return require('./accounts.cjs').account(req,res,u);
 if(u.pathname.startsWith('/manual-demo'))return manualDemo(req,res,u);
 if(req.method==='GET'&&u.pathname==='/healthz')return json(res,200,{status:'ok',mode:'sandbox',paymentsEnabled:false,testCheckoutEnabled:!!secret});
 if(req.method==='GET'&&u.pathname==='/api/packages')return json(res,200,{packages,currency:'NPR',mode:'sandbox'});
