@@ -7,7 +7,7 @@ let migration;
 async function gatewayPool(){if(!migration)migration=db.migrate().catch(e=>{migration=null;throw e});await migration;return db.getPool()}
 const sign=s=>crypto.createHmac('sha256',secret).update(s).digest('base64');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function page(res,status,title,body){res.writeHead(status,{'Content-Type':'text/html; charset=utf-8','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; form-action 'self' https://rc-epay.esewa.com.np; frame-ancestors 'none'; base-uri 'none'"});res.end('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><style>body{font:17px system-ui;max-width:600px;margin:40px auto;padding:24px}button{padding:14px;font:inherit}</style><h1>'+esc(title)+'</h1><p><strong>TEST MODE — no real money or course access.</strong></p>'+body+'<p><a href="'+STORE+'">Return to store</a></p></html>')}
+function page(res,status,title,body){res.writeHead(status,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff','X-Robots-Tag':'noindex, nofollow','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; form-action 'self' https://rc-epay.esewa.com.np; frame-ancestors 'none'; base-uri 'none'"});res.end('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><style>body{font:17px system-ui;max-width:600px;margin:40px auto;padding:24px}button{padding:14px;font:inherit}</style><h1>'+esc(title)+'</h1><p><strong>TEST MODE — no real money or course access.</strong></p>'+body+'<p><a href="'+STORE+'">Return to store</a></p></html>')}
 function json(res,status,data){res.writeHead(status,{'Content-Type':'application/json; charset=utf-8'});res.end(JSON.stringify(data))}
 
 const demoOrders=new Map(),demoRefs=new Set();
@@ -57,6 +57,7 @@ if(req.method==='GET'&&u.pathname==='/healthz')return json(res,200,{status:'ok',
 if(req.method==='GET'&&u.pathname==='/api/packages')return json(res,200,{packages,currency:'NPR',mode:'sandbox'});
 if(req.method==='POST'&&u.pathname==='/api/checkout')return json(res,503,{error:'Real checkout disabled'});
 if(req.method==='GET'&&u.pathname==='/checkout/esewa'){
+if(req.headers['sec-fetch-site']==='cross-site'&&(u.searchParams.has('material')||u.searchParams.has('bundle')))return page(res,403,'Open checkout from your student dashboard','<p><a href="/account/">Student dashboard</a></p>');
 if(!secret)return page(res,503,'Sandbox not configured','<p>Test gateway setup is pending.</p>');
 let p=packages.find(p=>p.id===u.searchParams.get('package')),id,amount;
 try{const pool=await gatewayPool();const raw=(req.headers.cookie||'').match(/(?:^|;\s*)__Host-studysewa=([a-f0-9]{64})(?:;|$)/)?.[1];const account=raw?(await pool.query('SELECT account_id FROM sessions WHERE token_hash=$1 AND expires_at>now()',[db.tokenHash(raw)])).rows[0]:null;
