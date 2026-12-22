@@ -24,6 +24,22 @@ test('account and payment authorization journey',{skip:!process.env.DATABASE_URL
  assert.equal((await call('/register',{email:other,password})).status,200);
  assert.equal((await call('/login',{email:student,password:'incorrect-password'})).status,401);
  const s=await login(student),a=await login(admin),o=await login(other);
+ assert.equal((await call('/staff',null,s)).status,403);
+ assert.equal((await call('/admin/staff',{slot:'1',email:student},s)).status,403);
+ assert.equal((await call('/admin/staff',{slot:'6',email:student},a)).status,400);
+ assert.equal((await call('/admin/staff',{slot:'1',email:student},a)).status,200);
+ assert.equal((await call('/staff',null,s)).status,200);
+ assert.equal((await call('/admin/gateway-summary',null,s)).status,403);
+ assert.equal((await call('/admin/materials',null,s)).status,403);
+ assert.equal((await call('/staff',{title:'Staff fixture',body:'Original pending note'},s)).status,200);
+ const note=(await p.query("SELECT n.id FROM staff_note_submissions n JOIN accounts a ON a.id=n.account_id WHERE a.email=$1",[student])).rows[0];
+ assert.equal((await call('/admin/staff-review',{id:note.id,decision:'accepted'},s)).status,403);
+ assert.equal((await call('/admin/staff-review',{id:note.id,decision:'accepted'},a)).status,200);
+ const draft=(await p.query('SELECT published,price_npr FROM premium_materials WHERE id=$1',['staff-'+note.id])).rows[0];assert.equal(draft.published,false);
+ assert.equal((await call('/staff',{id:note.id,title:'Changed',body:'Changed'},s)).status,404);
+ assert.equal((await call('/admin/staff',{slot:'1',email:''},a)).status,200);
+ assert.equal((await call('/staff',null,s)).status,403);
+
  assert.equal((await call('/admin',null,s)).status,403);
  const gatewayId='subject-'+suffix;
  await p.query("INSERT INTO sandbox_gateway_orders(transaction_uuid,package_id,amount_npr,account_id) SELECT $1,'subject',99,id FROM accounts WHERE email=$2",[gatewayId,student]);
@@ -154,5 +170,5 @@ test('account and payment authorization journey',{skip:!process.env.DATABASE_URL
  const newCookie=changed.headers.get('set-cookie').split(';')[0];
  assert.equal((await call('/logout',{},newCookie)).status,200);
  assert.equal((await call('/read?id='+material,null,s)).status,401);
- }finally{await new Promise(r=>server.close(r));await p.query('DELETE FROM entitlements WHERE material_id=$1',[material]);await p.query('DELETE FROM payment_orders WHERE material_id=$1',[material]);await p.query('DELETE FROM sandbox_gateway_orders WHERE material_id=$1',[material]);await p.query('DELETE FROM premium_materials WHERE id=ANY($1)',[[material,material+'-draft']]);await p.query('DELETE FROM sandbox_gateway_orders WHERE transaction_uuid=$1',['subject-'+suffix]);await p.query('DELETE FROM accounts WHERE email=ANY($1)',[[student,admin,other]]);await p.end();}
+ }finally{await new Promise(r=>server.close(r));await p.query('DELETE FROM entitlements WHERE material_id=$1',[material]);await p.query('DELETE FROM payment_orders WHERE material_id=$1',[material]);await p.query('DELETE FROM sandbox_gateway_orders WHERE material_id=$1',[material]);await p.query('DELETE FROM premium_materials WHERE id=ANY($1)',[[material,material+'-draft']]);await p.query('DELETE FROM sandbox_gateway_orders WHERE transaction_uuid=$1',['subject-'+suffix]);await p.query("DELETE FROM premium_materials WHERE id IN (SELECT 'staff-'||n.id::text FROM staff_note_submissions n JOIN accounts a ON a.id=n.account_id WHERE a.email=$1)",[student]);await p.query('DELETE FROM staff_note_submissions WHERE account_id IN (SELECT id FROM accounts WHERE email=$1)',[student]);await p.query('DELETE FROM accounts WHERE email=ANY($1)',[[student,admin,other]]);await p.end();}
 });
