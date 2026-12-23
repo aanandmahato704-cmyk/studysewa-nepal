@@ -22,13 +22,15 @@ test('material checkout HTTP authorization and price snapshot',{skip:!process.en
  assert.equal((await checkout(url)).status,401);
  assert.equal((await checkout(url,{headers})).status,404);
  await p.query("INSERT INTO sandbox_material_catalog(material_id,enabled) VALUES($1,true)",[id]);
+ assert.equal((await checkout(url,{headers})).status,404);
+ await p.query("INSERT INTO material_documents(material_id,filename,pdf_data) VALUES($1,'fixture.pdf',$2)",[id,Buffer.from('%PDF-1.4 fixture')]);
  const response=await checkout(url,{headers});assert.equal(response.status,200);
  const body=await response.text();assert.match(body,/name="total_amount" value="137"/);assert.match(body,/rc-epay\.esewa\.com\.np/);
  const order=(await p.query("SELECT * FROM sandbox_gateway_orders WHERE material_id=$1",[id])).rows[0];
  assert.equal(order.amount_npr,137);assert.equal(order.account_id,a);assert.equal(order.status,'pending');
  await p.query("UPDATE premium_materials SET price_npr=200 WHERE id=$1",[id]);
  assert.equal((await p.query("SELECT amount_npr FROM sandbox_gateway_orders WHERE material_id=$1",[id])).rows[0].amount_npr,137);
- await p.query("INSERT INTO material_documents(material_id,filename,pdf_data) VALUES($1,'fixture.pdf',$2)",[id,Buffer.from('%PDF-1.4 fixture')]);
+
  await p.query("INSERT INTO sandbox_catalog_packages(id,title,kind,price_npr,enabled) VALUES($1,'Bundle fixture','semester',399,true)",[id]);
  await p.query("INSERT INTO sandbox_package_materials(package_id,material_id) VALUES($1,$1)",[id]);
  const bundle=base+'/checkout/esewa?bundle='+id+'&amount=1';
