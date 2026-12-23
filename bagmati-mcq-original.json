@@ -982,5 +982,365 @@
     ],
     "answer": 3,
     "explanation": "Charge conservation implies zero net current at a node."
+  },
+  {
+    "id": 83,
+    "q": "Which circuit law relates voltage, current and resistance?",
+    "options": [
+      "Gauss's law",
+      "Snell's law",
+      "Ohm's law",
+      "Lenz's law"
+    ],
+    "answer": 2,
+    "explanation": "For an ohmic resistor V=IR."
+  },
+  {
+    "id": 84,
+    "q": "What is the equivalent resistance of 6 ohms and 3 ohms in parallel?",
+    "options": [
+      "18 ohms",
+      "2 ohms",
+      "9 ohms",
+      "3 ohms"
+    ],
+    "answer": 1,
+    "explanation": "R=6×3/(6+3)=2 ohms."
+  },
+  {
+    "id": 85,
+    "q": "What is the power dissipated by a 10-ohm resistor carrying 2 A?",
+    "options": [
+      "40 W",
+      "20 W",
+      "5 W",
+      "100 W"
+    ],
+    "answer": 0,
+    "explanation": "P=I²R=4×10=40 W."
+  },
+  {
+    "id": 86,
+    "q": "What quantity cannot change instantaneously across an ideal capacitor with finite current?",
+    "options": [
+      "Current",
+      "Resistance",
+      "Frequency",
+      "Voltage"
+    ],
+    "answer": 3,
+    "explanation": "i=C dv/dt; a voltage jump would require impulse current."
+  },
+  {
+    "id": 87,
+    "q": "What quantity cannot change instantaneously through an ideal inductor with finite voltage?",
+    "options": [
+      "Resistance",
+      "Capacitance",
+      "Current",
+      "Voltage"
+    ],
+    "answer": 2,
+    "explanation": "v=L di/dt; a current jump requires impulse voltage."
+  },
+  {
+    "id": 88,
+    "q": "Which semiconductor junction is commonly used for rectification?",
+    "options": [
+      "Quartz crystal",
+      "PN junction diode",
+      "Ideal transformer",
+      "Inductor"
+    ],
+    "answer": 1,
+    "explanation": "A diode conducts preferentially in one direction."
+  },
+  {
+    "id": 89,
+    "q": "Which transistor terminal controls a MOSFET channel?",
+    "options": [
+      "Gate",
+      "Drain",
+      "Source",
+      "Body diode"
+    ],
+    "answer": 0,
+    "explanation": "Gate voltage controls channel conduction."
+  },
+  {
+    "id": 90,
+    "q": "Which amplifier configuration ideally has voltage gain -Rf/Rin?",
+    "options": [
+      "Voltage follower",
+      "Noninverting op-amp",
+      "Comparator",
+      "Inverting op-amp"
+    ],
+    "answer": 3,
+    "explanation": "Negative feedback gives the inverting gain ratio."
+  },
+  {
+    "id": 91,
+    "q": "Which modulation changes carrier frequency with the message?",
+    "options": [
+      "ASK only",
+      "PCM",
+      "FM",
+      "AM"
+    ],
+    "answer": 2,
+    "explanation": "Frequency modulation varies instantaneous carrier frequency."
+  },
+  {
+    "id": 92,
+    "q": "Which multiplexing method assigns separate frequency bands?",
+    "options": [
+      "Packet fragmentation",
+      "FDM",
+      "TDM",
+      "Statistical time sharing only"
+    ],
+    "answer": 1,
+    "explanation": "FDM carries channels in different frequency bands."
+  },
+  {
+    "id": 93,
+    "q": "Which coding technique detects all single-bit errors using one extra bit?",
+    "options": [
+      "Parity",
+      "Plain ASCII",
+      "NRZ alone",
+      "Manchester alone"
+    ],
+    "answer": 0,
+    "explanation": "A single bit flip changes parity."
+  },
+  {
+    "id": 94,
+    "q": "What does Shannon capacity depend on for an AWGN channel?",
+    "options": [
+      "Cable color",
+      "Packet sequence only",
+      "MAC address",
+      "Bandwidth and signal-to-noise ratio"
+    ],
+    "answer": 3,
+    "explanation": "C=B log2(1+S/N)."
+  },
+  {
+    "id": 95,
+    "q": "Which protocol is commonly used to synchronize network clocks?",
+    "options": [
+      "POP3",
+      "ARP",
+      "NTP",
+      "FTP"
+    ],
+    "answer": 2,
+    "explanation": "Network Time Protocol exchanges timing information."
+  },
+  {
+    "id": 96,
+    "q": "Which IPv6 address is the loopback address?",
+    "options": [
+      "fe80::",
+      "::1",
+      "::",
+      "ff02::1"
+    ],
+    "answer": 1,
+    "explanation": "::1 denotes the local host."
+  },
+  {
+    "id": 97,
+    "q": "Which network device forwards packets between IP subnets?",
+    "options": [
+      "Router",
+      "Repeater",
+      "Passive hub",
+      "Patch panel"
+    ],
+    "answer": 0,
+    "explanation": "Routers forward using network-layer destinations."
+  },
+  {
+    "id": 98,
+    "q": "Which TCP mechanism establishes a connection?",
+    "options": [
+      "ARP broadcast only",
+      "DNS recursion",
+      "CRC calculation",
+      "Three-way handshake"
+    ],
+    "answer": 3,
+    "explanation": "SYN, SYN-ACK and ACK establish connection state."
+  },
+  {
+    "id": 99,
+    "q": "Which DNS record identifies a mail exchanger?",
+    "options": [
+      "SOA only",
+      "CNAME only",
+      "MX",
+      "AAAA"
+    ],
+    "answer": 2,
+    "explanation": "MX identifies mail servers for a domain."
+  },
+  {
+    "id": 100,
+    "q": "Which OSI layer handles end-to-end transport?",
+    "options": [
+      "Layer 7",
+      "Layer 4",
+      "Layer 1",
+      "Layer 2"
+    ],
+    "answer": 1,
+    "explanation": "The transport layer provides process-to-process communication."
+  },
+  {
+    "id": 101,
+    "q": "Which database constraint uniquely identifies a row and prohibits NULL?",
+    "options": [
+      "Primary key",
+      "Default",
+      "Check only",
+      "Foreign key only"
+    ],
+    "answer": 0,
+    "explanation": "Primary keys enforce uniqueness and non-nullness."
+  },
+  {
+    "id": 102,
+    "q": "Which relational operation selects rows satisfying a predicate?",
+    "options": [
+      "Projection",
+      "Cartesian product",
+      "Rename",
+      "Selection"
+    ],
+    "answer": 3,
+    "explanation": "Selection filters tuples."
+  },
+  {
+    "id": 103,
+    "q": "Which SQL operation combines result sets and removes duplicates by default?",
+    "options": [
+      "CROSS JOIN",
+      "UPDATE",
+      "UNION",
+      "UNION ALL"
+    ],
+    "answer": 2,
+    "explanation": "UNION applies set semantics unless ALL is specified."
+  },
+  {
+    "id": 104,
+    "q": "Which isolation anomaly involves a repeated query returning newly inserted matching rows?",
+    "options": [
+      "Deadlock only",
+      "Phantom read",
+      "Dirty write",
+      "Lost packet"
+    ],
+    "answer": 1,
+    "explanation": "Phantoms change the matching row set."
+  },
+  {
+    "id": 105,
+    "q": "Which database design technique reduces redundant dependencies?",
+    "options": [
+      "Normalization",
+      "Replication",
+      "Encryption",
+      "Sharding only"
+    ],
+    "answer": 0,
+    "explanation": "Normalization decomposes relations according to dependencies."
+  },
+  {
+    "id": 106,
+    "q": "Which OS concept provides a private execution context with its own address space?",
+    "options": [
+      "Mutex",
+      "File descriptor",
+      "Interrupt vector",
+      "Process"
+    ],
+    "answer": 3,
+    "explanation": "A process owns an address space and execution resources."
+  },
+  {
+    "id": 107,
+    "q": "Which threads within one process normally share memory?",
+    "options": [
+      "No threads",
+      "Only terminated threads",
+      "All threads in that process",
+      "Only kernel threads across all processes"
+    ],
+    "answer": 2,
+    "explanation": "Threads share process address space but have separate stacks."
+  },
+  {
+    "id": 108,
+    "q": "Which mechanism changes execution from one scheduled task to another?",
+    "options": [
+      "Static linking",
+      "Context switch",
+      "Page compression",
+      "Disk formatting"
+    ],
+    "answer": 1,
+    "explanation": "The scheduler saves and restores execution state."
+  },
+  {
+    "id": 109,
+    "q": "Which memory allocation problem leaves unusable gaps between variable-sized allocations?",
+    "options": [
+      "External fragmentation",
+      "Internal fragmentation only",
+      "Cache coherence",
+      "Thrashing only"
+    ],
+    "answer": 0,
+    "explanation": "Free space is split into noncontiguous holes."
+  },
+  {
+    "id": 110,
+    "q": "What is thrashing in virtual memory?",
+    "options": [
+      "Fast cache hits",
+      "Successful compilation",
+      "Disk encryption",
+      "Excessive paging with little useful execution"
+    ],
+    "answer": 3,
+    "explanation": "Insufficient resident working sets cause repeated faults."
+  },
+  {
+    "id": 111,
+    "q": "Which data structure efficiently implements a priority queue?",
+    "options": [
+      "FIFO queue only",
+      "Call stack only",
+      "Binary heap",
+      "Unsorted linked list only"
+    ],
+    "answer": 2,
+    "explanation": "A heap supports efficient priority insertion and removal."
+  },
+  {
+    "id": 112,
+    "q": "What is the worst-case time of binary search on a sorted random-access array?",
+    "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n²)"
+    ],
+    "answer": 1,
+    "explanation": "Each comparison halves the remaining search range."
   }
 ]
