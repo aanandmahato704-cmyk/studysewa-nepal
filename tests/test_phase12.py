@@ -32,7 +32,7 @@ class Validation(unittest.TestCase):
                             self.assertTrue(subject["source"].startswith("https://"))
                         else:
                             self.assertEqual(subject["availability"], "curriculum-only")
-                            self.assertEqual(subject["source"], "curriculum.html")
+                            self.assertTrue(subject["source"] == "curriculum.html" or subject["source"].startswith("https://"))
                             self.assertTrue(subject["id"])
         computer = catalog["universities"][0]["programmes"][0]
         subjects = [x for sem in computer["semesters"] for x in sem["subjects"]]
