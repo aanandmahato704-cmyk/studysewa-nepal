@@ -172,14 +172,15 @@ async function account(req,res,u){
  const response=await fetch(q,{signal:AbortSignal.timeout(10000),redirect:'error'});
  if(!response.ok)throw Error('provider unavailable');
  const s=await response.json();
+ await p.query('UPDATE sandbox_gateway_orders SET refund_checked_at=now() WHERE transaction_uuid=$1',[o.transaction_uuid]);
  if(s.status!=='FULL_REFUND'||s.product_code!=='EPAYTEST'||s.transaction_uuid!==o.transaction_uuid||Number(String(s.total_amount).replace(/,/g,''))!==o.amount_npr||s.ref_id!==o.gateway_reference)return html(res,409,'Full refund not confirmed','');
  await p.query("WITH changed AS (UPDATE sandbox_gateway_orders SET full_refunded_at=now() WHERE transaction_uuid=$1 AND full_refunded_at IS NULL RETURNING transaction_uuid) INSERT INTO owner_activity_log(actor_id,action,target) SELECT $2,'full-refund-confirmed',transaction_uuid FROM changed",[o.transaction_uuid,user.id]);
  return html(res,200,'Full refund recorded','<p>Access from this test order is revoked.</p>');
  }catch{return html(res,502,'Refund verification unavailable','');}
  }
  if(req.method==='GET'&&route==='/admin/refund-check'){
- const rows=(await p.query("SELECT transaction_uuid,amount_npr,verified_at FROM sandbox_gateway_orders WHERE status='verified' AND full_refunded_at IS NULL ORDER BY verified_at DESC LIMIT 50")).rows;
- return html(res,200,'Verify sandbox full refund','<p>Latest 50 verified orders awaiting possible refund confirmation. This does not initiate refunds.</p>'+form('admin/refund-check','<label>Transaction ID <input name="id" required></label><button>Verify provider refund</button>')+rows.map(o=>'<article>'+esc(o.transaction_uuid)+' · NPR '+esc(o.amount_npr)+' · '+esc(new Date(o.verified_at).toISOString())+form('admin/refund-check','<input type="hidden" name="id" value="'+esc(o.transaction_uuid)+'"><button>Check refund status</button>')+'</article>').join('')+'<a href="/account/admin/gateway-orders">Transaction ledger</a>');
+ const rows=(await p.query("SELECT transaction_uuid,amount_npr,verified_at,refund_checked_at FROM sandbox_gateway_orders WHERE status='verified' AND full_refunded_at IS NULL ORDER BY refund_checked_at ASC NULLS FIRST,verified_at ASC LIMIT 50")).rows;
+ return html(res,200,'Verify sandbox full refund','<p>Up to 50 verified orders, prioritizing unchecked and least recently checked transactions. This does not initiate refunds.</p>'+form('admin/refund-check','<label>Transaction ID <input name="id" required></label><button>Verify provider refund</button>')+rows.map(o=>'<article>'+esc(o.transaction_uuid)+' · NPR '+esc(o.amount_npr)+' · '+esc(new Date(o.verified_at).toISOString())+' · Last checked: '+esc(o.refund_checked_at?new Date(o.refund_checked_at).toISOString():'Never')+form('admin/refund-check','<input type="hidden" name="id" value="'+esc(o.transaction_uuid)+'"><button>Check refund status</button>')+'</article>').join('')+'<a href="/account/admin/gateway-orders">Transaction ledger</a>');
  }
  if(req.method==='POST'&&route==='/gateway-reconcile'){
  if(limited('reconcile:'+user.id))return html(res,429,'Try again later','');
