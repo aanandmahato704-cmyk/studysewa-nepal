@@ -27,8 +27,18 @@ class Validation(unittest.TestCase):
                 self.assertEqual([s["number"] for s in p["semesters"]], list(range(1,9)))
                 for sem in p["semesters"]:
                     for subject in sem["subjects"]:
-                        self.assertIn(subject["note"], ids)
-                        self.assertTrue(subject["source"].startswith("https://"))
+                        if subject.get("note"):
+                            self.assertIn(subject["note"], ids)
+                            self.assertTrue(subject["source"].startswith("https://"))
+                        else:
+                            self.assertEqual(subject["availability"], "curriculum-only")
+                            self.assertEqual(subject["source"], "curriculum.html")
+                            self.assertTrue(subject["id"])
+        computer = catalog["universities"][0]["programmes"][0]
+        subjects = [x for sem in computer["semesters"] for x in sem["subjects"]]
+        self.assertEqual(len(subjects), 50)
+        self.assertEqual(sum(bool(x.get("note")) for x in subjects), 7)
+        self.assertEqual(len({x.get("id", x.get("note")) for x in subjects}), 50)
         self.assertIn('library.html', Path("index.html").read_text())
 
 if __name__ == "__main__":
