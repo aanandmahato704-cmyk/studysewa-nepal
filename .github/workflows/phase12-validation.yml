@@ -59,6 +59,11 @@ jobs:
               assert.equal(await page.locator('#semester').inputValue(),'3');
               assert.equal(await page.locator('#subjects article').count(),7);
               assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+              await page.locator('#semester').selectOption('1');
+              assert.equal(await page.locator('#subjects article').count(),7);
+              assert.equal(await page.locator('#subjects a[href*="note="]').count(),0);
+              assert.match(await page.locator('#subjects').innerText(),/Notes pending/);
+              await page.locator('#semester').selectOption('3');
               console.log('Programme cards and mobile layout passed');
               await page.locator('#university').selectOption('pu');
               await page.locator('#semester').selectOption('3');
