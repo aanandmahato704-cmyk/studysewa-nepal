@@ -67,14 +67,13 @@ async function account(req,res,u){
  if(req.method==='POST'&&route==='/logout'){await p.query('DELETE FROM sessions WHERE token_hash=$1',[db.tokenHash(raw)]);res.setHeader('Set-Cookie','__Host-studysewa=; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=0');return html(res,200,'Logged out','<a href="/account/login">Login</a>');}
  if(route.startsWith('/admin')&&user.role!=='admin')return html(res,403,'Access denied','');
  if(route==='/admin/qr-settings'&&['GET','POST'].includes(req.method)){
- await p.query("CREATE TABLE IF NOT EXISTS manual_qr_test_settings (id integer PRIMARY KEY CHECK(id=1), recipient text NOT NULL, instructions text NOT NULL, expiry_minutes integer NOT NULL CHECK(expiry_minutes BETWEEN 5 AND 1440), evidence_required boolean NOT NULL, updated_at timestamptz NOT NULL DEFAULT now())");
  if(req.method==='POST'){
  const recipient=(f.get('recipient')||'').trim(),instructions=(f.get('instructions')||'').trim(),expiry=Number(f.get('expiry')),evidence=f.get('evidence');
  if(!recipient||recipient.length>100||instructions.length>500||!Number.isInteger(expiry)||expiry<5||expiry>1440||!['true','false'].includes(evidence))return html(res,400,'Invalid settings','');
  await p.query("WITH changed AS (INSERT INTO manual_qr_test_settings(id,recipient,instructions,expiry_minutes,evidence_required) VALUES(1,$1,$2,$3,$4) ON CONFLICT(id) DO UPDATE SET recipient=excluded.recipient,instructions=excluded.instructions,expiry_minutes=excluded.expiry_minutes,evidence_required=excluded.evidence_required,updated_at=now() RETURNING id) INSERT INTO owner_activity_log(actor_id,action,target) SELECT $5,'manual-qr-test-settings',id::text FROM changed",[recipient,instructions,expiry,evidence==='true',user.id]);
  }
  const q=(await p.query('SELECT * FROM manual_qr_test_settings WHERE id=1')).rows[0]||{recipient:'Fictional test recipient',instructions:'Do not transfer money.',expiry_minutes:30,evidence_required:false};
- return html(res,200,'Owner QR configuration — test only','<p>Commercial payments remain disabled. These are saved test configuration preferences; expiry and evidence enforcement are not yet implemented. No payable QR is displayed.</p>'+form('admin/qr-settings','<label>Test recipient <input name="recipient" maxlength="100" required value="'+esc(q.recipient)+'"></label><label>Test instructions <textarea name="instructions" maxlength="500">'+esc(q.instructions)+'</textarea></label><label>Requested expiry in minutes <input type="number" name="expiry" min="5" max="1440" required value="'+esc(q.expiry_minutes)+'"></label><label>Requested evidence requirement <select name="evidence"><option value="false"'+(!q.evidence_required?' selected':'')+'>Optional</option><option value="true"'+(q.evidence_required?' selected':'')+'>Required</option></select></label><button>Save test preferences</button>')+'<a href="/account/admin">Owner Studio</a>');
+ return html(res,200,'Owner QR configuration — test only','<p>Commercial payments remain disabled. New test orders expire after the configured interval. Requiring evidence blocks new submissions until secure uploads are implemented. No payable QR is displayed.</p>'+form('admin/qr-settings','<label>Test recipient <input name="recipient" maxlength="100" required value="'+esc(q.recipient)+'"></label><label>Test instructions <textarea name="instructions" maxlength="500">'+esc(q.instructions)+'</textarea></label><label>Requested expiry in minutes <input type="number" name="expiry" min="5" max="1440" required value="'+esc(q.expiry_minutes)+'"></label><label>Requested evidence requirement <select name="evidence"><option value="false"'+(!q.evidence_required?' selected':'')+'>Optional</option><option value="true"'+(q.evidence_required?' selected':'')+'>Required</option></select></label><button>Save test preferences</button>')+'<a href="/account/admin">Owner Studio</a>');
  }
  if(route.startsWith('/staff')&&!(await p.query('SELECT 1 FROM staff_slots WHERE account_id=$1',[user.id])).rowCount)return html(res,403,'Staff access denied','');
  if(req.method==='GET'&&route==='/admin/staff-document'){
@@ -228,12 +227,14 @@ async function account(req,res,u){
  if(limited('manual-qr:'+user.id))return html(res,429,'Try later','');
  const ref=(f.get('reference')||'').toUpperCase();if(!/^TEST-[A-Z0-9]{6,40}$/.test(ref))return html(res,400,'Fictional reference required','');
  const c=await p.connect();try{await c.query('BEGIN');await c.query('SELECT id FROM accounts WHERE id=$1 FOR UPDATE',[user.id]);
+ const settings=(await c.query('SELECT expiry_minutes,evidence_required FROM manual_qr_test_settings WHERE id=1 FOR SHARE')).rows[0];
+ if(settings?.evidence_required){await c.query('ROLLBACK');return html(res,409,'Evidence required; uploads not available yet','');}
  const rows=(await c.query('SELECT m.id,m.title,m.price_npr FROM manual_test_cart b JOIN premium_materials m ON m.id=b.material_id JOIN material_documents d ON d.material_id=m.id WHERE b.account_id=$1 AND m.published FOR SHARE OF m,d',[user.id])).rows;
  const count=(await c.query('SELECT count(*)::int AS n FROM manual_test_cart WHERE account_id=$1',[user.id])).rows[0].n;
  if(!rows.length||rows.length!==count){await c.query('ROLLBACK');return html(res,409,'Empty or unavailable cart','');}
  const total=rows.reduce((a,m)=>a+m.price_npr,0);
  if(String(total)!==f.get('expected_total')){await c.query('ROLLBACK');return html(res,409,'Price changed; review Study Bag','<a href="/account/manual-qr">Study Bag</a>');}
- const o=(await c.query('INSERT INTO manual_qr_test_orders(account_id,amount_npr,reference) VALUES($1,$2,$3) ON CONFLICT(reference) DO NOTHING RETURNING id',[user.id,total,ref])).rows[0];
+ const o=(await c.query('INSERT INTO manual_qr_test_orders(account_id,amount_npr,reference,expires_at) VALUES($1,$2,$3,now()+$4::int*interval \'1 minute\') ON CONFLICT(reference) DO NOTHING RETURNING id',[user.id,total,ref,settings?.expiry_minutes||30])).rows[0];
  if(!o){await c.query('ROLLBACK');return html(res,409,'Duplicate test reference','');}
  for(const m of rows)await c.query('INSERT INTO manual_qr_test_items(order_id,material_id,title,price_npr) VALUES($1,$2,$3,$4)',[o.id,m.id,m.title,m.price_npr]);
  await c.query('DELETE FROM manual_test_cart WHERE account_id=$1',[user.id]);await c.query('COMMIT');return html(res,201,'Test order submitted','<a href="/account/manual-qr/orders">My test orders</a>');
@@ -254,7 +255,7 @@ async function account(req,res,u){
  }
  if(req.method==='POST'&&route==='/admin/manual-qr'){
  const decision=f.get('decision');if(!['approved','rejected'].includes(decision))return html(res,400,'Invalid decision','');
- const r=await p.query("WITH changed AS (UPDATE manual_qr_test_orders SET status=$1,reviewed_by=$2,reviewed_at=now() WHERE id::text=$3 AND status='pending' RETURNING id) INSERT INTO owner_activity_log(actor_id,action,target) SELECT $2,'manual-test-'||$1,id::text FROM changed RETURNING id",[decision,user.id,f.get('id')]);
+ const r=await p.query("WITH changed AS (UPDATE manual_qr_test_orders SET status=$1,reviewed_by=$2,reviewed_at=now() WHERE id::text=$3 AND status='pending' AND ($1='rejected' OR expires_at IS NULL OR expires_at>now()) RETURNING id) INSERT INTO owner_activity_log(actor_id,action,target) SELECT $2,'manual-test-'||$1,id::text FROM changed RETURNING id",[decision,user.id,f.get('id')]);
  return html(res,r.rowCount?200:409,r.rowCount?'Test review saved':'Already reviewed or missing','<a href="/account/admin/manual-qr">Review orders</a>');
  }
  if(req.method==='GET'&&route==='/manual-qr'){
