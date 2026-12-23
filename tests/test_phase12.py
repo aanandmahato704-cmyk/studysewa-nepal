@@ -29,7 +29,7 @@ class Validation(unittest.TestCase):
                     for subject in sem["subjects"]:
                         if subject.get("note"):
                             self.assertIn(subject["note"], ids)
-                            self.assertTrue(subject["source"].startswith("https://"))
+                            self.assertTrue(subject["source"].startswith("https://") or (subject.get("availability") == "supplementary" and subject["source"] == "curriculum.html"))
                         else:
                             self.assertEqual(subject["availability"], "curriculum-only")
                             self.assertTrue(subject["source"] == "curriculum.html" or subject["source"].startswith("https://"))
@@ -37,7 +37,7 @@ class Validation(unittest.TestCase):
         computer = catalog["universities"][0]["programmes"][0]
         subjects = [x for sem in computer["semesters"] for x in sem["subjects"]]
         self.assertEqual(len(subjects), 50)
-        self.assertEqual(sum(bool(x.get("note")) for x in subjects), 7)
+        self.assertEqual(sum(bool(x.get("note")) for x in subjects), 8)
         self.assertEqual(len({x.get("id", x.get("note")) for x in subjects}), 50)
         self.assertIn('library.html', Path("index.html").read_text())
 

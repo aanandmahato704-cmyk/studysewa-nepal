@@ -1,4 +1,68 @@
 const NOTES = [
+{
+  "id": "digital-logic",
+  "title": "Digital Logic",
+  "level": "Engineering",
+  "branch": "Computer",
+  "description": "Supplementary revision: number systems, Boolean algebra, combinational and sequential circuits.",
+  "sections": [
+    {
+      "heading": "Scope and learning outcomes",
+      "body": "Original supplementary revision material, not a verified complete PU syllabus or previous-year paper. Learn to convert number systems, simplify Boolean expressions, design combinational circuits and analyze sequential systems.",
+      "kind": "text"
+    },
+    {
+      "heading": "Number systems",
+      "body": "A positional number has value equal to the sum of each digit times its base raised to its position. Binary uses base 2, octal base 8 and hexadecimal base 16. Example: 101101.01₂ = 32+8+4+1+0.25 = 45.25₁₀. Group binary digits in threes for octal and fours for hexadecimal, padding outward from the radix point.",
+      "kind": "text"
+    },
+    {
+      "heading": "Signed arithmetic",
+      "body": "An n-bit two's complement integer ranges from −2^(n−1) to 2^(n−1)−1. Negate by complementing all bits and adding one. In eight bits, 13 = 00001101, −13 = 11110011. Adding 9 gives 11111100 = −4. Signed overflow occurs when equal-sign operands produce an opposite-sign result; carry out alone does not indicate signed overflow.",
+      "kind": "text"
+    },
+    {
+      "heading": "Boolean algebra",
+      "body": "AND is multiplication, OR is addition, NOT is complement. Identity: A+0=A, A·1=A. Absorption: A+AB=A. De Morgan: (AB)'=A'+B' and (A+B)'=A'B'. NAND and NOR are universal: NAND(A,A)=A'; AND is NAND followed by inversion. XOR is A'B+AB' and is high when inputs differ.",
+      "kind": "text"
+    },
+    {
+      "heading": "Canonical forms and Karnaugh maps",
+      "body": "A minterm is a product containing every variable once; a maxterm is a corresponding sum. SOP lists input rows where F=1. For F(A,B,C)=Σm(1,3,5,7), all selected rows have C=1, hence F=C. K-map groups must contain powers of two adjacent cells, with wraparound permitted. Don't-care cells may be used only when helpful. For Σm(0,2,5,7), the pairs yield A'C'+AC, independent of B.",
+      "kind": "text"
+    },
+    {
+      "heading": "Adders and subtractors",
+      "body": "Half adder: S=A XOR B, carry=AB. Full adder: S=A XOR B XOR Cin, Cout=AB+Cin(A XOR B). For A=1,B=1,Cin=1, S=1,Cout=1. Half subtractor: difference=A XOR B, borrow=A'B. Full subtractor: D=A XOR B XOR Bin, Bout=A'B+A'Bin+B·Bin. Ripple-carry adders connect each carry output to the next stage; delay accumulates.",
+      "kind": "text"
+    },
+    {
+      "heading": "Multiplexers and decoders",
+      "body": "A 4:1 multiplexer selects one of four inputs using two select bits. Y=I0 S1'S0'+I1 S1'S0+I2 S1S0'+I3 S1S0. To implement XOR with A,B as selects, set I0=0,I1=1,I2=1,I3=0. An active-high 3-to-8 decoder activates exactly one output for each input combination when enabled. A priority encoder resolves simultaneous asserted inputs by priority.",
+      "kind": "text"
+    },
+    {
+      "heading": "BCD arithmetic and comparators",
+      "body": "BCD encodes each decimal digit using four bits. Add 0110 when a digit sum exceeds 1001 or produces carry. Example: 8+7=1111₂; adding 0110 gives 1 0101, representing decimal 15. For a one-bit comparator, A>B=AB', A<B=A'B and A=B=(A XOR B)'. Multi-bit comparison starts at the most significant differing bit.",
+      "kind": "text"
+    },
+    {
+      "heading": "Latches and flip-flops",
+      "body": "A latch is level sensitive; an edge-triggered flip-flop samples at its active clock edge. For active-high NOR SR latch, S=R=1 is forbidden. D flip-flop Qnext=D. JK: Qnext=JQ'+K'Q; J=K=1 toggles. T: Qnext=T XOR Q. Setup and hold times constrain when input may change around the sampling edge; violation can cause metastability.",
+      "kind": "text"
+    },
+    {
+      "heading": "Registers and counters",
+      "body": "A shift register moves stored bits one stage per clock. SISO accepts and emits serial bits; SIPO converts serial input to parallel output. An n-bit binary counter has 2^n states. A modulo-10 counter needs at least four flip-flops because 2³<10≤2⁴. Ripple counters accumulate propagation delay; synchronous counters clock all stages together. For a synchronous binary up-counter, T0=1 and Ti is the AND of all lower-order bits.",
+      "kind": "text"
+    },
+    {
+      "heading": "Practice questions with answers",
+      "body": "1. Convert 3A₁₆ to decimal: 3×16+10=58. 2. Minimum bits for modulo-12: four. 3. Simplify AB+AB': A. 4. Which flip-flop toggles when T=1? T flip-flop. 5. A full adder has A=0,B=1,Cin=1: S=0,Cout=1. 6. A 16:1 multiplexer needs four select lines. These are original practice questions, not PYQs.",
+      "kind": "text"
+    }
+  ]
+},
   {
     "id": "dsa",
     "title": "Data Structures & Algorithms",

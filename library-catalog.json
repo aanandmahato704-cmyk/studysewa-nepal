@@ -91,7 +91,8 @@
                   "id": "pu-be-computer-2-4",
                   "batch": "2021 (2078)",
                   "source": "curriculum.html",
-                  "availability": "curriculum-only"
+                  "availability": "supplementary",
+                  "note": "digital-logic"
                 },
                 {
                   "name": "Basic Electrical Engineering",
