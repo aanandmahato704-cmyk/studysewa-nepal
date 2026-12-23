@@ -17,6 +17,19 @@ async function account(req,res,u){
  const user=raw?(await p.query('SELECT a.id,a.email,a.role FROM sessions s JOIN accounts a ON a.id=s.account_id WHERE s.token_hash=$1 AND s.expires_at>now()',[db.tokenHash(raw)])).rows[0]:null;
  if(req.method==='GET'&&route==='/login')return html(res,200,'Student login',form('login',credentials+'<button>Login</button>')+'<a href="/account/register">Register</a>');
  if(req.method==='GET'&&route==='/register')return html(res,200,'Test account registration',form('register',credentials+'<button>Register</button>'));
+ if(route==='/admin/qr-image'&&['GET','POST'].includes(req.method)){
+ if(!user||user.role!=='admin')return html(res,403,'Access denied','');
+ if(req.method==='GET'){
+ const r=(await p.query('SELECT image_data FROM manual_qr_test_image WHERE id=1')).rows[0];
+ if(!r)return html(res,404,'No test QR image','');
+ res.writeHead(200,{'Content-Type':'image/png','Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; sandbox"});return res.end(r.image_data);
+ }
+ if(limited('qr-image:'+user.id))return html(res,429,'Try later','');
+ const chunks=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>2097152)return html(res,413,'Image too large','');chunks.push(chunk);}
+ let bytes;try{bytes=await require('./payment-image.cjs').sanitize(Buffer.concat(chunks),req.headers['content-type']);}catch{return html(res,400,'Invalid or unsupported image','');}
+ await p.query("WITH changed AS (INSERT INTO manual_qr_test_image(id,image_data) VALUES(1,$1) ON CONFLICT(id) DO UPDATE SET image_data=excluded.image_data,updated_at=now() RETURNING id) INSERT INTO owner_activity_log(actor_id,action,target) SELECT $2,'test-qr-image-replaced',id::text FROM changed",[bytes,user.id]);
+ return html(res,201,'Private test QR image saved','<a href="/account/admin/qr-image">Preview</a>');
+ }
  let f;
  if(req.method==='POST'&&route==='/staff/document'){
  if(!user)return html(res,401,'Login required','');
@@ -66,6 +79,13 @@ async function account(req,res,u){
  }
  if(req.method==='POST'&&route==='/logout'){await p.query('DELETE FROM sessions WHERE token_hash=$1',[db.tokenHash(raw)]);res.setHeader('Set-Cookie','__Host-studysewa=; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=0');return html(res,200,'Logged out','<a href="/account/login">Login</a>');}
  if(route.startsWith('/admin')&&user.role!=='admin')return html(res,403,'Access denied','');
+ if(route==='/admin/qr-remove'&&req.method==='POST'){
+ await p.query("WITH removed AS (DELETE FROM manual_qr_test_image WHERE id=1 RETURNING id) INSERT INTO owner_activity_log(actor_id,action,target) SELECT $1,'test-qr-image-removed',id::text FROM removed",[user.id]);
+ return html(res,200,'Test QR image removed','<a href="/account/admin/qr-settings">Settings</a>');
+ }
+ if(route==='/admin/qr-upload'&&req.method==='GET'){
+ return html(res,200,'Private test QR upload','<p>Use fictional test images only. Never upload a payable QR.</p><input id="qrfile" type="file" accept="image/png,image/jpeg,image/webp"><button id="qrsend">Upload or replace</button><p id="qrstatus"></p><script>document.getElementById("qrsend").onclick=async()=>{const f=document.getElementById("qrfile").files[0];if(!f)return;const r=await fetch("/account/admin/qr-image",{method:"POST",headers:{"Content-Type":f.type},body:f});document.getElementById("qrstatus").textContent=r.ok?"Saved":"Upload failed ("+r.status+")";};</script><a href="/account/admin/qr-image">Preview image</a>'+form('admin/qr-remove','<button>Remove image</button>'));
+ }
  if(route==='/admin/qr-settings'&&['GET','POST'].includes(req.method)){
  if(req.method==='POST'){
  const recipient=(f.get('recipient')||'').trim(),instructions=(f.get('instructions')||'').trim(),expiry=Number(f.get('expiry')),evidence=f.get('evidence');
@@ -73,7 +93,7 @@ async function account(req,res,u){
  await p.query("WITH changed AS (INSERT INTO manual_qr_test_settings(id,recipient,instructions,expiry_minutes,evidence_required) VALUES(1,$1,$2,$3,$4) ON CONFLICT(id) DO UPDATE SET recipient=excluded.recipient,instructions=excluded.instructions,expiry_minutes=excluded.expiry_minutes,evidence_required=excluded.evidence_required,updated_at=now() RETURNING id) INSERT INTO owner_activity_log(actor_id,action,target) SELECT $5,'manual-qr-test-settings',id::text FROM changed",[recipient,instructions,expiry,evidence==='true',user.id]);
  }
  const q=(await p.query('SELECT * FROM manual_qr_test_settings WHERE id=1')).rows[0]||{recipient:'Fictional test recipient',instructions:'Do not transfer money.',expiry_minutes:30,evidence_required:false};
- return html(res,200,'Owner QR configuration — test only','<p>Commercial payments remain disabled. New test orders expire after the configured interval. Requiring evidence blocks new submissions until secure uploads are implemented. No payable QR is displayed.</p>'+form('admin/qr-settings','<label>Test recipient <input name="recipient" maxlength="100" required value="'+esc(q.recipient)+'"></label><label>Test instructions <textarea name="instructions" maxlength="500">'+esc(q.instructions)+'</textarea></label><label>Requested expiry in minutes <input type="number" name="expiry" min="5" max="1440" required value="'+esc(q.expiry_minutes)+'"></label><label>Requested evidence requirement <select name="evidence"><option value="false"'+(!q.evidence_required?' selected':'')+'>Optional</option><option value="true"'+(q.evidence_required?' selected':'')+'>Required</option></select></label><button>Save test preferences</button>')+'<a href="/account/admin">Owner Studio</a>');
+ return html(res,200,'Owner QR configuration — test only','<p>Commercial payments remain disabled. New test orders expire after the configured interval. Requiring evidence blocks new submissions until secure uploads are implemented. No payable QR is displayed.</p><p><a href="/account/admin/qr-upload">Manage private test QR image</a></p>'+form('admin/qr-settings','<label>Test recipient <input name="recipient" maxlength="100" required value="'+esc(q.recipient)+'"></label><label>Test instructions <textarea name="instructions" maxlength="500">'+esc(q.instructions)+'</textarea></label><label>Requested expiry in minutes <input type="number" name="expiry" min="5" max="1440" required value="'+esc(q.expiry_minutes)+'"></label><label>Requested evidence requirement <select name="evidence"><option value="false"'+(!q.evidence_required?' selected':'')+'>Optional</option><option value="true"'+(q.evidence_required?' selected':'')+'>Required</option></select></label><button>Save test preferences</button>')+'<a href="/account/admin">Owner Studio</a>');
  }
  if(route.startsWith('/staff')&&!(await p.query('SELECT 1 FROM staff_slots WHERE account_id=$1',[user.id])).rowCount)return html(res,403,'Staff access denied','');
  if(req.method==='GET'&&route==='/admin/staff-document'){
