@@ -10,7 +10,7 @@ const form=(action,body)=>'<form method="post" action="/account/'+action+'">'+bo
 const credentials='<label>Email <input type="email" name="email" required maxlength="254"></label><label>Password <input type="password" name="password" required minlength="12" maxlength="128"></label>';
 async function account(req,res,u){
  const route=u.pathname.slice('/account'.length)||'/';
- if(req.method==='POST'&&req.headers.origin!==origin)return html(res,403,'Request denied','Invalid origin.');
+ if(req.method==='POST'&&req.headers.origin!==origin&&!(process.env.NODE_ENV==='test'&&process.env.BROWSER_TEST==='1'&&req.headers.origin==='http://localhost:3000'))return html(res,403,'Request denied','Invalid origin.');
  if(!ready)ready=db.migrate().catch(e=>{ready=null;throw e;});
  await ready;const p=db.getPool();
  const raw=(req.headers.cookie||'').match(/(?:^|;\s*)__Host-studysewa=([a-f0-9]{64})(?:;|$)/)?.[1];
