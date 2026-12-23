@@ -1,2 +1,2 @@
 # Checkpoint
-Draft PR 13. Added local study tracker for four existing resources. Official syllabus, authentic PYQs, expanded PDFs, MCQs, vacancy automation and browser tests remain pending. Do not merge.
+Official indexed excerpts recovered from pages 2, 4 and 10. Partial syllabus mapped; full document, remaining units, current laws and PYQs require verification. Study tracker exists. Do not merge before tests.

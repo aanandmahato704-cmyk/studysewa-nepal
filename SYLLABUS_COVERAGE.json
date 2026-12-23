@@ -1,7 +1,299 @@
 {
-  "organization": "Bagmati PSC",
-  "position": "Computer Engineer Level 7",
+  "status": "partial official indexed excerpts; not full PDF inspection",
   "source": "https://ppsc.bagamati.gov.np/syllabus-files/7th-Computer-Engineer-1669823500.pdf",
-  "status": "full text not verified",
-  "topics": []
+  "pages": [
+    2,
+    4,
+    10
+  ],
+  "paper1": {
+    "general": 50,
+    "technical": 50
+  },
+  "units": [
+    {
+      "unit": 1,
+      "topics": [
+        {
+          "topic": "Protocol layers and switching",
+          "coverage": "not audited"
+        },
+        {
+          "topic": "Link layer and LAN",
+          "coverage": "not audited"
+        },
+        {
+          "topic": "IP routing and addressing",
+          "coverage": "not audited"
+        },
+        {
+          "topic": "TCP and UDP",
+          "coverage": "not audited"
+        },
+        {
+          "topic": "Application protocols",
+          "coverage": "not audited"
+        },
+        {
+          "topic": "Distributed systems",
+          "coverage": "not audited"
+        }
+      ]
+    },
+    {
+      "unit": 2,
+      "topics": [
+        {
+          "topic": "Architecture and sequential circuits",
+          "coverage": "not audited"
+        },
+        {
+          "topic": "Data representation and instructions",
+          "coverage": "not audited"
+        },
+        {
+          "topic": "Processor organization",
+          "coverage": "not audited"
+        },
+        {
+          "topic": "Addressing modes",
+          "coverage": "not audited"
+        },
+        {
+          "topic": "I/O and DMA",
+          "coverage": "not audited"
+        },
+        {
+          "topic": "Arithmetic",
+          "coverage": "not audited"
+        },
+        {
+          "topic": "Memory",
+          "coverage": "not audited"
+        },
+        {
+          "topic": "808x processors",
+          "coverage": "not audited"
+        }
+      ]
+    },
+    {
+      "unit": 3,
+      "topics": [
+        {
+          "topic": "Number systems",
+          "coverage": "not audited"
+        },
+        {
+          "topic": "Logic gates",
+          "coverage": "not audited"
+        },
+        {
+          "topic": "Combinational circuits",
+          "coverage": "not audited"
+        },
+        {
+          "topic": "Sequential circuits",
+          "coverage": "not audited"
+        },
+        {
+          "topic": "Arithmetic circuits",
+          "coverage": "not audited"
+        },
+        {
+          "topic": "MSI circuits",
+          "coverage": "not audited"
+        },
+        {
+          "topic": "Counters and registers",
+          "coverage": "not audited"
+        },
+        {
+          "topic": "Logic families",
+          "coverage": "not audited"
+        },
+        {
+          "topic": "Analog interfaces",
+          "coverage": "not audited"
+        },
+        {
+          "topic": "Memory devices",
+          "coverage": "not audited"
+        }
+      ]
+    },
+    {
+      "unit": 9,
+      "topics": [
+        {
+          "topic": "Relational design and SQL",
+          "coverage": "not audited"
+        },
+        {
+          "topic": "Transactions and concurrency",
+          "coverage": "not audited"
+        },
+        {
+          "topic": "Recovery",
+          "coverage": "not audited"
+        },
+        {
+          "topic": "Query optimization",
+          "coverage": "not audited"
+        },
+        {
+          "topic": "Indexing",
+          "coverage": "not audited"
+        },
+        {
+          "topic": "Distributed and object databases",
+          "coverage": "not audited"
+        },
+        {
+          "topic": "Mining and warehousing",
+          "coverage": "not audited"
+        },
+        {
+          "topic": "Security",
+          "coverage": "not audited"
+        }
+      ]
+    },
+    {
+      "unit": 10,
+      "topics": [
+        {
+          "topic": "Processes and synchronization",
+          "coverage": "not audited"
+        },
+        {
+          "topic": "Scheduling",
+          "coverage": "not audited"
+        },
+        {
+          "topic": "Memory",
+          "coverage": "not audited"
+        },
+        {
+          "topic": "I/O and files",
+          "coverage": "not audited"
+        },
+        {
+          "topic": "Distributed systems",
+          "coverage": "not audited"
+        },
+        {
+          "topic": "Security",
+          "coverage": "not audited"
+        }
+      ]
+    },
+    {
+      "unit": 11,
+      "topics": [
+        {
+          "topic": "Search",
+          "coverage": "not audited"
+        },
+        {
+          "topic": "NLP",
+          "coverage": "not audited"
+        },
+        {
+          "topic": "Games",
+          "coverage": "not audited"
+        },
+        {
+          "topic": "Learning",
+          "coverage": "not audited"
+        },
+        {
+          "topic": "Reasoning",
+          "coverage": "not audited"
+        },
+        {
+          "topic": "Planning",
+          "coverage": "not audited"
+        },
+        {
+          "topic": "Vision and robotics",
+          "coverage": "not audited"
+        }
+      ]
+    },
+    {
+      "unit": 12,
+      "topics": [
+        {
+          "topic": "Grammars",
+          "coverage": "not audited"
+        },
+        {
+          "topic": "Finite automata",
+          "coverage": "not audited"
+        },
+        {
+          "topic": "Closure",
+          "coverage": "not audited"
+        },
+        {
+          "topic": "Pumping lemma",
+          "coverage": "not audited"
+        },
+        {
+          "topic": "CFG and PDA",
+          "coverage": "not audited"
+        },
+        {
+          "topic": "Context-free pumping lemma",
+          "coverage": "not audited"
+        },
+        {
+          "topic": "Turing machines",
+          "coverage": "not audited"
+        },
+        {
+          "topic": "Enumerable languages",
+          "coverage": "not audited"
+        },
+        {
+          "topic": "Undecidability",
+          "coverage": "not audited"
+        },
+        {
+          "topic": "Complexity",
+          "coverage": "not audited"
+        }
+      ]
+    },
+    {
+      "unit": 13,
+      "topics": [
+        {
+          "topic": "Compiler structure",
+          "coverage": "not audited"
+        },
+        {
+          "topic": "Lexical analysis",
+          "coverage": "not audited"
+        },
+        {
+          "topic": "Parsing",
+          "coverage": "not audited"
+        },
+        {
+          "topic": "Translation",
+          "coverage": "not audited"
+        },
+        {
+          "topic": "Type checking",
+          "coverage": "not audited"
+        },
+        {
+          "topic": "Runtime storage",
+          "coverage": "not audited"
+        }
+      ]
+    }
+  ]
 }
