@@ -262,5 +262,365 @@
     ],
     "answer": 3,
     "explanation": "Boundary tests detect range and off-by-one defects."
+  },
+  {
+    "id": 23,
+    "q": "Which DNS record maps a name to an IPv6 address?",
+    "options": [
+      "PTR",
+      "TXT",
+      "AAAA",
+      "MX"
+    ],
+    "answer": 2,
+    "explanation": "AAAA stores IPv6 addresses."
+  },
+  {
+    "id": 24,
+    "q": "Which routing algorithm is associated with OSPF?",
+    "options": [
+      "Kruskal",
+      "Dijkstra",
+      "Bellman-Ford only",
+      "Prim"
+    ],
+    "answer": 1,
+    "explanation": "OSPF computes shortest paths using link-state information."
+  },
+  {
+    "id": 25,
+    "q": "What does a VLAN separate at layer 2?",
+    "options": [
+      "Broadcast domains",
+      "CPU cores",
+      "TCP ports",
+      "Disk partitions"
+    ],
+    "answer": 0,
+    "explanation": "VLANs logically partition Ethernet broadcast domains."
+  },
+  {
+    "id": 26,
+    "q": "What is the IPv4 loopback address commonly used?",
+    "options": [
+      "0.0.0.0",
+      "224.0.0.1",
+      "255.255.255.255",
+      "127.0.0.1"
+    ],
+    "answer": 3,
+    "explanation": "127.0.0.0/8 is reserved for loopback."
+  },
+  {
+    "id": 27,
+    "q": "Which HTTP status means unauthorized authentication is required?",
+    "options": [
+      "301",
+      "500",
+      "401",
+      "200"
+    ],
+    "answer": 2,
+    "explanation": "401 indicates missing or invalid authentication credentials."
+  },
+  {
+    "id": 28,
+    "q": "Which join retains unmatched rows from the left table?",
+    "options": [
+      "SELF JOIN",
+      "LEFT OUTER JOIN",
+      "INNER JOIN",
+      "CROSS JOIN"
+    ],
+    "answer": 1,
+    "explanation": "Unmatched right-side columns become NULL."
+  },
+  {
+    "id": 29,
+    "q": "Which index structure supports ordered range scans efficiently?",
+    "options": [
+      "B+ tree",
+      "Unordered hash table",
+      "Stack",
+      "FIFO queue"
+    ],
+    "answer": 0,
+    "explanation": "B+ tree leaves are ordered and typically linked."
+  },
+  {
+    "id": 30,
+    "q": "What does SQL COUNT(column) exclude?",
+    "options": [
+      "Duplicate values",
+      "Negative values",
+      "Zero values",
+      "NULL values"
+    ],
+    "answer": 3,
+    "explanation": "COUNT(column) counts non-NULL entries."
+  },
+  {
+    "id": 31,
+    "q": "Which anomaly can occur when reading uncommitted changes?",
+    "options": [
+      "Page fault",
+      "Buffer overflow",
+      "Dirty read",
+      "Cache miss"
+    ],
+    "answer": 2,
+    "explanation": "A dirty read observes data that might roll back."
+  },
+  {
+    "id": 32,
+    "q": "Which technique records changes before modified database pages reach disk?",
+    "options": [
+      "Token passing",
+      "Write-ahead logging",
+      "Round robin",
+      "Demand paging"
+    ],
+    "answer": 1,
+    "explanation": "WAL ensures recovery information is durable first."
+  },
+  {
+    "id": 33,
+    "q": "What triggers a page fault?",
+    "options": [
+      "Access to a page not currently mapped as present",
+      "Every arithmetic operation",
+      "Every cache hit",
+      "A successful context switch"
+    ],
+    "answer": 0,
+    "explanation": "The OS handles the missing or invalid page mapping."
+  },
+  {
+    "id": 34,
+    "q": "Which replacement policy evicts the least recently accessed page?",
+    "options": [
+      "FIFO",
+      "LFU",
+      "Random",
+      "LRU"
+    ],
+    "answer": 3,
+    "explanation": "LRU uses recency rather than arrival or frequency."
+  },
+  {
+    "id": 35,
+    "q": "Which synchronization primitive counts available resource instances?",
+    "options": [
+      "Page table",
+      "Compiler lexer",
+      "Counting semaphore",
+      "Program counter"
+    ],
+    "answer": 2,
+    "explanation": "Its count represents permits."
+  },
+  {
+    "id": 36,
+    "q": "Which scheduling policy assigns a time quantum?",
+    "options": [
+      "Nonpreemptive priority",
+      "Round robin",
+      "Nonpreemptive SJF",
+      "FCFS"
+    ],
+    "answer": 1,
+    "explanation": "Each ready process receives a bounded time slice."
+  },
+  {
+    "id": 37,
+    "q": "Which file allocation method uses an index block of pointers?",
+    "options": [
+      "Indexed allocation",
+      "Contiguous allocation",
+      "Linked allocation only",
+      "Sequential scheduling"
+    ],
+    "answer": 0,
+    "explanation": "An index stores addresses of file data blocks."
+  },
+  {
+    "id": 38,
+    "q": "Which Boolean identity is correct?",
+    "options": [
+      "A + AB = B",
+      "A + AB = 0",
+      "A + AB = AB",
+      "A + AB = A"
+    ],
+    "answer": 3,
+    "explanation": "Absorption removes the redundant product."
+  },
+  {
+    "id": 39,
+    "q": "Which gate alone is functionally complete?",
+    "options": [
+      "Buffer",
+      "AND",
+      "NAND",
+      "XOR"
+    ],
+    "answer": 2,
+    "explanation": "NAND can implement NOT, AND and OR."
+  },
+  {
+    "id": 40,
+    "q": "How many select lines are needed for an 8-to-1 multiplexer?",
+    "options": [
+      "8",
+      "3",
+      "2",
+      "4"
+    ],
+    "answer": 1,
+    "explanation": "Three bits select eight inputs."
+  },
+  {
+    "id": 41,
+    "q": "What is the two's complement representation of -1 in eight bits?",
+    "options": [
+      "11111111",
+      "10000001",
+      "00000001",
+      "10000000"
+    ],
+    "answer": 0,
+    "explanation": "Invert 00000001 and add one."
+  },
+  {
+    "id": 42,
+    "q": "Which flip-flop toggles when its T input is high at the active clock edge?",
+    "options": [
+      "D flip-flop always",
+      "SR latch always",
+      "Buffer",
+      "T flip-flop"
+    ],
+    "answer": 3,
+    "explanation": "T=1 complements the previous state."
+  },
+  {
+    "id": 43,
+    "q": "Which hazard occurs when an instruction needs a previous instruction's result?",
+    "options": [
+      "Power failure",
+      "Disk fragmentation",
+      "Data hazard",
+      "Structural hazard only"
+    ],
+    "answer": 2,
+    "explanation": "A dependency can require forwarding or stalling."
+  },
+  {
+    "id": 44,
+    "q": "Which memory is typically volatile?",
+    "options": [
+      "EEPROM",
+      "DRAM",
+      "Flash",
+      "ROM"
+    ],
+    "answer": 1,
+    "explanation": "DRAM requires refresh and power."
+  },
+  {
+    "id": 45,
+    "q": "Which addressing mode includes the operand value in the instruction?",
+    "options": [
+      "Immediate",
+      "Indirect",
+      "Indexed",
+      "Register indirect"
+    ],
+    "answer": 0,
+    "explanation": "The instruction directly encodes the constant."
+  },
+  {
+    "id": 46,
+    "q": "Which metric is cycles per instruction?",
+    "options": [
+      "IPC",
+      "MIPS",
+      "Bandwidth",
+      "CPI"
+    ],
+    "answer": 3,
+    "explanation": "CPI measures average clock cycles per instruction."
+  },
+  {
+    "id": 47,
+    "q": "Which cache write policy updates lower memory on every write?",
+    "options": [
+      "Read-around",
+      "Demand paging",
+      "Write-through",
+      "Write-back"
+    ],
+    "answer": 2,
+    "explanation": "Write-through propagates each write."
+  },
+  {
+    "id": 48,
+    "q": "Which traversal visits a binary search tree in sorted key order?",
+    "options": [
+      "Level order",
+      "Inorder",
+      "Preorder",
+      "Postorder"
+    ],
+    "answer": 1,
+    "explanation": "Left, root, right yields ascending keys."
+  },
+  {
+    "id": 49,
+    "q": "Which algorithm finds shortest paths in an unweighted graph?",
+    "options": [
+      "BFS",
+      "DFS alone",
+      "Heap sort",
+      "Kruskal"
+    ],
+    "answer": 0,
+    "explanation": "BFS explores by increasing edge distance."
+  },
+  {
+    "id": 50,
+    "q": "What is the average lookup complexity of a well-designed hash table?",
+    "options": [
+      "O(n log n)",
+      "O(n²)",
+      "O(2^n)",
+      "O(1)"
+    ],
+    "answer": 3,
+    "explanation": "With controlled load and good hashing, expected lookup is constant."
+  },
+  {
+    "id": 51,
+    "q": "Which structure implements recursive function calls?",
+    "options": [
+      "Graph adjacency matrix",
+      "Hash set",
+      "Stack",
+      "Queue"
+    ],
+    "answer": 2,
+    "explanation": "Call frames are pushed and popped in LIFO order."
+  },
+  {
+    "id": 52,
+    "q": "Which algorithm builds a minimum spanning tree by adding cheapest safe edges?",
+    "options": [
+      "Quickselect",
+      "Kruskal",
+      "Binary search",
+      "Floyd-Warshall"
+    ],
+    "answer": 1,
+    "explanation": "Kruskal adds edges without creating cycles."
   }
 ]
