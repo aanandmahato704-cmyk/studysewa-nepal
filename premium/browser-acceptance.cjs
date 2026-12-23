@@ -75,5 +75,15 @@ const sharp=require('sharp');
  }
  assert.equal((await staff.request.get(base+'manual-qr/receipt?id='+id)).status(),404);
 
+  const tx=(await pool.query("INSERT INTO commercial_transactions(account_id,reference,amount_npr,status,settled_at) SELECT id,'FIXTURE-COMMERCIAL',77,'settled',now() FROM accounts WHERE email='student-browser@example.invalid' RETURNING id")).rows[0].id;
+ await pool.query("INSERT INTO commercial_transaction_items(transaction_id,material_id,title,price_npr) VALUES($1,'browser-a','Browser A',77)",[tx]);
+ await pool.query("INSERT INTO commercial_entitlements(transaction_id,material_id) VALUES($1,'browser-a')",[tx]);
+ const csv=await admin.request.get(base+'admin/revenue-export');
+ assert.equal(csv.status(),200);
+ assert.match(await csv.text(),/FIXTURE-COMMERCIAL/);
+ assert.doesNotMatch(await csv.text(),/TEST-BROWSER123/);
+ await admin.goto(base+'admin/commercial-entitlements');
+ await admin.locator('article').filter({hasText:'FIXTURE-COMMERCIAL'}).getByRole('button',{name:'Revoke commercial access'}).click();
+ assert.ok((await pool.query("SELECT revoked_at FROM commercial_entitlements WHERE transaction_id=$1",[tx])).rows[0].revoked_at);
  }finally{await browser.close();await pool.end();}
 })().catch(e=>{console.error(e);process.exit(1)});
