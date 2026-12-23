@@ -294,6 +294,10 @@ async function account(req,res,u){
  if(!r.rowCount)return html(res,403,'Test document unavailable','');
  res.writeHead(200,{'Content-Type':'application/pdf','Content-Disposition':'attachment; filename="test-material.pdf"','Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; sandbox"});return res.end(r.rows[0].pdf_data);
  }
+ if(req.method==='POST'&&route==='/admin/evidence-purge'){
+ const r=await p.query("WITH removed AS (DELETE FROM manual_qr_test_evidence e USING manual_qr_test_orders o WHERE o.id=e.order_id AND e.created_at<now()-interval '30 days' AND (o.status<>'pending' OR o.expires_at<=now()) RETURNING e.order_id) INSERT INTO owner_activity_log(actor_id,action,target) SELECT $1,'test-evidence-purged',order_id::text FROM removed RETURNING id",[user.id]);
+ return html(res,200,'Evidence retention cleanup','<p>Removed '+r.rowCount+' expired or reviewed test evidence images older than 30 days.</p><a href="/account/admin/manual-qr">Review orders</a>');
+ }
  if(req.method==='GET'&&route==='/admin/revenue-export'){
  const rows=(await p.query('SELECT reference,amount_npr,status,settled_at,refunded_at FROM commercial_transactions ORDER BY settled_at DESC LIMIT 10000')).rows;
  const cell=v=>{let x=v==null?'':v instanceof Date?v.toISOString():String(v);if(/^[=+@\-\t\r\n]/.test(x))x="'"+x;return '"'+x.replace(/"/g,'""')+'"';};
@@ -311,7 +315,7 @@ async function account(req,res,u){
  }
  if(req.method==='GET'&&route==='/admin/manual-qr'){
  const rows=(await p.query('SELECT o.id,o.reference,o.amount_npr,o.status,a.email FROM manual_qr_test_orders o JOIN accounts a ON a.id=o.account_id ORDER BY o.created_at DESC LIMIT 100')).rows;
- return html(res,200,'Manual QR test review',rows.map(o=>'<article>'+esc(o.email)+' · '+esc(o.reference)+' · NPR '+esc(o.amount_npr)+' · '+esc(o.status)+' <a href="/account/manual-qr/evidence?id='+encodeURIComponent(o.id)+'">View evidence</a>'+(o.status==='pending'?form('admin/manual-qr','<input type="hidden" name="id" value="'+esc(o.id)+'"><button name="decision" value="approved">Approve simulation</button><button name="decision" value="rejected">Reject simulation</button>'):'')+'</article>').join(''));
+ return html(res,200,'Manual QR test review',form('admin/evidence-purge','<button>Remove eligible test evidence older than 30 days</button>')+rows.map(o=>'<article>'+esc(o.email)+' · '+esc(o.reference)+' · NPR '+esc(o.amount_npr)+' · '+esc(o.status)+' <a href="/account/manual-qr/evidence?id='+encodeURIComponent(o.id)+'">View evidence</a>'+(o.status==='pending'?form('admin/manual-qr','<input type="hidden" name="id" value="'+esc(o.id)+'"><button name="decision" value="approved">Approve simulation</button><button name="decision" value="rejected">Reject simulation</button>'):'')+'</article>').join(''));
  }
  if(req.method==='POST'&&route==='/admin/manual-qr'){
  const decision=f.get('decision');if(!['approved','rejected'].includes(decision))return html(res,400,'Invalid decision','');
