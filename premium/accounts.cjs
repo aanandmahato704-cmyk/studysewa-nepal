@@ -177,7 +177,10 @@ async function account(req,res,u){
  return html(res,200,'Full refund recorded','<p>Access from this test order is revoked.</p>');
  }catch{return html(res,502,'Refund verification unavailable','');}
  }
- if(req.method==='GET'&&route==='/admin/refund-check')return html(res,200,'Verify sandbox full refund',form('admin/refund-check','<label>Transaction ID <input name="id" required></label><button>Verify provider refund</button>'));
+ if(req.method==='GET'&&route==='/admin/refund-check'){
+ const rows=(await p.query("SELECT transaction_uuid,amount_npr,verified_at FROM sandbox_gateway_orders WHERE status='verified' AND full_refunded_at IS NULL ORDER BY verified_at DESC LIMIT 50")).rows;
+ return html(res,200,'Verify sandbox full refund','<p>Latest 50 verified orders awaiting possible refund confirmation. This does not initiate refunds.</p>'+form('admin/refund-check','<label>Transaction ID <input name="id" required></label><button>Verify provider refund</button>')+rows.map(o=>'<article>'+esc(o.transaction_uuid)+' · NPR '+esc(o.amount_npr)+' · '+esc(new Date(o.verified_at).toISOString())+form('admin/refund-check','<input type="hidden" name="id" value="'+esc(o.transaction_uuid)+'"><button>Check refund status</button>')+'</article>').join('')+'<a href="/account/admin/gateway-orders">Transaction ledger</a>');
+ }
  if(req.method==='POST'&&route==='/gateway-reconcile'){
  if(limited('reconcile:'+user.id))return html(res,429,'Try again later','');
  const o=(await p.query('SELECT * FROM sandbox_gateway_orders WHERE transaction_uuid=$1 AND account_id=$2',[f.get('id'),user.id])).rows[0];
