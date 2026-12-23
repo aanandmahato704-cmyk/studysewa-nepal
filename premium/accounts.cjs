@@ -240,9 +240,15 @@ async function account(req,res,u){
  await c.query('DELETE FROM manual_test_cart WHERE account_id=$1',[user.id]);await c.query('COMMIT');return html(res,201,'Test order submitted','<a href="/account/manual-qr/orders">My test orders</a>');
  }catch(e){await c.query('ROLLBACK');throw e;}finally{c.release();}
  }
+ if(req.method==='GET'&&route==='/manual-qr/receipt'){
+ const o=(await p.query("SELECT id,reference,amount_npr,reviewed_at FROM manual_qr_test_orders WHERE id::text=$1 AND account_id=$2 AND status='approved'",[u.searchParams.get('id'),user.id])).rows[0];
+ if(!o)return html(res,404,'Test receipt unavailable','');
+ const items=(await p.query('SELECT title,price_npr FROM manual_qr_test_items WHERE order_id=$1 ORDER BY material_id',[o.id])).rows;
+ return html(res,200,'Fictional payment receipt','<p>Simulation only — not proof of payment or commercial purchase.</p><p>Order '+esc(o.id)+' · '+esc(o.reference)+' · '+esc(new Date(o.reviewed_at).toISOString())+'</p>'+items.map(i=>'<article>'+esc(i.title)+' — NPR '+esc(i.price_npr)+'</article>').join('')+'<h2>Test total NPR '+esc(o.amount_npr)+'</h2><a href="/account/manual-qr/orders">My test orders</a>');
+ }
  if(req.method==='GET'&&route==='/manual-qr/orders'){
  const rows=(await p.query('SELECT o.id,o.amount_npr,o.status,o.reference,i.title,i.price_npr,i.material_id FROM manual_qr_test_orders o JOIN manual_qr_test_items i ON i.order_id=o.id WHERE o.account_id=$1 ORDER BY o.created_at DESC LIMIT 500',[user.id])).rows;
- return html(res,200,'My manual QR test orders',rows.map(o=>'<article>'+esc(o.reference)+' · '+esc(o.title)+' · NPR '+o.price_npr+' · '+esc(o.status)+(o.status==='approved'?' <a href="/account/manual-qr/document?id='+encodeURIComponent(o.material_id)+'">Test PDF</a>':'')+'</article>').join('')+'<a href="/account/manual-qr">Study Bag</a>');
+ return html(res,200,'My manual QR test orders',rows.map(o=>'<article>'+esc(o.reference)+' · '+esc(o.title)+' · NPR '+o.price_npr+' · '+esc(o.status)+(o.status==='approved'?' <a href="/account/manual-qr/document?id='+encodeURIComponent(o.material_id)+'">Test PDF</a> · <a href="/account/manual-qr/receipt?id='+encodeURIComponent(o.id)+'">Test receipt</a>':'')+'</article>').join('')+'<a href="/account/manual-qr">Study Bag</a>');
  }
  if(req.method==='GET'&&route==='/manual-qr/document'){
  const r=await p.query("SELECT d.pdf_data FROM material_documents d JOIN premium_materials m ON m.id=d.material_id WHERE m.published AND d.material_id=$1 AND EXISTS(SELECT 1 FROM manual_qr_test_items i JOIN manual_qr_test_orders o ON o.id=i.order_id WHERE i.material_id=d.material_id AND o.account_id=$2 AND o.status='approved')",[u.searchParams.get('id'),user.id]);
