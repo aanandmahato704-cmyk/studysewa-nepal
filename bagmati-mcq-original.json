@@ -1,0 +1,1706 @@
+[
+  {
+    "id": 1,
+    "q": "Which transport protocol provides an ordered byte stream?",
+    "options": [
+      "TCP",
+      "UDP",
+      "ICMP",
+      "ARP"
+    ],
+    "answer": 0,
+    "explanation": "TCP provides reliable ordered byte delivery."
+  },
+  {
+    "id": 2,
+    "q": "Which IPv4 prefix contains 256 addresses?",
+    "options": [
+      "/25",
+      "/26",
+      "/28",
+      "/24"
+    ],
+    "answer": 3,
+    "explanation": "32−24 = 8 host bits, giving 256 addresses."
+  },
+  {
+    "id": 3,
+    "q": "Which protocol resolves IPv4 addresses to local MAC addresses?",
+    "options": [
+      "SMTP",
+      "FTP",
+      "ARP",
+      "DNS"
+    ],
+    "answer": 2,
+    "explanation": "ARP resolves local IPv4 neighbors."
+  },
+  {
+    "id": 4,
+    "q": "Which SQL clause filters grouped results?",
+    "options": [
+      "SELECT",
+      "HAVING",
+      "WHERE",
+      "ORDER BY"
+    ],
+    "answer": 1,
+    "explanation": "HAVING applies conditions to groups."
+  },
+  {
+    "id": 5,
+    "q": "Which normal form removes partial dependencies of non-prime attributes on candidate keys?",
+    "options": [
+      "2NF",
+      "1NF",
+      "4NF",
+      "5NF"
+    ],
+    "answer": 0,
+    "explanation": "Second normal form requires full functional dependency."
+  },
+  {
+    "id": 6,
+    "q": "Which property makes a transaction all-or-nothing?",
+    "options": [
+      "Isolation",
+      "Durability",
+      "Consistency",
+      "Atomicity"
+    ],
+    "answer": 3,
+    "explanation": "Atomicity prevents partial transaction effects."
+  },
+  {
+    "id": 7,
+    "q": "Which scheduling policy can cause starvation of long jobs?",
+    "options": [
+      "Round robin",
+      "FIFO",
+      "Shortest job first",
+      "FCFS"
+    ],
+    "answer": 2,
+    "explanation": "Repeated short arrivals can delay long jobs."
+  },
+  {
+    "id": 8,
+    "q": "Which mechanism translates virtual page numbers?",
+    "options": [
+      "Instruction register",
+      "Page table",
+      "ALU",
+      "Program counter"
+    ],
+    "answer": 1,
+    "explanation": "Page tables map virtual pages to physical frames."
+  },
+  {
+    "id": 9,
+    "q": "Which is a necessary condition for deadlock?",
+    "options": [
+      "Circular wait",
+      "Preemption always allowed",
+      "Unlimited resources",
+      "No mutual exclusion"
+    ],
+    "answer": 0,
+    "explanation": "Circular wait is one of the Coffman conditions."
+  },
+  {
+    "id": 10,
+    "q": "What is the output of XOR for inputs 1 and 1?",
+    "options": [
+      "1",
+      "2",
+      "Undefined",
+      "0"
+    ],
+    "answer": 3,
+    "explanation": "XOR is true only for unequal bits."
+  },
+  {
+    "id": 11,
+    "q": "How many states can four flip-flops encode?",
+    "options": [
+      "8",
+      "32",
+      "16",
+      "4"
+    ],
+    "answer": 2,
+    "explanation": "Four bits encode 2^4 states."
+  },
+  {
+    "id": 12,
+    "q": "Which circuit selects one of several inputs?",
+    "options": [
+      "Register",
+      "Multiplexer",
+      "Decoder",
+      "Counter"
+    ],
+    "answer": 1,
+    "explanation": "A multiplexer routes the selected input to its output."
+  },
+  {
+    "id": 13,
+    "q": "Which cache policy allows a block in any cache line?",
+    "options": [
+      "Fully associative",
+      "Direct mapped",
+      "FIFO only",
+      "Write through"
+    ],
+    "answer": 0,
+    "explanation": "Fully associative placement has no fixed index restriction."
+  },
+  {
+    "id": 14,
+    "q": "Which register normally holds the next instruction address?",
+    "options": [
+      "Accumulator",
+      "Status register",
+      "Memory data register",
+      "Program counter"
+    ],
+    "answer": 3,
+    "explanation": "The PC tracks instruction sequencing."
+  },
+  {
+    "id": 15,
+    "q": "Which technique transfers data without CPU copying every word?",
+    "options": [
+      "Recursion",
+      "Pipelining",
+      "DMA",
+      "Polling only"
+    ],
+    "answer": 2,
+    "explanation": "DMA controllers perform transfers independently."
+  },
+  {
+    "id": 16,
+    "q": "Which search uses f=g+h?",
+    "options": [
+      "Binary search",
+      "A*",
+      "DFS",
+      "Linear search"
+    ],
+    "answer": 1,
+    "explanation": "A* combines path cost and heuristic estimate."
+  },
+  {
+    "id": 17,
+    "q": "Which model recognizes regular languages?",
+    "options": [
+      "Finite automaton",
+      "General Turing machine only",
+      "Stack alone",
+      "SQL engine"
+    ],
+    "answer": 0,
+    "explanation": "Finite automata recognize exactly regular languages."
+  },
+  {
+    "id": 18,
+    "q": "Which compiler phase produces tokens?",
+    "options": [
+      "Parsing",
+      "Linking",
+      "Register allocation",
+      "Lexical analysis"
+    ],
+    "answer": 3,
+    "explanation": "The lexer groups characters into tokens."
+  },
+  {
+    "id": 19,
+    "q": "Which data structure supports FIFO?",
+    "options": [
+      "Heap only",
+      "Set",
+      "Queue",
+      "Stack"
+    ],
+    "answer": 2,
+    "explanation": "A queue removes items in arrival order."
+  },
+  {
+    "id": 20,
+    "q": "Which algorithm has worst-case O(n log n) comparisons?",
+    "options": [
+      "Selection sort",
+      "Merge sort",
+      "Bubble sort",
+      "Insertion sort"
+    ],
+    "answer": 1,
+    "explanation": "Merge sort divides and merges in logarithmic levels."
+  },
+  {
+    "id": 21,
+    "q": "Which password storage approach is preferable?",
+    "options": [
+      "Salted Argon2id hash",
+      "Plaintext",
+      "Base64",
+      "Unsalted MD5"
+    ],
+    "answer": 0,
+    "explanation": "Argon2id is a memory-hard password hashing algorithm."
+  },
+  {
+    "id": 22,
+    "q": "Which test targets values at input limits?",
+    "options": [
+      "Load testing",
+      "Mutation testing",
+      "Installation testing",
+      "Boundary value analysis"
+    ],
+    "answer": 3,
+    "explanation": "Boundary tests detect range and off-by-one defects."
+  },
+  {
+    "id": 23,
+    "q": "Which DNS record maps a name to an IPv6 address?",
+    "options": [
+      "PTR",
+      "TXT",
+      "AAAA",
+      "MX"
+    ],
+    "answer": 2,
+    "explanation": "AAAA stores IPv6 addresses."
+  },
+  {
+    "id": 24,
+    "q": "Which routing algorithm is associated with OSPF?",
+    "options": [
+      "Kruskal",
+      "Dijkstra",
+      "Bellman-Ford only",
+      "Prim"
+    ],
+    "answer": 1,
+    "explanation": "OSPF computes shortest paths using link-state information."
+  },
+  {
+    "id": 25,
+    "q": "What does a VLAN separate at layer 2?",
+    "options": [
+      "Broadcast domains",
+      "CPU cores",
+      "TCP ports",
+      "Disk partitions"
+    ],
+    "answer": 0,
+    "explanation": "VLANs logically partition Ethernet broadcast domains."
+  },
+  {
+    "id": 26,
+    "q": "What is the IPv4 loopback address commonly used?",
+    "options": [
+      "0.0.0.0",
+      "224.0.0.1",
+      "255.255.255.255",
+      "127.0.0.1"
+    ],
+    "answer": 3,
+    "explanation": "127.0.0.0/8 is reserved for loopback."
+  },
+  {
+    "id": 27,
+    "q": "Which HTTP status means unauthorized authentication is required?",
+    "options": [
+      "301",
+      "500",
+      "401",
+      "200"
+    ],
+    "answer": 2,
+    "explanation": "401 indicates missing or invalid authentication credentials."
+  },
+  {
+    "id": 28,
+    "q": "Which join retains unmatched rows from the left table?",
+    "options": [
+      "SELF JOIN",
+      "LEFT OUTER JOIN",
+      "INNER JOIN",
+      "CROSS JOIN"
+    ],
+    "answer": 1,
+    "explanation": "Unmatched right-side columns become NULL."
+  },
+  {
+    "id": 29,
+    "q": "Which index structure supports ordered range scans efficiently?",
+    "options": [
+      "B+ tree",
+      "Unordered hash table",
+      "Stack",
+      "FIFO queue"
+    ],
+    "answer": 0,
+    "explanation": "B+ tree leaves are ordered and typically linked."
+  },
+  {
+    "id": 30,
+    "q": "What does SQL COUNT(column) exclude?",
+    "options": [
+      "Duplicate values",
+      "Negative values",
+      "Zero values",
+      "NULL values"
+    ],
+    "answer": 3,
+    "explanation": "COUNT(column) counts non-NULL entries."
+  },
+  {
+    "id": 31,
+    "q": "Which anomaly can occur when reading uncommitted changes?",
+    "options": [
+      "Page fault",
+      "Buffer overflow",
+      "Dirty read",
+      "Cache miss"
+    ],
+    "answer": 2,
+    "explanation": "A dirty read observes data that might roll back."
+  },
+  {
+    "id": 32,
+    "q": "Which technique records changes before modified database pages reach disk?",
+    "options": [
+      "Token passing",
+      "Write-ahead logging",
+      "Round robin",
+      "Demand paging"
+    ],
+    "answer": 1,
+    "explanation": "WAL ensures recovery information is durable first."
+  },
+  {
+    "id": 33,
+    "q": "What triggers a page fault?",
+    "options": [
+      "Access to a page not currently mapped as present",
+      "Every arithmetic operation",
+      "Every cache hit",
+      "A successful context switch"
+    ],
+    "answer": 0,
+    "explanation": "The OS handles the missing or invalid page mapping."
+  },
+  {
+    "id": 34,
+    "q": "Which replacement policy evicts the least recently accessed page?",
+    "options": [
+      "FIFO",
+      "LFU",
+      "Random",
+      "LRU"
+    ],
+    "answer": 3,
+    "explanation": "LRU uses recency rather than arrival or frequency."
+  },
+  {
+    "id": 35,
+    "q": "Which synchronization primitive counts available resource instances?",
+    "options": [
+      "Page table",
+      "Compiler lexer",
+      "Counting semaphore",
+      "Program counter"
+    ],
+    "answer": 2,
+    "explanation": "Its count represents permits."
+  },
+  {
+    "id": 36,
+    "q": "Which scheduling policy assigns a time quantum?",
+    "options": [
+      "Nonpreemptive priority",
+      "Round robin",
+      "Nonpreemptive SJF",
+      "FCFS"
+    ],
+    "answer": 1,
+    "explanation": "Each ready process receives a bounded time slice."
+  },
+  {
+    "id": 37,
+    "q": "Which file allocation method uses an index block of pointers?",
+    "options": [
+      "Indexed allocation",
+      "Contiguous allocation",
+      "Linked allocation only",
+      "Sequential scheduling"
+    ],
+    "answer": 0,
+    "explanation": "An index stores addresses of file data blocks."
+  },
+  {
+    "id": 38,
+    "q": "Which Boolean identity is correct?",
+    "options": [
+      "A + AB = B",
+      "A + AB = 0",
+      "A + AB = AB",
+      "A + AB = A"
+    ],
+    "answer": 3,
+    "explanation": "Absorption removes the redundant product."
+  },
+  {
+    "id": 39,
+    "q": "Which gate alone is functionally complete?",
+    "options": [
+      "Buffer",
+      "AND",
+      "NAND",
+      "XOR"
+    ],
+    "answer": 2,
+    "explanation": "NAND can implement NOT, AND and OR."
+  },
+  {
+    "id": 40,
+    "q": "How many select lines are needed for an 8-to-1 multiplexer?",
+    "options": [
+      "8",
+      "3",
+      "2",
+      "4"
+    ],
+    "answer": 1,
+    "explanation": "Three bits select eight inputs."
+  },
+  {
+    "id": 41,
+    "q": "What is the two's complement representation of -1 in eight bits?",
+    "options": [
+      "11111111",
+      "10000001",
+      "00000001",
+      "10000000"
+    ],
+    "answer": 0,
+    "explanation": "Invert 00000001 and add one."
+  },
+  {
+    "id": 42,
+    "q": "Which flip-flop toggles when its T input is high at the active clock edge?",
+    "options": [
+      "D flip-flop always",
+      "SR latch always",
+      "Buffer",
+      "T flip-flop"
+    ],
+    "answer": 3,
+    "explanation": "T=1 complements the previous state."
+  },
+  {
+    "id": 43,
+    "q": "Which hazard occurs when an instruction needs a previous instruction's result?",
+    "options": [
+      "Power failure",
+      "Disk fragmentation",
+      "Data hazard",
+      "Structural hazard only"
+    ],
+    "answer": 2,
+    "explanation": "A dependency can require forwarding or stalling."
+  },
+  {
+    "id": 44,
+    "q": "Which memory is typically volatile?",
+    "options": [
+      "EEPROM",
+      "DRAM",
+      "Flash",
+      "ROM"
+    ],
+    "answer": 1,
+    "explanation": "DRAM requires refresh and power."
+  },
+  {
+    "id": 45,
+    "q": "Which addressing mode includes the operand value in the instruction?",
+    "options": [
+      "Immediate",
+      "Indirect",
+      "Indexed",
+      "Register indirect"
+    ],
+    "answer": 0,
+    "explanation": "The instruction directly encodes the constant."
+  },
+  {
+    "id": 46,
+    "q": "Which metric is cycles per instruction?",
+    "options": [
+      "IPC",
+      "MIPS",
+      "Bandwidth",
+      "CPI"
+    ],
+    "answer": 3,
+    "explanation": "CPI measures average clock cycles per instruction."
+  },
+  {
+    "id": 47,
+    "q": "Which cache write policy updates lower memory on every write?",
+    "options": [
+      "Read-around",
+      "Demand paging",
+      "Write-through",
+      "Write-back"
+    ],
+    "answer": 2,
+    "explanation": "Write-through propagates each write."
+  },
+  {
+    "id": 48,
+    "q": "Which traversal visits a binary search tree in sorted key order?",
+    "options": [
+      "Level order",
+      "Inorder",
+      "Preorder",
+      "Postorder"
+    ],
+    "answer": 1,
+    "explanation": "Left, root, right yields ascending keys."
+  },
+  {
+    "id": 49,
+    "q": "Which algorithm finds shortest paths in an unweighted graph?",
+    "options": [
+      "BFS",
+      "DFS alone",
+      "Heap sort",
+      "Kruskal"
+    ],
+    "answer": 0,
+    "explanation": "BFS explores by increasing edge distance."
+  },
+  {
+    "id": 50,
+    "q": "What is the average lookup complexity of a well-designed hash table?",
+    "options": [
+      "O(n log n)",
+      "O(n²)",
+      "O(2^n)",
+      "O(1)"
+    ],
+    "answer": 3,
+    "explanation": "With controlled load and good hashing, expected lookup is constant."
+  },
+  {
+    "id": 51,
+    "q": "Which structure implements recursive function calls?",
+    "options": [
+      "Graph adjacency matrix",
+      "Hash set",
+      "Stack",
+      "Queue"
+    ],
+    "answer": 2,
+    "explanation": "Call frames are pushed and popped in LIFO order."
+  },
+  {
+    "id": 52,
+    "q": "Which algorithm builds a minimum spanning tree by adding cheapest safe edges?",
+    "options": [
+      "Quickselect",
+      "Kruskal",
+      "Binary search",
+      "Floyd-Warshall"
+    ],
+    "answer": 1,
+    "explanation": "Kruskal adds edges without creating cycles."
+  },
+  {
+    "id": 53,
+    "q": "Which search strategy uses a heuristic alone to prioritize nodes?",
+    "options": [
+      "Greedy best-first",
+      "Uniform cost",
+      "Breadth-first",
+      "Iterative deepening"
+    ],
+    "answer": 0,
+    "explanation": "Greedy best-first ranks nodes by estimated remaining cost."
+  },
+  {
+    "id": 54,
+    "q": "Which learning method uses labeled examples?",
+    "options": [
+      "Clustering",
+      "Association mining",
+      "Unsupervised learning",
+      "Supervised learning"
+    ],
+    "answer": 3,
+    "explanation": "Labels supply target outputs during training."
+  },
+  {
+    "id": 55,
+    "q": "Which metric is TP/(TP+FP)?",
+    "options": [
+      "Specificity",
+      "Accuracy",
+      "Precision",
+      "Recall"
+    ],
+    "answer": 2,
+    "explanation": "Precision measures the fraction of positive predictions that are correct."
+  },
+  {
+    "id": 56,
+    "q": "Which technique helps estimate generalization across different training splits?",
+    "options": [
+      "Label leakage",
+      "Cross-validation",
+      "Training accuracy alone",
+      "Data duplication"
+    ],
+    "answer": 1,
+    "explanation": "Cross-validation evaluates held-out folds."
+  },
+  {
+    "id": 57,
+    "q": "Which game-tree method eliminates branches that cannot change minimax decisions?",
+    "options": [
+      "Alpha-beta pruning",
+      "Linear probing",
+      "Gradient descent",
+      "Breadth-first traversal alone"
+    ],
+    "answer": 0,
+    "explanation": "Alpha and beta bounds identify irrelevant branches."
+  },
+  {
+    "id": 58,
+    "q": "Which model represents uncertainty using a directed acyclic graph of conditional dependencies?",
+    "options": [
+      "Finite automaton",
+      "Linked list",
+      "Binary heap",
+      "Bayesian network"
+    ],
+    "answer": 3,
+    "explanation": "Bayesian networks factor joint probabilities using conditional dependencies."
+  },
+  {
+    "id": 59,
+    "q": "Which compiler analysis detects incompatible operand types?",
+    "options": [
+      "Link loading",
+      "Instruction fetching",
+      "Semantic analysis",
+      "Lexical analysis"
+    ],
+    "answer": 2,
+    "explanation": "Semantic analysis checks meaning and type constraints."
+  },
+  {
+    "id": 60,
+    "q": "Which intermediate representation uses at most three addresses per instruction?",
+    "options": [
+      "HTML",
+      "Three-address code",
+      "ASCII text",
+      "Machine stack only"
+    ],
+    "answer": 1,
+    "explanation": "Three-address code decomposes expressions into simple operations."
+  },
+  {
+    "id": 61,
+    "q": "Which optimization evaluates constant expressions at compile time?",
+    "options": [
+      "Constant folding",
+      "Paging",
+      "Register spilling",
+      "Dynamic linking"
+    ],
+    "answer": 0,
+    "explanation": "Constant folding replaces known expressions with their values."
+  },
+  {
+    "id": 62,
+    "q": "Which parser constructs a derivation from the start symbol toward input tokens?",
+    "options": [
+      "Bottom-up parser",
+      "Assembler",
+      "Linker",
+      "Top-down parser"
+    ],
+    "answer": 3,
+    "explanation": "Top-down parsing expands grammar productions from the start symbol."
+  },
+  {
+    "id": 63,
+    "q": "Which structure records identifiers and their attributes during compilation?",
+    "options": [
+      "Page frame",
+      "Interrupt vector only",
+      "Symbol table",
+      "Routing table"
+    ],
+    "answer": 2,
+    "explanation": "A symbol table tracks names, types and scope information."
+  },
+  {
+    "id": 64,
+    "q": "Which language is not regular?",
+    "options": [
+      "All binary strings",
+      "{a^n b^n : n >= 0}",
+      "a*",
+      "(ab)*"
+    ],
+    "answer": 1,
+    "explanation": "Matching arbitrary counts requires more memory than finite states provide."
+  },
+  {
+    "id": 65,
+    "q": "Which operation preserves regularity?",
+    "options": [
+      "Complement",
+      "Arbitrary infinite union",
+      "Unrestricted grammar generation",
+      "Halting detection"
+    ],
+    "answer": 0,
+    "explanation": "Regular languages are closed under complement."
+  },
+  {
+    "id": 66,
+    "q": "Which problem is undecidable for general Turing machines?",
+    "options": [
+      "Sorting finite integers",
+      "Checking DFA acceptance",
+      "Adding integers",
+      "Halting problem"
+    ],
+    "answer": 3,
+    "explanation": "No algorithm decides halting for every machine-input pair."
+  },
+  {
+    "id": 67,
+    "q": "What does a context-free grammar production have on its left side?",
+    "options": [
+      "Exactly two terminals",
+      "Only the empty string",
+      "One nonterminal",
+      "Any string of terminals"
+    ],
+    "answer": 2,
+    "explanation": "A CFG rewrites a single nonterminal."
+  },
+  {
+    "id": 68,
+    "q": "Which class contains decision problems verifiable in polynomial time given a certificate?",
+    "options": [
+      "Undecidable problems",
+      "NP",
+      "Only P-complete",
+      "Regular languages only"
+    ],
+    "answer": 1,
+    "explanation": "NP is characterized by polynomial-time certificate verification."
+  },
+  {
+    "id": 69,
+    "q": "Which cryptographic property prevents undetected message modification?",
+    "options": [
+      "Integrity",
+      "Availability",
+      "Compression",
+      "Anonymity"
+    ],
+    "answer": 0,
+    "explanation": "Integrity protects against unauthorized alteration."
+  },
+  {
+    "id": 70,
+    "q": "Which attack is mitigated by parameterized SQL queries?",
+    "options": [
+      "Physical theft",
+      "Power outage",
+      "DNS failure",
+      "SQL injection"
+    ],
+    "answer": 3,
+    "explanation": "Bound parameters keep user data separate from SQL syntax."
+  },
+  {
+    "id": 71,
+    "q": "Which access principle grants only necessary permissions?",
+    "options": [
+      "Shared credentials",
+      "Open access",
+      "Least privilege",
+      "Default administrator"
+    ],
+    "answer": 2,
+    "explanation": "Least privilege limits access to required operations."
+  },
+  {
+    "id": 72,
+    "q": "Which cryptographic primitive uses a shared secret to authenticate a message?",
+    "options": [
+      "Plain SHA-256 alone",
+      "HMAC",
+      "Unkeyed checksum",
+      "Base64"
+    ],
+    "answer": 1,
+    "explanation": "HMAC combines a secret key with a hash function."
+  },
+  {
+    "id": 73,
+    "q": "Which security mechanism requires independent authentication factors?",
+    "options": [
+      "MFA",
+      "Single password reuse",
+      "Public username",
+      "CAPTCHA alone"
+    ],
+    "answer": 0,
+    "explanation": "MFA combines factors such as knowledge and possession."
+  },
+  {
+    "id": 74,
+    "q": "Which development model emphasizes short iterations and feedback?",
+    "options": [
+      "Strict waterfall",
+      "Big bang only",
+      "Code-and-fix only",
+      "Agile"
+    ],
+    "answer": 3,
+    "explanation": "Agile adapts through iterative delivery and feedback."
+  },
+  {
+    "id": 75,
+    "q": "Which UML diagram depicts interactions ordered over time?",
+    "options": [
+      "Deployment diagram",
+      "Package diagram",
+      "Sequence diagram",
+      "Class diagram"
+    ],
+    "answer": 2,
+    "explanation": "Sequence diagrams show messages between lifelines."
+  },
+  {
+    "id": 76,
+    "q": "Which testing level checks interactions between components?",
+    "options": [
+      "Static formatting",
+      "Integration testing",
+      "Unit testing only",
+      "Acceptance testing only"
+    ],
+    "answer": 1,
+    "explanation": "Integration testing targets interfaces and combined behavior."
+  },
+  {
+    "id": 77,
+    "q": "Which design principle favors one reason for a module to change?",
+    "options": [
+      "Single responsibility",
+      "Global state",
+      "Tight coupling",
+      "Code duplication"
+    ],
+    "answer": 0,
+    "explanation": "Single responsibility groups related responsibilities."
+  },
+  {
+    "id": 78,
+    "q": "Which metric counts independent control-flow paths?",
+    "options": [
+      "Disk capacity",
+      "Network latency",
+      "Lines of comments",
+      "Cyclomatic complexity"
+    ],
+    "answer": 3,
+    "explanation": "Cyclomatic complexity measures control-flow structure."
+  },
+  {
+    "id": 79,
+    "q": "Which transmission impairment reduces signal strength?",
+    "options": [
+      "Modulation",
+      "Encoding",
+      "Attenuation",
+      "Multiplexing"
+    ],
+    "answer": 2,
+    "explanation": "Attenuation is signal power loss."
+  },
+  {
+    "id": 80,
+    "q": "Which theorem gives the ideal noiseless sampling rate for a bandlimited signal?",
+    "options": [
+      "Kirchhoff",
+      "Nyquist-Shannon",
+      "Bayes",
+      "De Morgan"
+    ],
+    "answer": 1,
+    "explanation": "The sampling rate must exceed twice the highest frequency for ideal reconstruction."
+  },
+  {
+    "id": 81,
+    "q": "Which device converts digital samples into an analog signal?",
+    "options": [
+      "DAC",
+      "ADC",
+      "Multiplexer only",
+      "Comparator only"
+    ],
+    "answer": 0,
+    "explanation": "A digital-to-analog converter produces analog output."
+  },
+  {
+    "id": 82,
+    "q": "Which law states that algebraic currents at a circuit node sum to zero?",
+    "options": [
+      "Ohm law",
+      "Faraday law",
+      "Coulomb law",
+      "Kirchhoff current law"
+    ],
+    "answer": 3,
+    "explanation": "Charge conservation implies zero net current at a node."
+  },
+  {
+    "id": 83,
+    "q": "Which circuit law relates voltage, current and resistance?",
+    "options": [
+      "Gauss's law",
+      "Snell's law",
+      "Ohm's law",
+      "Lenz's law"
+    ],
+    "answer": 2,
+    "explanation": "For an ohmic resistor V=IR."
+  },
+  {
+    "id": 84,
+    "q": "What is the equivalent resistance of 6 ohms and 3 ohms in parallel?",
+    "options": [
+      "18 ohms",
+      "2 ohms",
+      "9 ohms",
+      "3 ohms"
+    ],
+    "answer": 1,
+    "explanation": "R=6×3/(6+3)=2 ohms."
+  },
+  {
+    "id": 85,
+    "q": "What is the power dissipated by a 10-ohm resistor carrying 2 A?",
+    "options": [
+      "40 W",
+      "20 W",
+      "5 W",
+      "100 W"
+    ],
+    "answer": 0,
+    "explanation": "P=I²R=4×10=40 W."
+  },
+  {
+    "id": 86,
+    "q": "What quantity cannot change instantaneously across an ideal capacitor with finite current?",
+    "options": [
+      "Current",
+      "Resistance",
+      "Frequency",
+      "Voltage"
+    ],
+    "answer": 3,
+    "explanation": "i=C dv/dt; a voltage jump would require impulse current."
+  },
+  {
+    "id": 87,
+    "q": "What quantity cannot change instantaneously through an ideal inductor with finite voltage?",
+    "options": [
+      "Resistance",
+      "Capacitance",
+      "Current",
+      "Voltage"
+    ],
+    "answer": 2,
+    "explanation": "v=L di/dt; a current jump requires impulse voltage."
+  },
+  {
+    "id": 88,
+    "q": "Which semiconductor junction is commonly used for rectification?",
+    "options": [
+      "Quartz crystal",
+      "PN junction diode",
+      "Ideal transformer",
+      "Inductor"
+    ],
+    "answer": 1,
+    "explanation": "A diode conducts preferentially in one direction."
+  },
+  {
+    "id": 89,
+    "q": "Which transistor terminal controls a MOSFET channel?",
+    "options": [
+      "Gate",
+      "Drain",
+      "Source",
+      "Body diode"
+    ],
+    "answer": 0,
+    "explanation": "Gate voltage controls channel conduction."
+  },
+  {
+    "id": 90,
+    "q": "Which amplifier configuration ideally has voltage gain -Rf/Rin?",
+    "options": [
+      "Voltage follower",
+      "Noninverting op-amp",
+      "Comparator",
+      "Inverting op-amp"
+    ],
+    "answer": 3,
+    "explanation": "Negative feedback gives the inverting gain ratio."
+  },
+  {
+    "id": 91,
+    "q": "Which modulation changes carrier frequency with the message?",
+    "options": [
+      "ASK only",
+      "PCM",
+      "FM",
+      "AM"
+    ],
+    "answer": 2,
+    "explanation": "Frequency modulation varies instantaneous carrier frequency."
+  },
+  {
+    "id": 92,
+    "q": "Which multiplexing method assigns separate frequency bands?",
+    "options": [
+      "Packet fragmentation",
+      "FDM",
+      "TDM",
+      "Statistical time sharing only"
+    ],
+    "answer": 1,
+    "explanation": "FDM carries channels in different frequency bands."
+  },
+  {
+    "id": 93,
+    "q": "Which coding technique detects all single-bit errors using one extra bit?",
+    "options": [
+      "Parity",
+      "Plain ASCII",
+      "NRZ alone",
+      "Manchester alone"
+    ],
+    "answer": 0,
+    "explanation": "A single bit flip changes parity."
+  },
+  {
+    "id": 94,
+    "q": "What does Shannon capacity depend on for an AWGN channel?",
+    "options": [
+      "Cable color",
+      "Packet sequence only",
+      "MAC address",
+      "Bandwidth and signal-to-noise ratio"
+    ],
+    "answer": 3,
+    "explanation": "C=B log2(1+S/N)."
+  },
+  {
+    "id": 95,
+    "q": "Which protocol is commonly used to synchronize network clocks?",
+    "options": [
+      "POP3",
+      "ARP",
+      "NTP",
+      "FTP"
+    ],
+    "answer": 2,
+    "explanation": "Network Time Protocol exchanges timing information."
+  },
+  {
+    "id": 96,
+    "q": "Which IPv6 address is the loopback address?",
+    "options": [
+      "fe80::",
+      "::1",
+      "::",
+      "ff02::1"
+    ],
+    "answer": 1,
+    "explanation": "::1 denotes the local host."
+  },
+  {
+    "id": 97,
+    "q": "Which network device forwards packets between IP subnets?",
+    "options": [
+      "Router",
+      "Repeater",
+      "Passive hub",
+      "Patch panel"
+    ],
+    "answer": 0,
+    "explanation": "Routers forward using network-layer destinations."
+  },
+  {
+    "id": 98,
+    "q": "Which TCP mechanism establishes a connection?",
+    "options": [
+      "ARP broadcast only",
+      "DNS recursion",
+      "CRC calculation",
+      "Three-way handshake"
+    ],
+    "answer": 3,
+    "explanation": "SYN, SYN-ACK and ACK establish connection state."
+  },
+  {
+    "id": 99,
+    "q": "Which DNS record identifies a mail exchanger?",
+    "options": [
+      "SOA only",
+      "CNAME only",
+      "MX",
+      "AAAA"
+    ],
+    "answer": 2,
+    "explanation": "MX identifies mail servers for a domain."
+  },
+  {
+    "id": 100,
+    "q": "Which OSI layer handles end-to-end transport?",
+    "options": [
+      "Layer 7",
+      "Layer 4",
+      "Layer 1",
+      "Layer 2"
+    ],
+    "answer": 1,
+    "explanation": "The transport layer provides process-to-process communication."
+  },
+  {
+    "id": 101,
+    "q": "Which database constraint uniquely identifies a row and prohibits NULL?",
+    "options": [
+      "Primary key",
+      "Default",
+      "Check only",
+      "Foreign key only"
+    ],
+    "answer": 0,
+    "explanation": "Primary keys enforce uniqueness and non-nullness."
+  },
+  {
+    "id": 102,
+    "q": "Which relational operation selects rows satisfying a predicate?",
+    "options": [
+      "Projection",
+      "Cartesian product",
+      "Rename",
+      "Selection"
+    ],
+    "answer": 3,
+    "explanation": "Selection filters tuples."
+  },
+  {
+    "id": 103,
+    "q": "Which SQL operation combines result sets and removes duplicates by default?",
+    "options": [
+      "CROSS JOIN",
+      "UPDATE",
+      "UNION",
+      "UNION ALL"
+    ],
+    "answer": 2,
+    "explanation": "UNION applies set semantics unless ALL is specified."
+  },
+  {
+    "id": 104,
+    "q": "Which isolation anomaly involves a repeated query returning newly inserted matching rows?",
+    "options": [
+      "Deadlock only",
+      "Phantom read",
+      "Dirty write",
+      "Lost packet"
+    ],
+    "answer": 1,
+    "explanation": "Phantoms change the matching row set."
+  },
+  {
+    "id": 105,
+    "q": "Which database design technique reduces redundant dependencies?",
+    "options": [
+      "Normalization",
+      "Replication",
+      "Encryption",
+      "Sharding only"
+    ],
+    "answer": 0,
+    "explanation": "Normalization decomposes relations according to dependencies."
+  },
+  {
+    "id": 106,
+    "q": "Which OS concept provides a private execution context with its own address space?",
+    "options": [
+      "Mutex",
+      "File descriptor",
+      "Interrupt vector",
+      "Process"
+    ],
+    "answer": 3,
+    "explanation": "A process owns an address space and execution resources."
+  },
+  {
+    "id": 107,
+    "q": "Which threads within one process normally share memory?",
+    "options": [
+      "No threads",
+      "Only terminated threads",
+      "All threads in that process",
+      "Only kernel threads across all processes"
+    ],
+    "answer": 2,
+    "explanation": "Threads share process address space but have separate stacks."
+  },
+  {
+    "id": 108,
+    "q": "Which mechanism changes execution from one scheduled task to another?",
+    "options": [
+      "Static linking",
+      "Context switch",
+      "Page compression",
+      "Disk formatting"
+    ],
+    "answer": 1,
+    "explanation": "The scheduler saves and restores execution state."
+  },
+  {
+    "id": 109,
+    "q": "Which memory allocation problem leaves unusable gaps between variable-sized allocations?",
+    "options": [
+      "External fragmentation",
+      "Internal fragmentation only",
+      "Cache coherence",
+      "Thrashing only"
+    ],
+    "answer": 0,
+    "explanation": "Free space is split into noncontiguous holes."
+  },
+  {
+    "id": 110,
+    "q": "What is thrashing in virtual memory?",
+    "options": [
+      "Fast cache hits",
+      "Successful compilation",
+      "Disk encryption",
+      "Excessive paging with little useful execution"
+    ],
+    "answer": 3,
+    "explanation": "Insufficient resident working sets cause repeated faults."
+  },
+  {
+    "id": 111,
+    "q": "Which data structure efficiently implements a priority queue?",
+    "options": [
+      "FIFO queue only",
+      "Call stack only",
+      "Binary heap",
+      "Unsorted linked list only"
+    ],
+    "answer": 2,
+    "explanation": "A heap supports efficient priority insertion and removal."
+  },
+  {
+    "id": 112,
+    "q": "What is the worst-case time of binary search on a sorted random-access array?",
+    "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n²)"
+    ],
+    "answer": 1,
+    "explanation": "Each comparison halves the remaining search range."
+  },
+  {
+    "id": 113,
+    "q": "Which C++ feature enables runtime polymorphism?",
+    "options": [
+      "Virtual functions",
+      "Macros",
+      "Namespaces",
+      "Templates alone"
+    ],
+    "answer": 0,
+    "explanation": "Virtual dispatch selects the overriding implementation at runtime."
+  },
+  {
+    "id": 114,
+    "q": "Which C++ mechanism releases resources when an object leaves scope?",
+    "options": [
+      "Preprocessing",
+      "Overloading",
+      "Tokenization",
+      "RAII"
+    ],
+    "answer": 3,
+    "explanation": "RAII ties resource lifetime to object lifetime."
+  },
+  {
+    "id": 115,
+    "q": "Which Java keyword prevents a class from being subclassed?",
+    "options": [
+      "volatile",
+      "transient",
+      "final",
+      "static"
+    ],
+    "answer": 2,
+    "explanation": "A final class cannot be extended."
+  },
+  {
+    "id": 116,
+    "q": "Which Python collection is immutable?",
+    "options": [
+      "set",
+      "tuple",
+      "list",
+      "dict"
+    ],
+    "answer": 1,
+    "explanation": "Tuple elements cannot be reassigned."
+  },
+  {
+    "id": 117,
+    "q": "Which C++ smart pointer represents exclusive ownership?",
+    "options": [
+      "unique_ptr",
+      "shared_ptr",
+      "weak_ptr",
+      "Raw reference"
+    ],
+    "answer": 0,
+    "explanation": "unique_ptr transfers rather than copies ownership."
+  },
+  {
+    "id": 118,
+    "q": "Which operation on a stack removes its top element?",
+    "options": [
+      "enqueue",
+      "peek",
+      "insert at rear",
+      "pop"
+    ],
+    "answer": 3,
+    "explanation": "Pop removes the most recently pushed element."
+  },
+  {
+    "id": 119,
+    "q": "Which graph algorithm permits negative edges and detects reachable negative cycles?",
+    "options": [
+      "Prim",
+      "Binary search",
+      "Bellman-Ford",
+      "Dijkstra"
+    ],
+    "answer": 2,
+    "explanation": "Repeated relaxation detects further improvements after V-1 passes."
+  },
+  {
+    "id": 120,
+    "q": "Which sorting algorithm is stable in its standard implementation?",
+    "options": [
+      "In-place quicksort",
+      "Insertion sort",
+      "Heap sort",
+      "Selection sort"
+    ],
+    "answer": 1,
+    "explanation": "Insertion sort preserves equal-key order when shifting only greater keys."
+  },
+  {
+    "id": 121,
+    "q": "Which tree maintains balance factors of -1, 0 or 1?",
+    "options": [
+      "AVL tree",
+      "Ordinary BST",
+      "Trie",
+      "Binary heap"
+    ],
+    "answer": 0,
+    "explanation": "AVL rotations maintain subtree height differences of at most one."
+  },
+  {
+    "id": 122,
+    "q": "Which algorithm uses a partition around a pivot?",
+    "options": [
+      "Merge sort",
+      "Counting sort",
+      "Radix sort",
+      "Quicksort"
+    ],
+    "answer": 3,
+    "explanation": "Partitioning separates elements around a chosen pivot."
+  },
+  {
+    "id": 123,
+    "q": "Which technique stores results of overlapping subproblems?",
+    "options": [
+      "Linear probing",
+      "Packet switching",
+      "Memoization",
+      "Random sampling"
+    ],
+    "answer": 2,
+    "explanation": "Memoization caches computed subproblem results."
+  },
+  {
+    "id": 124,
+    "q": "Which graph representation uses O(V²) space?",
+    "options": [
+      "Sparse incidence list",
+      "Adjacency matrix",
+      "Adjacency list",
+      "Edge list"
+    ],
+    "answer": 1,
+    "explanation": "A matrix allocates one entry per ordered vertex pair."
+  },
+  {
+    "id": 125,
+    "q": "Which graphics algorithm clips lines using region outcodes?",
+    "options": [
+      "Cohen-Sutherland",
+      "Bresenham",
+      "Flood fill",
+      "Phong shading"
+    ],
+    "answer": 0,
+    "explanation": "Outcodes support trivial acceptance and rejection."
+  },
+  {
+    "id": 126,
+    "q": "Which transformation preserves distances and angles?",
+    "options": [
+      "Nonuniform scaling",
+      "Shearing",
+      "Perspective projection",
+      "Rotation"
+    ],
+    "answer": 3,
+    "explanation": "A rotation is a rigid transformation."
+  },
+  {
+    "id": 127,
+    "q": "Which graphics technique determines visible surfaces using depth values?",
+    "options": [
+      "Texture wrapping",
+      "Line clipping",
+      "Z-buffering",
+      "Flood fill"
+    ],
+    "answer": 2,
+    "explanation": "The depth buffer retains the nearest visible fragment."
+  },
+  {
+    "id": 128,
+    "q": "Which image operation typically reduces high-frequency noise?",
+    "options": [
+      "Threshold inversion",
+      "Low-pass filtering",
+      "High-pass filtering",
+      "Edge sharpening"
+    ],
+    "answer": 1,
+    "explanation": "Low-pass filters attenuate rapid intensity changes."
+  },
+  {
+    "id": 129,
+    "q": "Which image representation stores a histogram of intensity frequencies?",
+    "options": [
+      "Intensity histogram",
+      "Depth buffer",
+      "Vector path",
+      "Run queue"
+    ],
+    "answer": 0,
+    "explanation": "A histogram counts pixels at each intensity."
+  },
+  {
+    "id": 130,
+    "q": "Which compression technique is lossless?",
+    "options": [
+      "Standard lossy JPEG",
+      "Lossy MP3",
+      "Quantization alone",
+      "Huffman coding"
+    ],
+    "answer": 3,
+    "explanation": "Huffman codes preserve symbols exactly."
+  },
+  {
+    "id": 131,
+    "q": "Which distributed systems property means replicas eventually converge without new updates?",
+    "options": [
+      "Mutual exclusion",
+      "Hard real-time scheduling",
+      "Eventual consistency",
+      "Strict isolation"
+    ],
+    "answer": 2,
+    "explanation": "Replicas converge once updates cease and propagation completes."
+  },
+  {
+    "id": 132,
+    "q": "Which distributed clock captures causal ordering through logical counters?",
+    "options": [
+      "CPU cycle counter",
+      "Lamport clock",
+      "Quartz oscillator alone",
+      "Wall clock only"
+    ],
+    "answer": 1,
+    "explanation": "If one event happens before another, its Lamport timestamp is smaller."
+  },
+  {
+    "id": 133,
+    "q": "Which protocol coordinates atomic commit across distributed participants?",
+    "options": [
+      "Two-phase commit",
+      "TCP slow start",
+      "ARP",
+      "Round robin"
+    ],
+    "answer": 0,
+    "explanation": "Participants prepare before a coordinator issues commit or abort."
+  },
+  {
+    "id": 134,
+    "q": "Which parallel computing law bounds speedup due to serial work?",
+    "options": [
+      "Ohm's law",
+      "Little's law",
+      "Moore's law",
+      "Amdahl's law"
+    ],
+    "answer": 3,
+    "explanation": "The serial fraction limits maximum speedup."
+  },
+  {
+    "id": 135,
+    "q": "Which embedded component resets a system when software stops servicing it?",
+    "options": [
+      "Multiplexer",
+      "Voltage divider",
+      "Watchdog timer",
+      "DAC"
+    ],
+    "answer": 2,
+    "explanation": "A watchdog expires if not periodically refreshed."
+  },
+  {
+    "id": 136,
+    "q": "Which interface commonly uses SDA and SCL lines?",
+    "options": [
+      "RS-232",
+      "I2C",
+      "UART",
+      "SPI"
+    ],
+    "answer": 1,
+    "explanation": "I2C uses serial data and serial clock lines."
+  },
+  {
+    "id": 137,
+    "q": "Which system must meet deadlines to avoid unacceptable failure?",
+    "options": [
+      "Hard real-time system",
+      "Batch system",
+      "Best-effort system",
+      "Offline archive"
+    ],
+    "answer": 0,
+    "explanation": "Hard real-time correctness includes meeting deadlines."
+  },
+  {
+    "id": 138,
+    "q": "Which GIS data model represents features as points, lines and polygons?",
+    "options": [
+      "Raster",
+      "Audio stream",
+      "Relational tuple only",
+      "Vector"
+    ],
+    "answer": 3,
+    "explanation": "Vector geometry encodes discrete spatial features."
+  },
+  {
+    "id": 139,
+    "q": "Which GIS operation combines spatial layers based on overlapping geometry?",
+    "options": [
+      "Hashing",
+      "Tokenization",
+      "Overlay",
+      "Sorting"
+    ],
+    "answer": 2,
+    "explanation": "Overlay computes spatial relationships between layers."
+  },
+  {
+    "id": 140,
+    "q": "Which remote sensing sensor emits its own energy?",
+    "options": [
+      "Film camera",
+      "Active sensor",
+      "Passive optical camera",
+      "Passive radiometer"
+    ],
+    "answer": 1,
+    "explanation": "Active sensors transmit energy and measure its return."
+  },
+  {
+    "id": 141,
+    "q": "Which satellite navigation measurement estimates distance using signal travel time?",
+    "options": [
+      "Pseudorange",
+      "Azimuth alone",
+      "Pixel intensity",
+      "Magnetic flux"
+    ],
+    "answer": 0,
+    "explanation": "Travel time multiplied by light speed gives a range estimate with clock errors."
+  },
+  {
+    "id": 142,
+    "q": "Which e-commerce security protocol protects HTTP traffic in transit?",
+    "options": [
+      "FTP",
+      "ARP",
+      "Telnet",
+      "TLS"
+    ],
+    "answer": 3,
+    "explanation": "TLS provides encrypted authenticated transport."
+  }
+]

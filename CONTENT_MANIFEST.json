@@ -1,0 +1,65 @@
+{
+  "base": "898293971fbc9ecf8521b17e961b3ab817e0b598",
+  "resources": [
+    {
+      "path": "bagmati-computer-engineer.html",
+      "sha": "489b87d216abbf4699f1dc020a599c8197881269",
+      "basicCheck": true
+    },
+    {
+      "path": "bagmati-computer-engineer-revision.pdf",
+      "sha": "476cb0806d8346523fa466a211eb04312670d67b",
+      "basicCheck": true
+    },
+    {
+      "path": "bagmati-technical-model-1.html",
+      "sha": "20daaf2e810183f24a4452ee63c8849d7afae2de",
+      "basicCheck": true
+    },
+    {
+      "path": "bagmati-technical-model-2.html",
+      "sha": "d579902979bc676b1f74d7d00e824f0eeb1c8a4c",
+      "basicCheck": true
+    },
+    {
+      "path": "bagmati-technical-model-3.html",
+      "sha": "423d9eb6528bb8304570ee16480cc5115a43a1d1",
+      "basicCheck": true
+    },
+    {
+      "path": "bagmati-model-collection.html",
+      "sha": "b176ac007cd77c60d3734e4b18b38666def865cd",
+      "basicCheck": true
+    },
+    {
+      "path": "nea-computer-engineer-level7-workbook.pdf",
+      "sha": "b9997ab13bd7c164b57cc58d85ba947b9724df85",
+      "basicCheck": true
+    },
+    {
+      "path": "nea-mcq-bank.html",
+      "sha": "8711f2cc25d43e4487a451fb944105de3b9a64c0",
+      "basicCheck": true
+    },
+    {
+      "path": "nrb-it-preparation-workbook.pdf",
+      "sha": "9b37e9a4a61cb514176fcf2d75792e4afe6d71a1",
+      "basicCheck": true
+    },
+    {
+      "path": "nrb-it-three-paper-model-examination.pdf",
+      "sha": "77c4f8c199e87f363180d423dc70fce04bbc2378",
+      "basicCheck": true
+    },
+    {
+      "path": "ntc-computer-engineer.html",
+      "sha": "297cf0ed686b04823460b7f199844b55d6a91560",
+      "basicCheck": true
+    },
+    {
+      "path": "gandaki-civil-sub-engineer-workbook.pdf",
+      "sha": "694a4a53a85c96b41f958e40c6135bbceaf2a030",
+      "basicCheck": true
+    }
+  ]
+}

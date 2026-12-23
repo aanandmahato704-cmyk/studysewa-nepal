@@ -1,0 +1,2 @@
+# Checkpoint
+Official indexed excerpts recovered from pages 2, 4 and 10. Partial syllabus mapped; full document, remaining units, current laws and PYQs require verification. Study tracker exists. Do not merge before tests.
