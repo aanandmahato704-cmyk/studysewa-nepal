@@ -172,6 +172,14 @@ test('account and payment authorization journey',{skip:!process.env.DATABASE_URL
  assert.equal((await call(sandboxPath,null,s)).status,403);
  assert.doesNotMatch(await (await call('/sandbox-library',null,s)).text(),/Read now/);
  assert.match(await (await call('/gateway-orders',null,s)).text(),/fully refunded/);
+ const refundedReceipt=await call('/sandbox-receipt?id='+refund.id,null,s);
+ assert.equal(refundedReceipt.status,200);
+ const receiptHtml=await refundedReceipt.text();
+ assert.match(receiptHtml,/Fully refunded/);
+ assert.match(receiptHtml,/Refund confirmed:/);
+ assert.match(receiptHtml,/Original price: NPR 99/);
+ assert.equal((await call('/sandbox-receipt?id='+refund.id,null,o)).status,404);
+
  const refundAnalytics=await call('/admin/gateway-summary',null,a);
  assert.equal(refundAnalytics.status,200);
  const refundHtml=await refundAnalytics.text();
