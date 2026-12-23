@@ -268,7 +268,7 @@ async function account(req,res,u){
  if(!rows.length||rows.length!==count){await c.query('ROLLBACK');return html(res,409,'Empty or unavailable cart','');}
  const total=rows.reduce((a,m)=>a+m.price_npr,0);
  if(String(total)!==f.get('expected_total')){await c.query('ROLLBACK');return html(res,409,'Price changed; review Study Bag','<a href="/account/manual-qr">Study Bag</a>');}
- const o=(await c.query('INSERT INTO manual_qr_test_orders(account_id,amount_npr,reference,expires_at) VALUES($1,$2,$3,now()+$4::int*interval \'1 minute\') ON CONFLICT(reference) DO NOTHING RETURNING id',[user.id,total,ref,settings?.expiry_minutes||30])).rows[0];
+ const o=(await c.query('INSERT INTO manual_qr_test_orders(account_id,amount_npr,reference,expires_at,evidence_required) VALUES($1,$2,$3,now()+$4::int*interval \'1 minute\',$5) ON CONFLICT(reference) DO NOTHING RETURNING id',[user.id,total,ref,settings?.expiry_minutes||30,settings?.evidence_required??false])).rows[0];
  if(!o){await c.query('ROLLBACK');return html(res,409,'Duplicate test reference','');}
  for(const m of rows)await c.query('INSERT INTO manual_qr_test_items(order_id,material_id,title,price_npr) VALUES($1,$2,$3,$4)',[o.id,m.id,m.title,m.price_npr]);
  await c.query('DELETE FROM manual_test_cart WHERE account_id=$1',[user.id]);await c.query('COMMIT');return html(res,201,'Test order submitted','<a href="/account/manual-qr/orders">My test orders</a>');
@@ -325,7 +325,7 @@ async function account(req,res,u){
  }
  if(req.method==='POST'&&route==='/admin/manual-qr'){
  const decision=f.get('decision');if(!['approved','rejected'].includes(decision))return html(res,400,'Invalid decision','');
- const r=await p.query("WITH changed AS (UPDATE manual_qr_test_orders SET status=$1,reviewed_by=$2,reviewed_at=now() WHERE id::text=$3 AND status='pending' AND ($1='rejected' OR expires_at IS NULL OR expires_at>now()) AND ($1='rejected' OR NOT COALESCE((SELECT evidence_required FROM manual_qr_test_settings WHERE id=1),false) OR EXISTS(SELECT 1 FROM manual_qr_test_evidence e WHERE e.order_id=manual_qr_test_orders.id)) RETURNING id) INSERT INTO owner_activity_log(actor_id,action,target) SELECT $2,'manual-test-'||$1,id::text FROM changed RETURNING id",[decision,user.id,f.get('id')]);
+ const r=await p.query("WITH changed AS (UPDATE manual_qr_test_orders SET status=$1,reviewed_by=$2,reviewed_at=now() WHERE id::text=$3 AND status='pending' AND ($1='rejected' OR expires_at IS NULL OR expires_at>now()) AND ($1='rejected' OR NOT COALESCE(manual_qr_test_orders.evidence_required,(SELECT evidence_required FROM manual_qr_test_settings WHERE id=1),false) OR EXISTS(SELECT 1 FROM manual_qr_test_evidence e WHERE e.order_id=manual_qr_test_orders.id)) RETURNING id) INSERT INTO owner_activity_log(actor_id,action,target) SELECT $2,'manual-test-'||$1,id::text FROM changed RETURNING id",[decision,user.id,f.get('id')]);
  return html(res,r.rowCount?200:409,r.rowCount?'Test review saved':'Already reviewed or missing','<a href="/account/admin/manual-qr">Review orders</a>');
  }
  if(req.method==='GET'&&route==='/manual-qr'){
