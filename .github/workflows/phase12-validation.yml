@@ -36,7 +36,7 @@ jobs:
               assert.match(await page.locator('#subjects').innerText(),/Computer Graphics/);
               await page.locator('#search').fill('');
               await page.locator('#programme').selectOption('be-civil');
-              assert.match(await page.locator('#status').innerText(),/not yet verified/);
+              assert.equal(await page.locator('#subjects article').count(),7);
               await page.locator('#university').selectOption('tu');
               assert.equal(await page.locator('#programme').isDisabled(),true);
               await page.locator('#search-scope').selectOption('all');
@@ -47,14 +47,14 @@ jobs:
               await page.locator('#search').fill('nonexistent-subject-123');
               assert.equal(await page.locator('#subjects article').count(),0);
               await page.locator('#search').fill('');
-              assert.equal(await page.locator('#subjects article').count(),50);
+              assert.equal(await page.locator('#subjects article').count(),101);
               await page.locator('#search-scope').selectOption('semester');
               assert.match(await page.locator('#status').innerText(),/not yet verified/);
               console.log('Global catalog search and scope switching passed');
               assert.equal(await page.locator('.programme-card').count(),2);
               await page.locator('.programme-card').filter({hasText:'BE Civil Engineering'}).click();
               assert.equal(await page.locator('#programme').inputValue(),'be-civil');
-              assert.match(await page.locator('#status').innerText(),/not yet verified/);
+              assert.equal(await page.locator('#subjects article').count(),7);
               await page.locator('.programme-card').filter({hasText:'BE Computer Engineering'}).click();
               assert.equal(await page.locator('#semester').inputValue(),'3');
               assert.equal(await page.locator('#subjects article').count(),7);
