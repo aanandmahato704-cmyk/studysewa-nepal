@@ -513,15 +513,186 @@
             },
             {
               "number": 3,
-              "subjects": []
+              "subjects": [
+                {
+                  "name": "Mathematics III",
+                  "credits": 3,
+                  "id": "pu-be-civil-3-1",
+                  "batch": "2021 (2078)",
+                  "source": "https://abhashacharya.com.np/wp-content/uploads/2023/06/Civil-Third-semester-Revised-Syllabus-effective-fr_230424_185153.pdf",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Strength of Materials",
+                  "credits": 3,
+                  "id": "pu-be-civil-3-2",
+                  "batch": "2021 (2078)",
+                  "source": "https://abhashacharya.com.np/wp-content/uploads/2023/06/Civil-Third-semester-Revised-Syllabus-effective-fr_230424_185153.pdf",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Fluid Mechanics",
+                  "credits": 3,
+                  "id": "pu-be-civil-3-3",
+                  "batch": "2021 (2078)",
+                  "source": "https://abhashacharya.com.np/wp-content/uploads/2023/06/Civil-Third-semester-Revised-Syllabus-effective-fr_230424_185153.pdf",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Survey I",
+                  "credits": 3,
+                  "id": "pu-be-civil-3-4",
+                  "batch": "2021 (2078)",
+                  "source": "https://abhashacharya.com.np/wp-content/uploads/2023/06/Civil-Third-semester-Revised-Syllabus-effective-fr_230424_185153.pdf",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Engineering Geology",
+                  "credits": 3,
+                  "id": "pu-be-civil-3-5",
+                  "batch": "2021 (2078)",
+                  "source": "https://abhashacharya.com.np/wp-content/uploads/2023/06/Civil-Third-semester-Revised-Syllabus-effective-fr_230424_185153.pdf",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Basic Electronics Engineering",
+                  "credits": 2,
+                  "id": "pu-be-civil-3-6",
+                  "batch": "2021 (2078)",
+                  "source": "https://abhashacharya.com.np/wp-content/uploads/2023/06/Civil-Third-semester-Revised-Syllabus-effective-fr_230424_185153.pdf",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Computer Programming",
+                  "credits": 3,
+                  "id": "pu-be-civil-3-7",
+                  "batch": "2021 (2078)",
+                  "source": "https://abhashacharya.com.np/wp-content/uploads/2023/06/Civil-Third-semester-Revised-Syllabus-effective-fr_230424_185153.pdf",
+                  "availability": "curriculum-only"
+                }
+              ]
             },
             {
               "number": 4,
-              "subjects": []
+              "subjects": [
+                {
+                  "name": "Probability & Statistics",
+                  "credits": 3,
+                  "id": "pu-be-civil-4-1",
+                  "batch": "2021 (2078)",
+                  "source": "https://www.hillside.edu.np/public/storage/programs/K416UAw4ygydHhzNaTvM3pyu0DHYBVJgc4WREIfD.pdf",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Survey II",
+                  "credits": 3,
+                  "id": "pu-be-civil-4-2",
+                  "batch": "2021 (2078)",
+                  "source": "https://www.hillside.edu.np/public/storage/programs/K416UAw4ygydHhzNaTvM3pyu0DHYBVJgc4WREIfD.pdf",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Hydraulics",
+                  "credits": 3,
+                  "id": "pu-be-civil-4-3",
+                  "batch": "2021 (2078)",
+                  "source": "https://www.hillside.edu.np/public/storage/programs/K416UAw4ygydHhzNaTvM3pyu0DHYBVJgc4WREIfD.pdf",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Theory of Structure I",
+                  "credits": 3,
+                  "id": "pu-be-civil-4-4",
+                  "batch": "2021 (2078)",
+                  "source": "https://www.hillside.edu.np/public/storage/programs/K416UAw4ygydHhzNaTvM3pyu0DHYBVJgc4WREIfD.pdf",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Concrete Technology and Masonry Structures",
+                  "credits": 3,
+                  "id": "pu-be-civil-4-5",
+                  "batch": "2021 (2078)",
+                  "source": "https://www.hillside.edu.np/public/storage/programs/K416UAw4ygydHhzNaTvM3pyu0DHYBVJgc4WREIfD.pdf",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Civil Engineering Drawing",
+                  "credits": 2,
+                  "id": "pu-be-civil-4-6",
+                  "batch": "2021 (2078)",
+                  "source": "https://www.hillside.edu.np/public/storage/programs/K416UAw4ygydHhzNaTvM3pyu0DHYBVJgc4WREIfD.pdf",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "English for Technical Communication",
+                  "credits": 3,
+                  "id": "pu-be-civil-4-7",
+                  "batch": "2021 (2078)",
+                  "source": "https://www.hillside.edu.np/public/storage/programs/K416UAw4ygydHhzNaTvM3pyu0DHYBVJgc4WREIfD.pdf",
+                  "availability": "curriculum-only"
+                }
+              ]
             },
             {
               "number": 5,
-              "subjects": []
+              "subjects": [
+                {
+                  "name": "Soil Mechanics",
+                  "credits": 3,
+                  "id": "pu-be-civil-5-1",
+                  "batch": "2021 (2078)",
+                  "source": "https://www.studocu.com/row/document/purbanchal-vishwavidyalaya/civil-engineering/bachelor-in-civil-engineering-syllabus-2021-purbanchal-univ/179754407",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Survey Camp",
+                  "credits": 2,
+                  "id": "pu-be-civil-5-2",
+                  "batch": "2021 (2078)",
+                  "source": "https://www.studocu.com/row/document/purbanchal-vishwavidyalaya/civil-engineering/bachelor-in-civil-engineering-syllabus-2021-purbanchal-univ/179754407",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Theory of Structure II",
+                  "credits": 3,
+                  "id": "pu-be-civil-5-3",
+                  "batch": "2021 (2078)",
+                  "source": "https://www.studocu.com/row/document/purbanchal-vishwavidyalaya/civil-engineering/bachelor-in-civil-engineering-syllabus-2021-purbanchal-univ/179754407",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Water Supply Engineering",
+                  "credits": 3,
+                  "id": "pu-be-civil-5-4",
+                  "batch": "2021 (2078)",
+                  "source": "https://www.studocu.com/row/document/purbanchal-vishwavidyalaya/civil-engineering/bachelor-in-civil-engineering-syllabus-2021-purbanchal-univ/179754407",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Transportation Engineering I",
+                  "credits": 3,
+                  "id": "pu-be-civil-5-5",
+                  "batch": "2021 (2078)",
+                  "source": "https://www.studocu.com/row/document/purbanchal-vishwavidyalaya/civil-engineering/bachelor-in-civil-engineering-syllabus-2021-purbanchal-univ/179754407",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Engineering Hydrology",
+                  "credits": 3,
+                  "id": "pu-be-civil-5-6",
+                  "batch": "2021 (2078)",
+                  "source": "https://www.studocu.com/row/document/purbanchal-vishwavidyalaya/civil-engineering/bachelor-in-civil-engineering-syllabus-2021-purbanchal-univ/179754407",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Design of Steel and Timber Structure",
+                  "credits": 3,
+                  "id": "pu-be-civil-5-7",
+                  "batch": "2021 (2078)",
+                  "source": "https://www.studocu.com/row/document/purbanchal-vishwavidyalaya/civil-engineering/bachelor-in-civil-engineering-syllabus-2021-purbanchal-univ/179754407",
+                  "availability": "curriculum-only"
+                }
+              ]
             },
             {
               "number": 6,
@@ -529,7 +700,70 @@
             },
             {
               "number": 7,
-              "subjects": []
+              "subjects": [
+                {
+                  "name": "Design of Reinforced Concrete Structure",
+                  "credits": 3,
+                  "id": "pu-be-civil-7-1",
+                  "batch": "2021 (2078)",
+                  "source": "https://whitehousecmt.edu.np/wp-content/uploads/2025/11/B.E-cIVIL-7TH-SEM.pdf",
+                  "availability": "curriculum-only",
+                  "code": "BCI7029"
+                },
+                {
+                  "name": "Hydropower Engineering",
+                  "credits": 3,
+                  "id": "pu-be-civil-7-2",
+                  "batch": "2021 (2078)",
+                  "source": "https://whitehousecmt.edu.np/wp-content/uploads/2025/11/B.E-cIVIL-7TH-SEM.pdf",
+                  "availability": "curriculum-only",
+                  "code": "BCI7030"
+                },
+                {
+                  "name": "Estimation and Valuation",
+                  "credits": 3,
+                  "id": "pu-be-civil-7-3",
+                  "batch": "2021 (2078)",
+                  "source": "https://whitehousecmt.edu.np/wp-content/uploads/2025/11/B.E-cIVIL-7TH-SEM.pdf",
+                  "availability": "curriculum-only",
+                  "code": "BCI7031"
+                },
+                {
+                  "name": "Civil Engineering Project I",
+                  "credits": 1,
+                  "id": "pu-be-civil-7-4",
+                  "batch": "2021 (2078)",
+                  "source": "https://whitehousecmt.edu.np/wp-content/uploads/2025/11/B.E-cIVIL-7TH-SEM.pdf",
+                  "availability": "curriculum-only",
+                  "code": "BCI7032"
+                },
+                {
+                  "name": "Safety Engineering",
+                  "credits": 2,
+                  "id": "pu-be-civil-7-5",
+                  "batch": "2021 (2078)",
+                  "source": "https://whitehousecmt.edu.np/wp-content/uploads/2025/11/B.E-cIVIL-7TH-SEM.pdf",
+                  "availability": "curriculum-only",
+                  "code": "BCI7033"
+                },
+                {
+                  "name": "Construction Project Management",
+                  "credits": 3,
+                  "id": "pu-be-civil-7-6",
+                  "batch": "2021 (2078)",
+                  "source": "https://whitehousecmt.edu.np/wp-content/uploads/2025/11/B.E-cIVIL-7TH-SEM.pdf",
+                  "availability": "curriculum-only",
+                  "code": "BCI7034"
+                },
+                {
+                  "name": "Elective I",
+                  "credits": 3,
+                  "id": "pu-be-civil-7-7",
+                  "batch": "2021 (2078)",
+                  "source": "https://whitehousecmt.edu.np/wp-content/uploads/2025/11/B.E-cIVIL-7TH-SEM.pdf",
+                  "availability": "curriculum-only"
+                }
+              ]
             },
             {
               "number": 8,
