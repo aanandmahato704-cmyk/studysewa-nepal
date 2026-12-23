@@ -10,6 +10,7 @@ const sharp=require('sharp');
  const image=await sharp({create:{width:32,height:32,channels:3,background:'#fff'}}).png().toBuffer();
  const pages={};
  await pool.query("INSERT INTO premium_materials(id,title,body,price_npr,published) VALUES ('browser-a','Browser A','Synthetic',10,true),('browser-b','Browser B','Synthetic',20,true) ON CONFLICT DO NOTHING");
+ await pool.query("INSERT INTO material_documents(material_id,filename,pdf_data) SELECT id,'fixture.pdf',$1 FROM premium_materials WHERE id IN ('browser-a','browser-b') ON CONFLICT DO NOTHING",[Buffer.from('%PDF-1.4\n%%EOF\n')]);
  await pool.query("INSERT INTO manual_qr_test_settings(id,recipient,instructions,expiry_minutes,evidence_required) VALUES(1,'Fictional','Test only',30,true) ON CONFLICT(id) DO UPDATE SET evidence_required=true");
  for(const role of ['admin','student','staff']){
  const email=role+'-browser@example.invalid',password='BrowserTestOnly123!';
@@ -65,6 +66,12 @@ const sharp=require('sharp');
  await student.goto(base+'manual-qr/orders');
  await student.getByRole('link',{name:'Test receipt'}).first().click();
  assert.match(await student.locator('body').innerText(),/Test total NPR 30/);
+ for(const material of ['browser-a','browser-b']){
+ const pdf=await student.request.get(base+'manual-qr/document?id='+material);
+ assert.equal(pdf.status(),200);
+ assert.equal(pdf.headers()['content-type'],'application/pdf');
+ assert.equal((await staff.request.get(base+'manual-qr/document?id='+material)).status(),403);
+ }
  assert.equal((await staff.request.get(base+'manual-qr/receipt?id='+id)).status(),404);
 
  }finally{await browser.close();await pool.end();}
