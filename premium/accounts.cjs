@@ -30,6 +30,20 @@ async function account(req,res,u){
  await p.query("WITH changed AS (INSERT INTO manual_qr_test_image(id,image_data) VALUES(1,$1) ON CONFLICT(id) DO UPDATE SET image_data=excluded.image_data,updated_at=now() RETURNING id) INSERT INTO owner_activity_log(actor_id,action,target) SELECT $2,'test-qr-image-replaced',id::text FROM changed",[bytes,user.id]);
  return html(res,201,'Private test QR image saved','<a href="/account/admin/qr-image">Preview</a>');
  }
+ if(route==='/manual-qr/evidence'&&['GET','POST'].includes(req.method)){
+ if(!user)return html(res,401,'Login required','');
+ const id=u.searchParams.get('id');
+ if(req.method==='GET'){
+ const r=(await p.query('SELECT e.image_data FROM manual_qr_test_evidence e JOIN manual_qr_test_orders o ON o.id=e.order_id WHERE o.id::text=$1 AND (o.account_id=$2 OR $3)',[id,user.id,user.role==='admin'])).rows[0];
+ if(!r)return html(res,404,'Evidence unavailable','');
+ res.writeHead(200,{'Content-Type':'image/png','Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; sandbox"});return res.end(r.image_data);
+ }
+ if(limited('evidence:'+user.id))return html(res,429,'Try later','');
+ if(!(await p.query("SELECT 1 FROM manual_qr_test_orders WHERE id::text=$1 AND account_id=$2 AND status='pending' AND (expires_at IS NULL OR expires_at>now())",[id,user.id])).rowCount)return html(res,404,'Pending order unavailable','');
+ const chunks=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>2097152)return html(res,413,'Image too large','');chunks.push(chunk);}
+ let bytes;try{bytes=await require('./payment-image.cjs').sanitize(Buffer.concat(chunks),req.headers['content-type']);}catch{return html(res,400,'Invalid image','');}
+ const c=await p.connect();try{await c.query('BEGIN');const o=(await c.query("SELECT id FROM manual_qr_test_orders WHERE id::text=$1 AND account_id=$2 AND status='pending' AND (expires_at IS NULL OR expires_at>now()) FOR UPDATE",[id,user.id])).rows[0];if(!o){await c.query('ROLLBACK');return html(res,409,'Order unavailable','');}await c.query('INSERT INTO manual_qr_test_evidence(order_id,image_data) VALUES($1,$2) ON CONFLICT(order_id) DO UPDATE SET image_data=excluded.image_data,created_at=now()',[o.id,bytes]);await c.query('COMMIT');return html(res,201,'Private test evidence saved','');}catch(e){await c.query('ROLLBACK');throw e;}finally{c.release();}
+ }
  let f;
  if(req.method==='POST'&&route==='/staff/document'){
  if(!user)return html(res,401,'Login required','');
