@@ -59,7 +59,7 @@ const sharp=require('sharp');
  await student.locator('#evidencefile').setInputFiles({name:'fictional.png',mimeType:'image/png',buffer:image});
  await student.locator('#evidencesend').click();
  await student.waitForFunction(()=>document.querySelector('#evidencestatus').textContent==='Saved');
- assert.equal((await staff.request.get(base+'manual-qr/evidence?id='+id)).status(),403);
+ assert.equal((await staff.request.get(base+'manual-qr/evidence?id='+id)).status(),404);
  assert.equal((await admin.request.get(base+'manual-qr/evidence?id='+id)).status(),200);
  await admin.goto(base+'admin/manual-qr');
  await admin.locator('article').filter({hasText:'TEST-BROWSER123'}).getByRole('button',{name:'Approve simulation'}).click();
