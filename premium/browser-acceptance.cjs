@@ -16,7 +16,7 @@ const sharp=require('sharp');
  const email=role+'-browser@example.invalid',password='BrowserTestOnly123!';
  await pool.query('INSERT INTO accounts(email,password_hash,role) VALUES($1,$2,$3)',[email,await db.hashPassword(password),role==='staff'?'student':role]);
  if(role==='staff')await pool.query('INSERT INTO staff_slots(slot,account_id) SELECT 5,id FROM accounts WHERE email=$1 ON CONFLICT(slot) DO UPDATE SET account_id=excluded.account_id',[email]);
- const context=await browser.newContext();
+ const context=await browser.newContext(role==='student'?{viewport:{width:390,height:844},isMobile:true,hasTouch:true}: {viewport:{width:1280,height:800}});
  const page=await context.newPage();
  await page.goto('http://localhost:3000/account/login');
  await page.locator('[name=email]').fill(email);
@@ -48,6 +48,7 @@ const sharp=require('sharp');
  await student.locator('form').filter({has:student.locator('input[name=material][value="'+id+'"]')}).getByRole('button',{name:'Add to Study Bag'}).click();
  }
  await student.goto(base+'manual-qr');
+ assert.ok(await student.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'Mobile checkout must not overflow horizontally');
  await student.locator('[name=reference]').fill('TEST-BROWSER123');
  await student.getByRole('button',{name:'Submit test order'}).click();
  await student.goto(base+'manual-qr/orders');
