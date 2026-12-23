@@ -32,3 +32,12 @@ jobs:
       - run: node --check server.cjs && node --check accounts.cjs && node --check bootstrap-admin.cjs
       - run: npm test
       - run: npm audit --omit=dev --audit-level=high
+      - name: Chromium acceptance in isolated database
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+          NODE_ENV=test BROWSER_TEST=1 PORT=3000 node server.cjs > /tmp/premium-browser.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" || true' EXIT
+          for i in $(seq 1 30); do curl -fsS http://localhost:3000/account/login >/dev/null && break; sleep 1; done
+          node browser-acceptance.cjs
