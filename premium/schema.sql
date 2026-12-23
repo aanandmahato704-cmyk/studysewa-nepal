@@ -179,4 +179,5 @@ CREATE TABLE IF NOT EXISTS commercial_entitlements (
  transaction_id uuid NOT NULL, material_id text NOT NULL, granted_at timestamptz NOT NULL DEFAULT now(), revoked_at timestamptz,
  PRIMARY KEY(transaction_id,material_id), FOREIGN KEY(transaction_id,material_id) REFERENCES commercial_transaction_items(transaction_id,material_id)
 );
+ALTER TABLE manual_qr_test_orders ADD COLUMN IF NOT EXISTS evidence_required boolean;
 COMMIT;
