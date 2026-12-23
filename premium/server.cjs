@@ -111,7 +111,7 @@ await client.query('COMMIT');p={id:pkg.kind,name:pkg.title,priceNpr:discounted};
 }else if(material!==null){
 if(!account)return page(res,401,'Login required','<p><a href="/account/login">Login</a></p>');
 id='subject-'+crypto.randomUUID();
-const row=(await (lockClient||pool).query("INSERT INTO sandbox_gateway_orders(transaction_uuid,package_id,amount_npr,account_id,material_id,original_amount_npr,discount_percent,coupon_code) SELECT $1,'subject',greatest(1,ceil(m.price_npr::numeric*(100-greatest(c.discount_percent,$4::int))/100)::int),$2,m.id,m.price_npr,greatest(c.discount_percent,$4::int),$5 FROM premium_materials m JOIN sandbox_material_catalog c ON c.material_id=m.id WHERE m.id=$3 AND m.published AND c.enabled RETURNING amount_npr",[id,account.account_id,material,coupon?.discount_percent||0,coupon?.code||null])).rows[0];
+const row=(await (lockClient||pool).query("INSERT INTO sandbox_gateway_orders(transaction_uuid,package_id,amount_npr,account_id,material_id,original_amount_npr,discount_percent,coupon_code) SELECT $1,'subject',greatest(1,ceil(m.price_npr::numeric*(100-greatest(c.discount_percent,$4::int))/100)::int),$2,m.id,m.price_npr,greatest(c.discount_percent,$4::int),$5 FROM premium_materials m JOIN sandbox_material_catalog c ON c.material_id=m.id JOIN material_documents d ON d.material_id=m.id WHERE m.id=$3 AND m.published AND c.enabled RETURNING amount_npr",[id,account.account_id,material,coupon?.discount_percent||0,coupon?.code||null])).rows[0];
 if(!row)return page(res,404,'Test material unavailable','<p>No payment request issued.</p>');
 p={id:'subject',name:'Sandbox material '+material,priceNpr:row.amount_npr};
 }else{
