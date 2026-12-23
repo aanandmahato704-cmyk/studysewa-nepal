@@ -165,4 +165,18 @@ CREATE TABLE IF NOT EXISTS manual_qr_test_settings (id integer PRIMARY KEY CHECK
 ALTER TABLE manual_qr_test_orders ADD COLUMN IF NOT EXISTS expires_at timestamptz;
 CREATE TABLE IF NOT EXISTS manual_qr_test_image (id integer PRIMARY KEY CHECK(id=1), image_data bytea NOT NULL CHECK(octet_length(image_data)<=2097152), updated_at timestamptz NOT NULL DEFAULT now());
 CREATE TABLE IF NOT EXISTS manual_qr_test_evidence (order_id uuid PRIMARY KEY REFERENCES manual_qr_test_orders(id) ON DELETE CASCADE, image_data bytea NOT NULL CHECK(octet_length(image_data)<=2097152), created_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE IF NOT EXISTS commercial_transactions (
+ id uuid PRIMARY KEY DEFAULT gen_random_uuid(), account_id uuid NOT NULL REFERENCES accounts(id),
+ reference text NOT NULL UNIQUE, amount_npr bigint NOT NULL CHECK(amount_npr>0),
+ status text NOT NULL CHECK(status IN ('settled','refunded')), settled_at timestamptz NOT NULL,
+ refunded_at timestamptz, CHECK((status='refunded')=(refunded_at IS NOT NULL))
+);
+CREATE TABLE IF NOT EXISTS commercial_transaction_items (
+ transaction_id uuid NOT NULL REFERENCES commercial_transactions(id), material_id text NOT NULL REFERENCES premium_materials(id),
+ title text NOT NULL, price_npr bigint NOT NULL CHECK(price_npr>0), PRIMARY KEY(transaction_id,material_id)
+);
+CREATE TABLE IF NOT EXISTS commercial_entitlements (
+ transaction_id uuid NOT NULL, material_id text NOT NULL, granted_at timestamptz NOT NULL DEFAULT now(), revoked_at timestamptz,
+ PRIMARY KEY(transaction_id,material_id), FOREIGN KEY(transaction_id,material_id) REFERENCES commercial_transaction_items(transaction_id,material_id)
+);
 COMMIT;
