@@ -163,4 +163,6 @@ CREATE TABLE IF NOT EXISTS manual_qr_test_items (
 );
 CREATE TABLE IF NOT EXISTS manual_qr_test_settings (id integer PRIMARY KEY CHECK(id=1), recipient text NOT NULL, instructions text NOT NULL, expiry_minutes integer NOT NULL CHECK(expiry_minutes BETWEEN 5 AND 1440), evidence_required boolean NOT NULL, updated_at timestamptz NOT NULL DEFAULT now());
 ALTER TABLE manual_qr_test_orders ADD COLUMN IF NOT EXISTS expires_at timestamptz;
+CREATE TABLE IF NOT EXISTS manual_qr_test_image (id integer PRIMARY KEY CHECK(id=1), image_data bytea NOT NULL CHECK(octet_length(image_data)<=2097152), updated_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE IF NOT EXISTS manual_qr_test_evidence (order_id uuid PRIMARY KEY REFERENCES manual_qr_test_orders(id) ON DELETE CASCADE, image_data bytea NOT NULL CHECK(octet_length(image_data)<=2097152), created_at timestamptz NOT NULL DEFAULT now());
 COMMIT;
