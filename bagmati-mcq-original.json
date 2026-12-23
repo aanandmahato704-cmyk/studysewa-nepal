@@ -1342,5 +1342,365 @@
     ],
     "answer": 1,
     "explanation": "Each comparison halves the remaining search range."
+  },
+  {
+    "id": 113,
+    "q": "Which C++ feature enables runtime polymorphism?",
+    "options": [
+      "Virtual functions",
+      "Macros",
+      "Namespaces",
+      "Templates alone"
+    ],
+    "answer": 0,
+    "explanation": "Virtual dispatch selects the overriding implementation at runtime."
+  },
+  {
+    "id": 114,
+    "q": "Which C++ mechanism releases resources when an object leaves scope?",
+    "options": [
+      "Preprocessing",
+      "Overloading",
+      "Tokenization",
+      "RAII"
+    ],
+    "answer": 3,
+    "explanation": "RAII ties resource lifetime to object lifetime."
+  },
+  {
+    "id": 115,
+    "q": "Which Java keyword prevents a class from being subclassed?",
+    "options": [
+      "volatile",
+      "transient",
+      "final",
+      "static"
+    ],
+    "answer": 2,
+    "explanation": "A final class cannot be extended."
+  },
+  {
+    "id": 116,
+    "q": "Which Python collection is immutable?",
+    "options": [
+      "set",
+      "tuple",
+      "list",
+      "dict"
+    ],
+    "answer": 1,
+    "explanation": "Tuple elements cannot be reassigned."
+  },
+  {
+    "id": 117,
+    "q": "Which C++ smart pointer represents exclusive ownership?",
+    "options": [
+      "unique_ptr",
+      "shared_ptr",
+      "weak_ptr",
+      "Raw reference"
+    ],
+    "answer": 0,
+    "explanation": "unique_ptr transfers rather than copies ownership."
+  },
+  {
+    "id": 118,
+    "q": "Which operation on a stack removes its top element?",
+    "options": [
+      "enqueue",
+      "peek",
+      "insert at rear",
+      "pop"
+    ],
+    "answer": 3,
+    "explanation": "Pop removes the most recently pushed element."
+  },
+  {
+    "id": 119,
+    "q": "Which graph algorithm permits negative edges and detects reachable negative cycles?",
+    "options": [
+      "Prim",
+      "Binary search",
+      "Bellman-Ford",
+      "Dijkstra"
+    ],
+    "answer": 2,
+    "explanation": "Repeated relaxation detects further improvements after V-1 passes."
+  },
+  {
+    "id": 120,
+    "q": "Which sorting algorithm is stable in its standard implementation?",
+    "options": [
+      "In-place quicksort",
+      "Insertion sort",
+      "Heap sort",
+      "Selection sort"
+    ],
+    "answer": 1,
+    "explanation": "Insertion sort preserves equal-key order when shifting only greater keys."
+  },
+  {
+    "id": 121,
+    "q": "Which tree maintains balance factors of -1, 0 or 1?",
+    "options": [
+      "AVL tree",
+      "Ordinary BST",
+      "Trie",
+      "Binary heap"
+    ],
+    "answer": 0,
+    "explanation": "AVL rotations maintain subtree height differences of at most one."
+  },
+  {
+    "id": 122,
+    "q": "Which algorithm uses a partition around a pivot?",
+    "options": [
+      "Merge sort",
+      "Counting sort",
+      "Radix sort",
+      "Quicksort"
+    ],
+    "answer": 3,
+    "explanation": "Partitioning separates elements around a chosen pivot."
+  },
+  {
+    "id": 123,
+    "q": "Which technique stores results of overlapping subproblems?",
+    "options": [
+      "Linear probing",
+      "Packet switching",
+      "Memoization",
+      "Random sampling"
+    ],
+    "answer": 2,
+    "explanation": "Memoization caches computed subproblem results."
+  },
+  {
+    "id": 124,
+    "q": "Which graph representation uses O(V²) space?",
+    "options": [
+      "Sparse incidence list",
+      "Adjacency matrix",
+      "Adjacency list",
+      "Edge list"
+    ],
+    "answer": 1,
+    "explanation": "A matrix allocates one entry per ordered vertex pair."
+  },
+  {
+    "id": 125,
+    "q": "Which graphics algorithm clips lines using region outcodes?",
+    "options": [
+      "Cohen-Sutherland",
+      "Bresenham",
+      "Flood fill",
+      "Phong shading"
+    ],
+    "answer": 0,
+    "explanation": "Outcodes support trivial acceptance and rejection."
+  },
+  {
+    "id": 126,
+    "q": "Which transformation preserves distances and angles?",
+    "options": [
+      "Nonuniform scaling",
+      "Shearing",
+      "Perspective projection",
+      "Rotation"
+    ],
+    "answer": 3,
+    "explanation": "A rotation is a rigid transformation."
+  },
+  {
+    "id": 127,
+    "q": "Which graphics technique determines visible surfaces using depth values?",
+    "options": [
+      "Texture wrapping",
+      "Line clipping",
+      "Z-buffering",
+      "Flood fill"
+    ],
+    "answer": 2,
+    "explanation": "The depth buffer retains the nearest visible fragment."
+  },
+  {
+    "id": 128,
+    "q": "Which image operation typically reduces high-frequency noise?",
+    "options": [
+      "Threshold inversion",
+      "Low-pass filtering",
+      "High-pass filtering",
+      "Edge sharpening"
+    ],
+    "answer": 1,
+    "explanation": "Low-pass filters attenuate rapid intensity changes."
+  },
+  {
+    "id": 129,
+    "q": "Which image representation stores a histogram of intensity frequencies?",
+    "options": [
+      "Intensity histogram",
+      "Depth buffer",
+      "Vector path",
+      "Run queue"
+    ],
+    "answer": 0,
+    "explanation": "A histogram counts pixels at each intensity."
+  },
+  {
+    "id": 130,
+    "q": "Which compression technique is lossless?",
+    "options": [
+      "Standard lossy JPEG",
+      "Lossy MP3",
+      "Quantization alone",
+      "Huffman coding"
+    ],
+    "answer": 3,
+    "explanation": "Huffman codes preserve symbols exactly."
+  },
+  {
+    "id": 131,
+    "q": "Which distributed systems property means replicas eventually converge without new updates?",
+    "options": [
+      "Mutual exclusion",
+      "Hard real-time scheduling",
+      "Eventual consistency",
+      "Strict isolation"
+    ],
+    "answer": 2,
+    "explanation": "Replicas converge once updates cease and propagation completes."
+  },
+  {
+    "id": 132,
+    "q": "Which distributed clock captures causal ordering through logical counters?",
+    "options": [
+      "CPU cycle counter",
+      "Lamport clock",
+      "Quartz oscillator alone",
+      "Wall clock only"
+    ],
+    "answer": 1,
+    "explanation": "If one event happens before another, its Lamport timestamp is smaller."
+  },
+  {
+    "id": 133,
+    "q": "Which protocol coordinates atomic commit across distributed participants?",
+    "options": [
+      "Two-phase commit",
+      "TCP slow start",
+      "ARP",
+      "Round robin"
+    ],
+    "answer": 0,
+    "explanation": "Participants prepare before a coordinator issues commit or abort."
+  },
+  {
+    "id": 134,
+    "q": "Which parallel computing law bounds speedup due to serial work?",
+    "options": [
+      "Ohm's law",
+      "Little's law",
+      "Moore's law",
+      "Amdahl's law"
+    ],
+    "answer": 3,
+    "explanation": "The serial fraction limits maximum speedup."
+  },
+  {
+    "id": 135,
+    "q": "Which embedded component resets a system when software stops servicing it?",
+    "options": [
+      "Multiplexer",
+      "Voltage divider",
+      "Watchdog timer",
+      "DAC"
+    ],
+    "answer": 2,
+    "explanation": "A watchdog expires if not periodically refreshed."
+  },
+  {
+    "id": 136,
+    "q": "Which interface commonly uses SDA and SCL lines?",
+    "options": [
+      "RS-232",
+      "I2C",
+      "UART",
+      "SPI"
+    ],
+    "answer": 1,
+    "explanation": "I2C uses serial data and serial clock lines."
+  },
+  {
+    "id": 137,
+    "q": "Which system must meet deadlines to avoid unacceptable failure?",
+    "options": [
+      "Hard real-time system",
+      "Batch system",
+      "Best-effort system",
+      "Offline archive"
+    ],
+    "answer": 0,
+    "explanation": "Hard real-time correctness includes meeting deadlines."
+  },
+  {
+    "id": 138,
+    "q": "Which GIS data model represents features as points, lines and polygons?",
+    "options": [
+      "Raster",
+      "Audio stream",
+      "Relational tuple only",
+      "Vector"
+    ],
+    "answer": 3,
+    "explanation": "Vector geometry encodes discrete spatial features."
+  },
+  {
+    "id": 139,
+    "q": "Which GIS operation combines spatial layers based on overlapping geometry?",
+    "options": [
+      "Hashing",
+      "Tokenization",
+      "Overlay",
+      "Sorting"
+    ],
+    "answer": 2,
+    "explanation": "Overlay computes spatial relationships between layers."
+  },
+  {
+    "id": 140,
+    "q": "Which remote sensing sensor emits its own energy?",
+    "options": [
+      "Film camera",
+      "Active sensor",
+      "Passive optical camera",
+      "Passive radiometer"
+    ],
+    "answer": 1,
+    "explanation": "Active sensors transmit energy and measure its return."
+  },
+  {
+    "id": 141,
+    "q": "Which satellite navigation measurement estimates distance using signal travel time?",
+    "options": [
+      "Pseudorange",
+      "Azimuth alone",
+      "Pixel intensity",
+      "Magnetic flux"
+    ],
+    "answer": 0,
+    "explanation": "Travel time multiplied by light speed gives a range estimate with clock errors."
+  },
+  {
+    "id": 142,
+    "q": "Which e-commerce security protocol protects HTTP traffic in transit?",
+    "options": [
+      "FTP",
+      "ARP",
+      "Telnet",
+      "TLS"
+    ],
+    "answer": 3,
+    "explanation": "TLS provides encrypted authenticated transport."
   }
 ]
