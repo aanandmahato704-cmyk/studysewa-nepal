@@ -147,7 +147,7 @@ CREATE TABLE IF NOT EXISTS manual_qr_test_orders (
  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
  account_id uuid NOT NULL REFERENCES accounts(id),
  amount_npr bigint NOT NULL CHECK(amount_npr>0),
- reference text UNIQUE NOT NULL CHECK(reference ~ '^TEST-[A-Z0-9]{6,40}),
+ reference text UNIQUE NOT NULL CHECK(reference ~ '^TEST-[A-Z0-9]{6,40}$'),
  status text NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','approved','rejected')),
  created_at timestamptz NOT NULL DEFAULT now(),
  reviewed_at timestamptz,
