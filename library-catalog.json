@@ -696,7 +696,62 @@
             },
             {
               "number": 6,
-              "subjects": []
+              "subjects": [
+                {
+                  "name": "Foundation Engineering",
+                  "credits": 3,
+                  "code": "BCI6024",
+                  "id": "pu-be-civil-6-1",
+                  "batch": "2021 (2078)",
+                  "source": "https://abhashacharya.com.np/wp-content/uploads/2025/08/BE-Civil-6th-Semester-Syllabus.pdf",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Irrigation Engineering",
+                  "credits": 3,
+                  "code": "BCI6025",
+                  "id": "pu-be-civil-6-2",
+                  "batch": "2021 (2078)",
+                  "source": "https://abhashacharya.com.np/wp-content/uploads/2025/08/BE-Civil-6th-Semester-Syllabus.pdf",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Sanitary Engineering",
+                  "credits": 3,
+                  "code": "BCI6026",
+                  "id": "pu-be-civil-6-3",
+                  "batch": "2021 (2078)",
+                  "source": "https://abhashacharya.com.np/wp-content/uploads/2025/08/BE-Civil-6th-Semester-Syllabus.pdf",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Transportation Engineering II",
+                  "credits": 3,
+                  "code": "BCI6027",
+                  "id": "pu-be-civil-6-4",
+                  "batch": "2021 (2078)",
+                  "source": "https://abhashacharya.com.np/wp-content/uploads/2025/08/BE-Civil-6th-Semester-Syllabus.pdf",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Numerical Methods",
+                  "credits": 3,
+                  "code": "BCE6013",
+                  "id": "pu-be-civil-6-5",
+                  "batch": "2021 (2078)",
+                  "source": "https://abhashacharya.com.np/wp-content/uploads/2025/08/BE-Civil-6th-Semester-Syllabus.pdf",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Engineering Economics",
+                  "credits": 3,
+                  "code": "BSH6001",
+                  "id": "pu-be-civil-6-6",
+                  "batch": "2021 (2078)",
+                  "source": "https://abhashacharya.com.np/wp-content/uploads/2025/08/BE-Civil-6th-Semester-Syllabus.pdf",
+                  "availability": "curriculum-only"
+                }
+              ]
             },
             {
               "number": 7,
@@ -767,7 +822,43 @@
             },
             {
               "number": 8,
-              "subjects": []
+              "subjects": [
+                {
+                  "name": "Civil Engineering Project II",
+                  "credits": 3,
+                  "code": "BCI8035",
+                  "id": "pu-be-civil-8-1",
+                  "batch": "2021 (2078)",
+                  "source": "https://www.studocu.com/row/document/purbanchal-vishwavidyalaya/civil-engineering/be-civil-engineering-8th-semester-syllabus-effective-2021/161463298?origin=course-trending-5",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Engineering Professional Practice",
+                  "credits": 2,
+                  "code": "BEG8009",
+                  "id": "pu-be-civil-8-2",
+                  "batch": "2021 (2078)",
+                  "source": "https://www.studocu.com/row/document/purbanchal-vishwavidyalaya/civil-engineering/be-civil-engineering-8th-semester-syllabus-effective-2021/161463298?origin=course-trending-5",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Elective II",
+                  "credits": 3,
+                  "id": "pu-be-civil-8-3",
+                  "batch": "2021 (2078)",
+                  "source": "https://www.studocu.com/row/document/purbanchal-vishwavidyalaya/civil-engineering/be-civil-engineering-8th-semester-syllabus-effective-2021/161463298?origin=course-trending-5",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Internship",
+                  "credits": 3,
+                  "code": "BCI8036",
+                  "id": "pu-be-civil-8-4",
+                  "batch": "2021 (2078)",
+                  "source": "https://www.studocu.com/row/document/purbanchal-vishwavidyalaya/civil-engineering/be-civil-engineering-8th-semester-syllabus-effective-2021/161463298?origin=course-trending-5",
+                  "availability": "curriculum-only"
+                }
+              ]
             }
           ]
         }
