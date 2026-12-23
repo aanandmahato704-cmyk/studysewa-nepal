@@ -294,10 +294,16 @@ async function account(req,res,u){
  if(!r.rowCount)return html(res,403,'Test document unavailable','');
  res.writeHead(200,{'Content-Type':'application/pdf','Content-Disposition':'attachment; filename="test-material.pdf"','Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; sandbox"});return res.end(r.rows[0].pdf_data);
  }
+ if(req.method==='GET'&&route==='/admin/revenue-export'){
+ const rows=(await p.query('SELECT reference,amount_npr,status,settled_at,refunded_at FROM commercial_transactions ORDER BY settled_at DESC LIMIT 10000')).rows;
+ const cell=v=>{let x=v==null?'':v instanceof Date?v.toISOString():String(v);if(/^[=+@\-\t\r\n]/.test(x))x="'"+x;return '"'+x.replace(/"/g,'""')+'"';};
+ const csv=['reference,amount_npr,status,settled_at,refunded_at',...rows.map(r=>[r.reference,r.amount_npr,r.status,r.settled_at,r.refunded_at].map(cell).join(','))].join('\r\n');
+ res.writeHead(200,{'Content-Type':'text/csv; charset=utf-8','Content-Disposition':'attachment; filename="commercial-revenue.csv"','Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'});return res.end(csv);
+ }
  if(req.method==='GET'&&route==='/admin/revenue'){
  const totals=(await p.query("SELECT COALESCE(sum(amount_npr),0) AS gross,COALESCE(sum(amount_npr) FILTER(WHERE status='refunded'),0) AS refunds,COALESCE(sum(amount_npr) FILTER(WHERE status='settled'),0) AS net,count(*) AS orders FROM commercial_transactions")).rows[0];
  const rows=(await p.query('SELECT t.reference,t.amount_npr,t.status,t.settled_at,a.email FROM commercial_transactions t JOIN accounts a ON a.id=t.account_id ORDER BY t.settled_at DESC LIMIT 100')).rows;
- return html(res,200,'Commercial revenue','<p>Commercial collection remains disabled. Test and sandbox payments are excluded.</p><article>Gross NPR '+esc(totals.gross)+' · Refunds NPR '+esc(totals.refunds)+' · Net NPR '+esc(totals.net)+' · Transactions '+esc(totals.orders)+'</article>'+rows.map(r=>'<article>'+esc(r.reference)+' · '+esc(r.email)+' · NPR '+esc(r.amount_npr)+' · '+esc(r.status)+'</article>').join('')+'<a href="/account/admin/commercial-entitlements">Commercial entitlements</a> · <a href="/account/admin">Owner Studio</a>');
+ return html(res,200,'Commercial revenue','<p>Commercial collection remains disabled. Test and sandbox payments are excluded.</p><article>Gross NPR '+esc(totals.gross)+' · Refunds NPR '+esc(totals.refunds)+' · Net NPR '+esc(totals.net)+' · Transactions '+esc(totals.orders)+'</article>'+rows.map(r=>'<article>'+esc(r.reference)+' · '+esc(r.email)+' · NPR '+esc(r.amount_npr)+' · '+esc(r.status)+'</article>').join('')+'<a href="/account/admin/revenue-export">Export commercial CSV (latest 10,000)</a> · <a href="/account/admin/commercial-entitlements">Commercial entitlements</a> · <a href="/account/admin">Owner Studio</a>');
  }
  if(req.method==='GET'&&route==='/admin/commercial-entitlements'){
  const rows=(await p.query('SELECT a.email,i.title,t.reference,t.status,e.revoked_at FROM commercial_entitlements e JOIN commercial_transaction_items i ON i.transaction_id=e.transaction_id AND i.material_id=e.material_id JOIN commercial_transactions t ON t.id=e.transaction_id JOIN accounts a ON a.id=t.account_id ORDER BY e.granted_at DESC LIMIT 100')).rows;
