@@ -137,4 +137,28 @@ CREATE TABLE IF NOT EXISTS sandbox_coupons (
 ALTER TABLE sandbox_gateway_orders ADD COLUMN IF NOT EXISTS coupon_code text REFERENCES sandbox_coupons(code);
 ALTER TABLE sandbox_gateway_orders ADD COLUMN IF NOT EXISTS refund_checked_at timestamptz;
 CREATE INDEX IF NOT EXISTS sandbox_refund_queue_idx ON sandbox_gateway_orders (refund_checked_at ASC NULLS FIRST, verified_at) WHERE status='verified' AND full_refunded_at IS NULL;
+CREATE TABLE IF NOT EXISTS manual_test_cart (
+ account_id uuid NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ material_id text NOT NULL REFERENCES premium_materials(id) ON DELETE CASCADE,
+ created_at timestamptz NOT NULL DEFAULT now(),
+ PRIMARY KEY(account_id,material_id)
+);
+CREATE TABLE IF NOT EXISTS manual_qr_test_orders (
+ id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+ account_id uuid NOT NULL REFERENCES accounts(id),
+ amount_npr bigint NOT NULL CHECK(amount_npr>0),
+ reference text UNIQUE NOT NULL CHECK(reference ~ '^TEST-[A-Z0-9]{6,40}),
+ status text NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','approved','rejected')),
+ created_at timestamptz NOT NULL DEFAULT now(),
+ reviewed_at timestamptz,
+ reviewed_by uuid REFERENCES accounts(id),
+ CHECK ((status='pending' AND reviewed_at IS NULL AND reviewed_by IS NULL) OR (status<>'pending' AND reviewed_at IS NOT NULL AND reviewed_by IS NOT NULL))
+);
+CREATE TABLE IF NOT EXISTS manual_qr_test_items (
+ order_id uuid NOT NULL REFERENCES manual_qr_test_orders(id) ON DELETE CASCADE,
+ material_id text NOT NULL REFERENCES premium_materials(id),
+ title text NOT NULL,
+ price_npr integer NOT NULL CHECK(price_npr>0),
+ PRIMARY KEY(order_id,material_id)
+);
 COMMIT;
