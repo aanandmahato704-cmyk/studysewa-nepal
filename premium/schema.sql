@@ -161,4 +161,6 @@ CREATE TABLE IF NOT EXISTS manual_qr_test_items (
  price_npr integer NOT NULL CHECK(price_npr>0),
  PRIMARY KEY(order_id,material_id)
 );
+CREATE TABLE IF NOT EXISTS manual_qr_test_settings (id integer PRIMARY KEY CHECK(id=1), recipient text NOT NULL, instructions text NOT NULL, expiry_minutes integer NOT NULL CHECK(expiry_minutes BETWEEN 5 AND 1440), evidence_required boolean NOT NULL, updated_at timestamptz NOT NULL DEFAULT now());
+ALTER TABLE manual_qr_test_orders ADD COLUMN IF NOT EXISTS expires_at timestamptz;
 COMMIT;
