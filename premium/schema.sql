@@ -135,4 +135,6 @@ CREATE TABLE IF NOT EXISTS sandbox_coupons (
  created_at timestamptz NOT NULL DEFAULT now()
 );
 ALTER TABLE sandbox_gateway_orders ADD COLUMN IF NOT EXISTS coupon_code text REFERENCES sandbox_coupons(code);
+ALTER TABLE sandbox_gateway_orders ADD COLUMN IF NOT EXISTS refund_checked_at timestamptz;
+CREATE INDEX IF NOT EXISTS sandbox_refund_queue_idx ON sandbox_gateway_orders (refund_checked_at ASC NULLS FIRST, verified_at) WHERE status='verified' AND full_refunded_at IS NULL;
 COMMIT;
