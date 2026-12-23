@@ -8,6 +8,9 @@ const sharp=require('sharp');
  const browser=await chromium.launch({headless:true});
  try{
  const image=await sharp({create:{width:32,height:32,channels:3,background:'#fff'}}).png().toBuffer();
+ const pages={};
+ await pool.query("INSERT INTO premium_materials(id,title,body,price_npr,published) VALUES ('browser-a','Browser A','Synthetic',10,true),('browser-b','Browser B','Synthetic',20,true) ON CONFLICT DO NOTHING");
+ await pool.query("INSERT INTO manual_qr_test_settings(id,recipient,instructions,expiry_minutes,evidence_required) VALUES(1,'Fictional','Test only',30,true) ON CONFLICT(id) DO UPDATE SET evidence_required=true");
  for(const role of ['admin','student','staff']){
  const email=role+'-browser@example.invalid',password='BrowserTestOnly123!';
  await pool.query('INSERT INTO accounts(email,password_hash,role) VALUES($1,$2,$3)',[email,await db.hashPassword(password),role==='staff'?'student':role]);
@@ -36,7 +39,33 @@ const sharp=require('sharp');
  assert.equal((await page.request.get('http://localhost:3000/account/'+path)).status(),403);
  }
  }
- await context.close();
+ pages[role]=page;
  }
+ const student=pages.student,admin=pages.admin,staff=pages.staff,base='http://localhost:3000/account/';
+ for(const id of ['browser-a','browser-b']){
+ await student.goto(base+'manual-qr');
+ await student.locator('form').filter({has:student.locator('input[name=material][value="'+id+'"]')}).getByRole('button',{name:'Add to Study Bag'}).click();
+ }
+ await student.goto(base+'manual-qr');
+ await student.locator('[name=reference]').fill('TEST-BROWSER123');
+ await student.getByRole('button',{name:'Submit test order'}).click();
+ await student.goto(base+'manual-qr/orders');
+ const link=student.getByRole('link',{name:'Upload test evidence'}).first();
+ const href=await link.getAttribute('href');
+ const id=new URL(href,base).searchParams.get('id');
+ assert.ok(id);
+ await link.click();
+ await student.locator('#evidencefile').setInputFiles({name:'fictional.png',mimeType:'image/png',buffer:image});
+ await student.locator('#evidencesend').click();
+ await student.waitForFunction(()=>document.querySelector('#evidencestatus').textContent==='Saved');
+ assert.equal((await staff.request.get(base+'manual-qr/evidence?id='+id)).status(),403);
+ assert.equal((await admin.request.get(base+'manual-qr/evidence?id='+id)).status(),200);
+ await admin.goto(base+'admin/manual-qr');
+ await admin.locator('article').filter({hasText:'TEST-BROWSER123'}).getByRole('button',{name:'Approve simulation'}).click();
+ await student.goto(base+'manual-qr/orders');
+ await student.getByRole('link',{name:'Test receipt'}).first().click();
+ assert.match(await student.locator('body').innerText(),/Test total NPR 30/);
+ assert.equal((await staff.request.get(base+'manual-qr/receipt?id='+id)).status(),404);
+
  }finally{await browser.close();await pool.end();}
 })().catch(e=>{console.error(e);process.exit(1)});
