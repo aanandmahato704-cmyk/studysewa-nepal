@@ -1,5 +1,7 @@
 const http=require('node:http'),crypto=require('node:crypto');
 const BASE='https://studysewa-premium-api.onrender.com',STORE='https://studysewa-nepal-premium.onrender.com/';
+// Fail closed until a separately reviewed commercial ledger and provider configuration exist.
+if((process.env.PAYMENT_ENV||'sandbox')!=='sandbox'||(process.env.PAYMENTS_ENABLED||'false')!=='false')throw new Error('Commercial payment activation is not supported by this sandbox runtime');
 const secret=process.env.ESEWA_TEST_SECRET, product='EPAYTEST';
 const packages=[{id:'subject',name:'Single subject',priceNpr:99},{id:'pyq',name:'Solved PYQs',priceNpr:149},{id:'semester',name:'Semester package',priceNpr:399},{id:'annual',name:'Annual membership',priceNpr:999}].map(p=>({...p,available:false}));
 const db=require('./database.cjs');
