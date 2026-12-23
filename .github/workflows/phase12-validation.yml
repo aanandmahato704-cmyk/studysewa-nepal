@@ -47,7 +47,7 @@ jobs:
               await page.locator('#search').fill('nonexistent-subject-123');
               assert.equal(await page.locator('#subjects article').count(),0);
               await page.locator('#search').fill('');
-              assert.equal(await page.locator('#subjects article').count(),63);
+              assert.equal(await page.locator('#subjects article').count(),91);
               await page.locator('#search-scope').selectOption('semester');
               assert.match(await page.locator('#status').innerText(),/not yet verified/);
               console.log('Global catalog search and scope switching passed');
