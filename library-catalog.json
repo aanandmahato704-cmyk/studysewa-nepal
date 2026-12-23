@@ -10,11 +10,104 @@
           "semesters": [
             {
               "number": 1,
-              "subjects": []
+              "subjects": [
+                {
+                  "name": "Mathematics I",
+                  "id": "pu-be-computer-1-1",
+                  "batch": "2021 (2078)",
+                  "source": "curriculum.html",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Physics",
+                  "id": "pu-be-computer-1-2",
+                  "batch": "2021 (2078)",
+                  "source": "curriculum.html",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "English for Technical Communication",
+                  "id": "pu-be-computer-1-3",
+                  "batch": "2021 (2078)",
+                  "source": "curriculum.html",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Computer Programming",
+                  "id": "pu-be-computer-1-4",
+                  "batch": "2021 (2078)",
+                  "source": "curriculum.html",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Fundamental of Computing Technology",
+                  "id": "pu-be-computer-1-5",
+                  "batch": "2021 (2078)",
+                  "source": "curriculum.html",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Engineering Drawing I",
+                  "id": "pu-be-computer-1-6",
+                  "batch": "2021 (2078)",
+                  "source": "curriculum.html",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Workshop Technology",
+                  "id": "pu-be-computer-1-7",
+                  "batch": "2021 (2078)",
+                  "source": "curriculum.html",
+                  "availability": "curriculum-only"
+                }
+              ]
             },
             {
               "number": 2,
-              "subjects": []
+              "subjects": [
+                {
+                  "name": "Mathematics II",
+                  "id": "pu-be-computer-2-1",
+                  "batch": "2021 (2078)",
+                  "source": "curriculum.html",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Chemistry",
+                  "id": "pu-be-computer-2-2",
+                  "batch": "2021 (2078)",
+                  "source": "curriculum.html",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Object Oriented Programming with C++",
+                  "id": "pu-be-computer-2-3",
+                  "batch": "2021 (2078)",
+                  "source": "curriculum.html",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Digital Logic",
+                  "id": "pu-be-computer-2-4",
+                  "batch": "2021 (2078)",
+                  "source": "curriculum.html",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Basic Electrical Engineering",
+                  "id": "pu-be-computer-2-5",
+                  "batch": "2021 (2078)",
+                  "source": "curriculum.html",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Applied Mechanics",
+                  "id": "pu-be-computer-2-6",
+                  "batch": "2021 (2078)",
+                  "source": "curriculum.html",
+                  "availability": "curriculum-only"
+                }
+              ]
             },
             {
               "number": 3,
@@ -65,23 +158,238 @@
             },
             {
               "number": 4,
-              "subjects": []
+              "subjects": [
+                {
+                  "name": "Database Management System",
+                  "id": "pu-be-computer-4-1",
+                  "batch": "2021 (2078)",
+                  "source": "curriculum.html",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Python Programming",
+                  "id": "pu-be-computer-4-2",
+                  "batch": "2021 (2078)",
+                  "source": "curriculum.html",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Discrete Structure",
+                  "id": "pu-be-computer-4-3",
+                  "batch": "2021 (2078)",
+                  "source": "curriculum.html",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Microprocessor",
+                  "id": "pu-be-computer-4-4",
+                  "batch": "2021 (2078)",
+                  "source": "curriculum.html",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Communication System",
+                  "id": "pu-be-computer-4-5",
+                  "batch": "2021 (2078)",
+                  "source": "curriculum.html",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Probability & Statistics",
+                  "id": "pu-be-computer-4-6",
+                  "batch": "2021 (2078)",
+                  "source": "curriculum.html",
+                  "availability": "curriculum-only"
+                }
+              ]
             },
             {
               "number": 5,
-              "subjects": []
+              "subjects": [
+                {
+                  "name": "Algorithm Analysis and Design",
+                  "id": "pu-be-computer-5-1",
+                  "batch": "2021 (2078)",
+                  "source": "curriculum.html",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Computer Architecture and Design",
+                  "id": "pu-be-computer-5-2",
+                  "batch": "2021 (2078)",
+                  "source": "curriculum.html",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Numerical Methods",
+                  "id": "pu-be-computer-5-3",
+                  "batch": "2021 (2078)",
+                  "source": "curriculum.html",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Operating System",
+                  "id": "pu-be-computer-5-4",
+                  "batch": "2021 (2078)",
+                  "source": "curriculum.html",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Engineering Economics",
+                  "id": "pu-be-computer-5-5",
+                  "batch": "2021 (2078)",
+                  "source": "curriculum.html",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Research Methodology",
+                  "id": "pu-be-computer-5-6",
+                  "batch": "2021 (2078)",
+                  "source": "curriculum.html",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Project II",
+                  "id": "pu-be-computer-5-7",
+                  "batch": "2021 (2078)",
+                  "source": "curriculum.html",
+                  "availability": "curriculum-only"
+                }
+              ]
             },
             {
               "number": 6,
-              "subjects": []
+              "subjects": [
+                {
+                  "name": "Artificial Intelligence",
+                  "id": "pu-be-computer-6-1",
+                  "batch": "2021 (2078)",
+                  "source": "curriculum.html",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Computer Network",
+                  "id": "pu-be-computer-6-2",
+                  "batch": "2021 (2078)",
+                  "source": "curriculum.html",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Software Engineering",
+                  "id": "pu-be-computer-6-3",
+                  "batch": "2021 (2078)",
+                  "source": "curriculum.html",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Theory of Computation",
+                  "id": "pu-be-computer-6-4",
+                  "batch": "2021 (2078)",
+                  "source": "curriculum.html",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Internet of Things",
+                  "id": "pu-be-computer-6-5",
+                  "batch": "2021 (2078)",
+                  "source": "curriculum.html",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Elective I",
+                  "id": "pu-be-computer-6-6",
+                  "batch": "2021 (2078)",
+                  "source": "curriculum.html",
+                  "availability": "curriculum-only"
+                }
+              ]
             },
             {
               "number": 7,
-              "subjects": []
+              "subjects": [
+                {
+                  "name": "Distributed & Cloud Computing",
+                  "id": "pu-be-computer-7-1",
+                  "batch": "2021 (2078)",
+                  "source": "curriculum.html",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Information Technology Project Management",
+                  "id": "pu-be-computer-7-2",
+                  "batch": "2021 (2078)",
+                  "source": "curriculum.html",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Simulation and Modeling",
+                  "id": "pu-be-computer-7-3",
+                  "batch": "2021 (2078)",
+                  "source": "curriculum.html",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Elective II",
+                  "id": "pu-be-computer-7-4",
+                  "batch": "2021 (2078)",
+                  "source": "curriculum.html",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Elective III",
+                  "id": "pu-be-computer-7-5",
+                  "batch": "2021 (2078)",
+                  "source": "curriculum.html",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Project III (Part A)",
+                  "id": "pu-be-computer-7-6",
+                  "batch": "2021 (2078)",
+                  "source": "curriculum.html",
+                  "availability": "curriculum-only"
+                }
+              ]
             },
             {
               "number": 8,
-              "subjects": []
+              "subjects": [
+                {
+                  "name": "Cyber Security",
+                  "id": "pu-be-computer-8-1",
+                  "batch": "2021 (2078)",
+                  "source": "curriculum.html",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Engineering Professional Practice",
+                  "id": "pu-be-computer-8-2",
+                  "batch": "2021 (2078)",
+                  "source": "curriculum.html",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Elective IV",
+                  "id": "pu-be-computer-8-3",
+                  "batch": "2021 (2078)",
+                  "source": "curriculum.html",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Project III (Part B)",
+                  "id": "pu-be-computer-8-4",
+                  "batch": "2021 (2078)",
+                  "source": "curriculum.html",
+                  "availability": "curriculum-only"
+                },
+                {
+                  "name": "Internship",
+                  "id": "pu-be-computer-8-5",
+                  "batch": "2021 (2078)",
+                  "source": "curriculum.html",
+                  "availability": "curriculum-only"
+                }
+              ]
             }
           ]
         },
