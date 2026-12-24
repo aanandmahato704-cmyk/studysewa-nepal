@@ -41,3 +41,18 @@ jobs:
           trap 'kill "$PID" || true' EXIT
           for i in $(seq 1 30); do curl -fsS http://localhost:3000/account/login >/dev/null && break; sleep 1; done
           node browser-acceptance.cjs
+      - name: Isolated PostgreSQL backup and restore
+        run: |
+          set -eu
+          export PGPASSWORD=test
+          docker_id=$(docker ps --filter ancestor=postgres:16 --format '{{.ID}}' | head -1)
+          test -n "$docker_id"
+          docker exec "$docker_id" pg_dump -U test -Fc premium_test > /tmp/premium-test.dump
+          docker exec "$docker_id" createdb -U test premium_restore
+          docker exec -i "$docker_id" pg_restore -U test --exit-on-error -d premium_restore < /tmp/premium-test.dump
+          for table in accounts manual_qr_test_orders commercial_transactions commercial_entitlements; do
+            original=$(docker exec "$docker_id" psql -U test -d premium_test -Atc "SELECT count(*) FROM $table")
+            restored=$(docker exec "$docker_id" psql -U test -d premium_restore -Atc "SELECT count(*) FROM $table")
+            test "$original" = "$restored"
+          done
+          rm -f /tmp/premium-test.dump
