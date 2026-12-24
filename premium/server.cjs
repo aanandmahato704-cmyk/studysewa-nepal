@@ -140,10 +140,11 @@ try{const pool=await gatewayPool();const order=(await pool.query('SELECT * FROM 
 }
 return json(res,404,{error:'Not found'});
 }
-module.exports={handler};
+async function purgeTestEvidence(p){return p.query("DELETE FROM manual_qr_test_evidence WHERE order_id IN (SELECT e.order_id FROM manual_qr_test_evidence e JOIN manual_qr_test_orders o ON o.id=e.order_id WHERE e.created_at<now()-interval '30 days' AND (o.status<>'pending' OR o.expires_at<=now()) ORDER BY e.created_at LIMIT 100)");}
+module.exports={handler,purgeTestEvidence};
 if(require.main===module){
  // Bounded, idempotent cleanup of synthetic evidence only; no commercial records.
- const cleanup=async()=>{try{const p=await gatewayPool();await p.query("DELETE FROM manual_qr_test_evidence WHERE order_id IN (SELECT e.order_id FROM manual_qr_test_evidence e JOIN manual_qr_test_orders o ON o.id=e.order_id WHERE e.created_at<now()-interval '30 days' AND (o.status<>'pending' OR o.expires_at<=now()) ORDER BY e.created_at LIMIT 100)");}catch(e){console.error('Test evidence cleanup failed',e.code||'unknown');}};
+ const cleanup=async()=>{try{const p=await gatewayPool();await purgeTestEvidence(p);}catch(e){console.error('Test evidence cleanup failed',e.code||'unknown');}};
  const timer=setInterval(cleanup,60*60*1000);timer.unref();
  if(process.env.NODE_ENV!=='test')void cleanup();
  http.createServer((req,res)=>handler(req,res).catch(()=>{if(!res.headersSent)json(res,500,{error:'Internal error'});else res.end()})).listen(Number(process.env.PORT)||3000,'0.0.0.0');
