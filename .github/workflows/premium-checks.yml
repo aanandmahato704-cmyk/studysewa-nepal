@@ -53,10 +53,18 @@ jobs:
           PGPORT: '5432'
           PGUSER: test
           PGPASSWORD: test
+          POSTGRES_CONTAINER_ID: ${{ job.services.postgres.id }}
         run: |
-          pg_dump --version
           createdb premium_isolated
           createdb premium_restore
           export TEST_ROOT="$(mktemp -d)"
           trap 'rm -rf "$TEST_ROOT"' EXIT
+          # Use the service's matching PostgreSQL client major, not the moving runner client.
+          export PG_BIN="$TEST_ROOT/bin"
+          mkdir -p "$PG_BIN"
+          for tool in pg_dump pg_restore; do
+            printf '#!/bin/sh\nexec docker exec -i "$POSTGRES_CONTAINER_ID" %s "$@"\n' "$tool" > "$PG_BIN/$tool"
+            chmod +x "$PG_BIN/$tool"
+          done
+          "$PG_BIN/pg_dump" --version
           node remaining-acceptance.cjs

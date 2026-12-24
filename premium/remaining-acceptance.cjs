@@ -103,8 +103,9 @@ async function snap(p){const tables=(await p.query("SELECT tablename FROM pg_tab
  await stop();
  const before=await snap(pool);
  const dump=path.join(ROOT,'synthetic-only.dump');
- execFileSync(pg('pg_dump'),['-Fc','--no-owner','--no-privileges','-f',dump,'--dbname',DBURL]);
- execFileSync(pg('pg_restore'),['--exit-on-error','--no-owner','--no-privileges','--dbname',restoreURL,dump]);
+ const archive=execFileSync(pg('pg_dump'),['-Fc','--no-owner','--no-privileges','--dbname',DBURL],{maxBuffer:32*1024*1024});
+ fs.writeFileSync(dump,archive);
+ execFileSync(pg('pg_restore'),['--exit-on-error','--no-owner','--no-privileges','--dbname',restoreURL],{input:archive,maxBuffer:32*1024*1024});
  restored=new Pool({connectionString:restoreURL});
  const after=await snap(restored);
  assert.deepEqual(after,before);

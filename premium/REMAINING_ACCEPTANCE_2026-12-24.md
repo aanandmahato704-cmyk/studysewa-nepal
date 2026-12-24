@@ -18,7 +18,7 @@ The corrected accounts.cjs SHA-256 was ba74558a015fbbe3562ac650665651a9d5e5635f4
 
 ## Reproduce
 
-The CI workflow runs the new automated test using two fresh, disposable local PostgreSQL databases named premium_isolated and premium_restore. It requires the explicit SYNTHETIC_ONLY=1 flag, refuses non-loopback hosts and checks both databases are empty before migrations. Set DATABASE_URL and RESTORE_DATABASE_URL only to these disposable databases, set TEST_ROOT to a temporary absolute directory, and run `node remaining-acceptance.cjs` from premium/. Use a PostgreSQL client version compatible with the local server. PG_BIN is optional when pg_dump/pg_restore are on PATH. Never use production or Neon credentials here. Remove the test dump and the two databases afterward; no real customer data should be present.
+The CI workflow runs the new automated test using two fresh, disposable local PostgreSQL databases named premium_isolated and premium_restore. It requires the explicit SYNTHETIC_ONLY=1 flag, refuses non-loopback hosts and checks both databases are empty before migrations. Set DATABASE_URL and RESTORE_DATABASE_URL only to these disposable databases, set TEST_ROOT to a temporary absolute directory, and run `node remaining-acceptance.cjs` from premium/. Use the same PostgreSQL client major as the local server. The CI job routes pg_dump and pg_restore through the isolated service container, avoiding runner/server version drift. PG_BIN is optional when pg_dump/pg_restore are on PATH. Never use production or Neon credentials here. Remove the test dump and the two databases afterward; no real customer data should be present.
 
 ## Limitations
 
