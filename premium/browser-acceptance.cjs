@@ -85,5 +85,15 @@ const sharp=require('sharp');
  await admin.goto(base+'admin/commercial-entitlements');
  await admin.locator('article').filter({hasText:'FIXTURE-COMMERCIAL'}).getByRole('button',{name:'Revoke commercial access'}).click();
  assert.ok((await pool.query("SELECT revoked_at FROM commercial_entitlements WHERE transaction_id=$1",[tx])).rows[0].revoked_at);
+ await pool.query("UPDATE manual_qr_test_evidence SET created_at=now()-interval '31 days' WHERE order_id=$1",[id]);
+ const expired=(await pool.query("INSERT INTO manual_qr_test_orders(account_id,amount_npr,reference,expires_at) SELECT account_id,10,'TEST-EXPIRED123',now()-interval '1 day' FROM manual_qr_test_orders WHERE id=$1 RETURNING id",[id])).rows[0].id;
+ await pool.query("INSERT INTO manual_qr_test_items(order_id,material_id,title,price_npr) VALUES($1,'browser-a','Browser A',10)",[expired]);
+ await student.goto(base+'manual-qr/orders');
+ const expiredRow=student.locator('article').filter({hasText:'TEST-EXPIRED123'});
+ assert.match(await expiredRow.innerText(),/expired/);
+ assert.equal(await expiredRow.getByRole('link',{name:'Upload test evidence'}).count(),0);
+ await pool.query("INSERT INTO manual_qr_test_evidence(order_id,image_data,created_at) VALUES($1,$2,now()-interval '31 days')",[expired,image]);
+ await require('./server.cjs').purgeTestEvidence(pool);
+ assert.equal((await pool.query("SELECT 1 FROM manual_qr_test_evidence WHERE order_id IN ($1,$2)",[id,expired])).rowCount,0);
  }finally{await browser.close();await pool.end();}
 })().catch(e=>{console.error(e);process.exit(1)});
