@@ -2,6 +2,8 @@ name: Premium checks
 on:
   push:
     branches: [premium-platform]
+  pull_request:
+    branches: [premium-platform]
   workflow_dispatch:
 permissions:
   contents: read
@@ -41,3 +43,28 @@ jobs:
           trap 'kill "$PID" || true' EXIT
           for i in $(seq 1 30); do curl -fsS http://localhost:3000/account/login >/dev/null && break; sleep 1; done
           node browser-acceptance.cjs
+
+      - name: Synthetic expiry, evidence retention and backup/restore
+        env:
+          SYNTHETIC_ONLY: '1'
+          DATABASE_URL: postgresql://test:test@127.0.0.1:5432/premium_isolated
+          RESTORE_DATABASE_URL: postgresql://test:test@127.0.0.1:5432/premium_restore
+          PGHOST: 127.0.0.1
+          PGPORT: '5432'
+          PGUSER: test
+          PGPASSWORD: test
+          POSTGRES_CONTAINER_ID: ${{ job.services.postgres.id }}
+        run: |
+          createdb premium_isolated
+          createdb premium_restore
+          export TEST_ROOT="$(mktemp -d)"
+          trap 'rm -rf "$TEST_ROOT"' EXIT
+          # Use the service's matching PostgreSQL client major, not the moving runner client.
+          export PG_BIN="$TEST_ROOT/bin"
+          mkdir -p "$PG_BIN"
+          for tool in pg_dump pg_restore; do
+            printf '#!/bin/sh\nexec docker exec -i "$POSTGRES_CONTAINER_ID" %s "$@"\n' "$tool" > "$PG_BIN/$tool"
+            chmod +x "$PG_BIN/$tool"
+          done
+          "$PG_BIN/pg_dump" --version
+          node remaining-acceptance.cjs
