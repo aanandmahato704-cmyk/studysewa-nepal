@@ -147,5 +147,25 @@ if(require.main===module){
  const cleanup=async()=>{try{const p=await gatewayPool();await purgeTestEvidence(p);}catch(e){console.error('Test evidence cleanup failed',e.code||'unknown');}};
  const timer=setInterval(cleanup,60*60*1000);timer.unref();
  if(process.env.NODE_ENV!=='test')void cleanup();
+ async function provisionInitialOwner(){
+ const email=(process.env.BOOTSTRAP_ADMIN_EMAIL||'').trim().toLowerCase();
+ const password=process.env.BOOTSTRAP_ADMIN_PASSWORD;
+ if(!email&&!password)return;
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||!password||password.length<16||password.length>256)throw Error('Invalid bootstrap configuration');
+ const p=await gatewayPool(),db=require('./database.cjs'),client=await p.connect();
+ try{
+ await client.query('BEGIN');
+ await client.query("SELECT pg_advisory_xact_lock(hashtext('initial-owner-provisioning'))");
+ if(!(await client.query("SELECT 1 FROM accounts WHERE role='admin' LIMIT 1")).rowCount){
+ const hash=await db.hashPassword(password);
+ const r=await client.query("INSERT INTO accounts(email,password_hash,role) VALUES($1,$2,'admin') ON CONFLICT(email) DO NOTHING RETURNING id",[email,hash]);
+ if(!r.rowCount)throw Error('Existing account cannot be elevated');
+ console.log('Initial administrator provisioned');
+ }
+ await client.query('COMMIT');
+ }catch(e){await client.query('ROLLBACK');throw e;}finally{client.release();}
+ }
+ if(process.env.NODE_ENV!=='test')void provisionInitialOwner().catch(()=>console.error('Initial administrator provisioning failed'));
+
  http.createServer((req,res)=>handler(req,res).catch(()=>{if(!res.headersSent)json(res,500,{error:'Internal error'});else res.end()})).listen(Number(process.env.PORT)||3000,'0.0.0.0');
 }
