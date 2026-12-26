@@ -328,6 +328,26 @@ async function account(req,res,u){
  const r=await p.query("WITH changed AS (UPDATE manual_qr_test_orders SET status=$1,reviewed_by=$2,reviewed_at=now() WHERE id::text=$3 AND status='pending' AND ($1='rejected' OR expires_at IS NULL OR expires_at>now()) AND ($1='rejected' OR NOT COALESCE(manual_qr_test_orders.evidence_required,(SELECT evidence_required FROM manual_qr_test_settings WHERE id=1),false) OR EXISTS(SELECT 1 FROM manual_qr_test_evidence e WHERE e.order_id=manual_qr_test_orders.id)) RETURNING id) INSERT INTO owner_activity_log(actor_id,action,target) SELECT $2,'manual-test-'||$1,id::text FROM changed RETURNING id",[decision,user.id,f.get('id')]);
  return html(res,r.rowCount?200:409,r.rowCount?'Test review saved':'Already reviewed or missing','<a href="/account/admin/manual-qr">Review orders</a>');
  }
+ // Commercial routes are exercised only in isolated test environments until release.
+ if(route.startsWith('/commercial/')||route==='/admin/commercial-approve'){
+ if(process.env.NODE_ENV!=='test'||process.env.BROWSER_TEST!=='1')return html(res,503,'Commercial checkout unavailable','No payment is requested.');
+ const commercial=require('./manual-commercial.cjs');
+ if(req.method==='POST'&&route==='/commercial/submit'){
+ if(limited('commercial:'+user.id))return html(res,429,'Try later','');
+ const id=await commercial.submit(p,{accountId:user.id,reference:(f.get('reference')||'').trim().toUpperCase(),materialIds:f.getAll('material'),expectedTotal:f.get('expected_total')});
+ return html(res,id?201:409,id?'Test commercial order saved':'Order invalid or duplicate',id?'<p>Order '+esc(id)+'</p>':'');
+ }
+ if(req.method==='POST'&&route==='/admin/commercial-approve'){
+ const ok=await commercial.review(p,{id:f.get('id'),actor:user.id,decision:f.get('decision')});
+ return html(res,ok?200:409,ok?'Review saved':'Review unavailable','');
+ }
+ if(req.method==='GET'&&route==='/commercial/document'){
+ const d=await commercial.document(p,user.id,u.searchParams.get('id'));
+ if(!d)return html(res,403,'Document unavailable','');
+ res.writeHead(200,{'Content-Type':'application/pdf','Content-Disposition':'attachment; filename="study-material.pdf"','Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; sandbox"});return res.end(d.pdf_data);
+ }
+ return html(res,404,'Not found','');
+ }
  if(req.method==='GET'&&route==='/commercial-preview'){
  const materials=(await p.query('SELECT m.id,m.title,m.price_npr FROM premium_materials m JOIN material_documents d ON d.material_id=m.id WHERE m.published ORDER BY m.title LIMIT 200')).rows;
  return html(res,200,'StudySewa — premium checkout preview','<p>Commercial checkout is not active. Do not transfer money.</p><h2>Select your study materials</h2>'+materials.map(m=>'<article><strong>'+esc(m.title)+'</strong><p>NPR '+esc(m.price_npr)+'</p><label><input type="checkbox" disabled> Select material (preview)</label></article>').join('')+'<h2>Payment and verification</h2><article>1. Select materials<br>2. Scan the configured payment QR<br>3. Submit transaction reference and screenshot<br>4. Wait for owner verification<br>5. Read or download approved PDFs</article><button disabled>Checkout unavailable</button><p><a href="/account/">Dashboard</a></p>');
