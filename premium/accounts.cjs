@@ -347,10 +347,23 @@ async function account(req,res,u){
  if(route.startsWith('/commercial/')||route==='/admin/commercial-approve'){
  if(process.env.NODE_ENV!=='test'||process.env.BROWSER_TEST!=='1')return html(res,503,'Commercial checkout unavailable','No payment is requested.');
  const commercial=require('./manual-commercial.cjs');
+ if(req.method==='GET'&&route==='/commercial/checkout'){
+ const materials=(await p.query('SELECT m.id,m.title,m.price_npr FROM premium_materials m JOIN material_documents d ON d.material_id=m.id WHERE m.published ORDER BY m.title LIMIT 200')).rows;
+ return html(res,200,'Commercial checkout — isolated test',form('commercial/submit',materials.map(m=>'<article><label><input type="checkbox" name="material" value="'+esc(m.id)+'" data-price="'+esc(m.price_npr)+'"> '+esc(m.title)+' — NPR '+esc(m.price_npr)+'</label></article>').join('')+'<label>Total NPR <input id="total" name="expected_total" readonly value="0"></label><label>Fictional commercial reference <input name="reference" required minlength="6" maxlength="100"></label><button>Submit simulated order</button>')+'<script>document.querySelectorAll("[data-price]").forEach(e=>e.addEventListener("change",()=>{document.getElementById("total").value=Array.from(document.querySelectorAll("[data-price]:checked")).reduce((s,x)=>s+Number(x.dataset.price),0)}));</script>',true);
+ }
+ if(req.method==='GET'&&route==='/commercial/orders'){
+ const rows=(await p.query('SELECT id,reference,amount_npr,status FROM manual_commercial_orders WHERE account_id=$1 ORDER BY created_at DESC LIMIT 100',[user.id])).rows;
+ return html(res,200,'My simulated commercial orders',rows.map(o=>'<article>'+esc(o.reference)+' · NPR '+esc(o.amount_npr)+' · '+esc(o.status)+(o.status==='pending'?' <a href="/account/commercial/upload?id='+encodeURIComponent(o.id)+'">Upload evidence</a>':'')+'</article>').join('')+'<a href="/account/commercial/checkout">Checkout</a>');
+ }
+ if(req.method==='GET'&&route==='/commercial/upload'){
+ const id=u.searchParams.get('id');
+ if(!(await p.query("SELECT 1 FROM manual_commercial_orders WHERE id::text=$1 AND account_id=$2 AND status='pending'",[id,user.id])).rowCount)return html(res,404,'Pending order unavailable','');
+ return html(res,200,'Upload simulated payment evidence','<input id="file" type="file" accept="image/png,image/jpeg,image/webp"><button id="send">Upload screenshot</button><p id="status" role="status"></p><script>document.getElementById("send").onclick=async()=>{const f=document.getElementById("file").files[0];if(!f)return;const r=await fetch("/account/commercial/evidence"+location.search,{method:"POST",headers:{"Content-Type":f.type},body:f});document.getElementById("status").textContent=r.ok?"Saved":"Upload failed";};</script><a href="/account/commercial/orders">My orders</a>',true);
+ }
  if(req.method==='POST'&&route==='/commercial/submit'){
  if(limited('commercial:'+user.id))return html(res,429,'Try later','');
  const id=await commercial.submit(p,{accountId:user.id,reference:(f.get('reference')||'').trim().toUpperCase(),materialIds:f.getAll('material'),expectedTotal:f.get('expected_total')});
- return html(res,id?201:409,id?'Test commercial order saved':'Order invalid or duplicate',id?'<p>Order '+esc(id)+'</p>':'');
+ return html(res,id?201:409,id?'Test commercial order saved':'Order invalid or duplicate',id?'<p>Order '+esc(id)+'</p><a href="/account/commercial/upload?id='+encodeURIComponent(id)+'">Upload evidence</a>':'');
  }
  if(req.method==='POST'&&route==='/admin/commercial-approve'){
  const ok=await commercial.review(p,{id:f.get('id'),actor:user.id,decision:f.get('decision')});
