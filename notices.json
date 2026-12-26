@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-25T09:26:12.953467+00:00",
+  "checked_at": "2026-12-26T08:58:36.546068+00:00",
   "status": "4/4 sources yielded candidate links; publication dates not verified",
   "sources": [
     {
       "source": "Purbanchal University Faculty of Engineering",
       "url": "https://pufoe.edu.np/notices-announcements/",
       "status": "collected",
-      "count": 14
+      "count": 15
     },
     {
       "source": "Purbanchal University Examination Office",
@@ -28,6 +28,12 @@
     }
   ],
   "items": [
+    {
+      "title": "PU engineering notice (2026-12-25): 15th Convocation Ceremony – Application Form Submission Notice",
+      "source": "Purbanchal University Faculty of Engineering",
+      "url": "https://drive.google.com/file/d/1XdZykwkewflk34Wu07NCcd8m_JIiTrEJ/view",
+      "stale": false
+    },
     {
       "title": "PU engineering notice (2026-12-21): Master Degree Entrance Examination Eligibility Criteria & Marks Distribution For 2027 Intake",
       "source": "Purbanchal University Faculty of Engineering",
