@@ -207,4 +207,5 @@ CREATE TABLE IF NOT EXISTS manual_commercial_evidence (
  created_at timestamptz NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS manual_commercial_account_idx ON manual_commercial_orders(account_id,created_at DESC);
+CREATE TABLE IF NOT EXISTS manual_commercial_qr (id integer PRIMARY KEY CHECK(id=1), image_data bytea NOT NULL CHECK(octet_length(image_data) BETWEEN 1 AND 2097152), updated_at timestamptz NOT NULL DEFAULT now());
 COMMIT;
