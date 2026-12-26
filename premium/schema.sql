@@ -180,4 +180,31 @@ CREATE TABLE IF NOT EXISTS commercial_entitlements (
  PRIMARY KEY(transaction_id,material_id), FOREIGN KEY(transaction_id,material_id) REFERENCES commercial_transaction_items(transaction_id,material_id)
 );
 ALTER TABLE manual_qr_test_orders ADD COLUMN IF NOT EXISTS evidence_required boolean;
+CREATE TABLE IF NOT EXISTS manual_commercial_orders (
+ id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+ account_id uuid NOT NULL REFERENCES accounts(id),
+ reference text NOT NULL UNIQUE CHECK(char_length(reference) BETWEEN 6 AND 100),
+ amount_npr bigint NOT NULL CHECK(amount_npr>0),
+ status text NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','approved','rejected')),
+ created_at timestamptz NOT NULL DEFAULT now(),
+ reviewed_at timestamptz,
+ reviewed_by uuid REFERENCES accounts(id),
+ transaction_id uuid UNIQUE REFERENCES commercial_transactions(id),
+ CHECK ((status='pending')=(reviewed_at IS NULL AND reviewed_by IS NULL)),
+ CHECK (status='pending' OR (reviewed_at IS NOT NULL AND reviewed_by IS NOT NULL)),
+ CHECK ((status='approved')=(transaction_id IS NOT NULL))
+);
+CREATE TABLE IF NOT EXISTS manual_commercial_items (
+ order_id uuid NOT NULL REFERENCES manual_commercial_orders(id) ON DELETE CASCADE,
+ material_id text NOT NULL REFERENCES premium_materials(id),
+ title text NOT NULL,
+ price_npr bigint NOT NULL CHECK(price_npr>0),
+ PRIMARY KEY(order_id,material_id)
+);
+CREATE TABLE IF NOT EXISTS manual_commercial_evidence (
+ order_id uuid PRIMARY KEY REFERENCES manual_commercial_orders(id) ON DELETE CASCADE,
+ image_data bytea NOT NULL CHECK(octet_length(image_data) BETWEEN 1 AND 2097152),
+ created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS manual_commercial_account_idx ON manual_commercial_orders(account_id,created_at DESC);
 COMMIT;
