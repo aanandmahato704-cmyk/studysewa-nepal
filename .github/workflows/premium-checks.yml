@@ -1,0 +1,58 @@
+name: Premium checks
+on:
+  push:
+    branches: [premium-platform]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: test
+          POSTGRES_PASSWORD: test
+          POSTGRES_DB: premium_test
+        ports:
+          - 5432:5432
+        options: --health-cmd "pg_isready -U test" --health-interval 5s --health-timeout 5s --health-retries 10
+    defaults:
+      run:
+        working-directory: premium
+    env:
+      DATABASE_URL: postgresql://test:test@localhost:5432/premium_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --ignore-scripts --no-fund
+      - run: node --check server.cjs && node --check accounts.cjs && node --check bootstrap-admin.cjs
+      - run: npm test
+      - run: npm audit --omit=dev --audit-level=high
+      - name: Chromium acceptance in isolated database
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+          NODE_ENV=test BROWSER_TEST=1 PORT=3000 node server.cjs > /tmp/premium-browser.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" || true' EXIT
+          for i in $(seq 1 30); do curl -fsS http://localhost:3000/account/login >/dev/null && break; sleep 1; done
+          node browser-acceptance.cjs
+      - name: Isolated PostgreSQL backup and restore
+        run: |
+          set -eu
+          export PGPASSWORD=test
+          docker_id=$(docker ps --filter ancestor=postgres:16 --format '{{.ID}}' | head -1)
+          test -n "$docker_id"
+          docker exec "$docker_id" pg_dump -U test -Fc premium_test > /tmp/premium-test.dump
+          docker exec "$docker_id" createdb -U test premium_restore
+          docker exec -i "$docker_id" pg_restore -U test --exit-on-error -d premium_restore < /tmp/premium-test.dump
+          for table in accounts manual_qr_test_orders commercial_transactions commercial_entitlements; do
+            original=$(docker exec "$docker_id" psql -U test -d premium_test -Atc "SELECT count(*) FROM $table")
+            restored=$(docker exec "$docker_id" psql -U test -d premium_restore -Atc "SELECT count(*) FROM $table")
+            test "$original" = "$restored"
+          done
+          rm -f /tmp/premium-test.dump
