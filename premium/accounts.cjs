@@ -44,6 +44,21 @@ async function account(req,res,u){
  let bytes;try{bytes=await require('./payment-image.cjs').sanitize(Buffer.concat(chunks),req.headers['content-type']);}catch{return html(res,400,'Invalid image','');}
  const c=await p.connect();try{await c.query('BEGIN');const o=(await c.query("SELECT id FROM manual_qr_test_orders WHERE id::text=$1 AND account_id=$2 AND status='pending' AND (expires_at IS NULL OR expires_at>now()) FOR UPDATE",[id,user.id])).rows[0];if(!o){await c.query('ROLLBACK');return html(res,409,'Order unavailable','');}await c.query('INSERT INTO manual_qr_test_evidence(order_id,image_data) VALUES($1,$2) ON CONFLICT(order_id) DO UPDATE SET image_data=excluded.image_data,created_at=now()',[o.id,bytes]);await c.query('COMMIT');return html(res,201,'Private test evidence saved','');}catch(e){await c.query('ROLLBACK');throw e;}finally{c.release();}
  }
+ if(route==='/commercial/evidence'&&['GET','POST'].includes(req.method)){
+ if(process.env.NODE_ENV!=='test'||process.env.BROWSER_TEST!=='1')return html(res,503,'Commercial checkout unavailable','');
+ if(!user)return html(res,401,'Login required','');
+ const id=u.searchParams.get('id');
+ if(req.method==='GET'){
+ const r=(await p.query('SELECT e.image_data FROM manual_commercial_evidence e JOIN manual_commercial_orders o ON o.id=e.order_id WHERE o.id::text=$1 AND (o.account_id=$2 OR $3)',[id,user.id,user.role==='admin'])).rows[0];
+ if(!r)return html(res,404,'Evidence unavailable','');
+ res.writeHead(200,{'Content-Type':'image/png','Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; sandbox"});return res.end(r.image_data);
+ }
+ if(limited('commercial-evidence:'+user.id))return html(res,429,'Try later','');
+ const chunks=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>2097152)return html(res,413,'Image too large','');chunks.push(chunk);}
+ let clean;try{clean=await require('./payment-image.cjs').sanitize(Buffer.concat(chunks),req.headers['content-type']);}catch{return html(res,400,'Invalid image','');}
+ const ok=await require('./manual-commercial.cjs').evidence(p,{accountId:user.id,id,bytes:clean,mime:'image/png'});
+ return html(res,ok?201:404,ok?'Evidence saved':'Pending order unavailable','');
+ }
  let f;
  if(req.method==='POST'&&route==='/staff/document'){
  if(!user)return html(res,401,'Login required','');
