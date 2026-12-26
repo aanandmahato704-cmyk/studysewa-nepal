@@ -353,7 +353,13 @@ async function account(req,res,u){
  }
  if(req.method==='GET'&&route==='/commercial/orders'){
  const rows=(await p.query('SELECT id,reference,amount_npr,status FROM manual_commercial_orders WHERE account_id=$1 ORDER BY created_at DESC LIMIT 100',[user.id])).rows;
- return html(res,200,'My simulated commercial orders',rows.map(o=>'<article>'+esc(o.reference)+' · NPR '+esc(o.amount_npr)+' · '+esc(o.status)+(o.status==='pending'?' <a href="/account/commercial/upload?id='+encodeURIComponent(o.id)+'">Upload evidence</a>':'')+'</article>').join('')+'<a href="/account/commercial/checkout">Checkout</a>');
+ return html(res,200,'My simulated commercial orders',rows.map(o=>'<article>'+esc(o.reference)+' · NPR '+esc(o.amount_npr)+' · '+esc(o.status)+(o.status==='pending'?' <a href="/account/commercial/upload?id='+encodeURIComponent(o.id)+'">Upload evidence</a>':o.status==='approved'?' <a href="/account/commercial/receipt?id='+encodeURIComponent(o.id)+'">Receipt and PDFs</a>':'')+'</article>').join('')+'<a href="/account/commercial/checkout">Checkout</a>');
+ }
+ if(req.method==='GET'&&route==='/commercial/receipt'){
+ const o=(await p.query("SELECT id,reference,amount_npr,reviewed_at,transaction_id FROM manual_commercial_orders WHERE id::text=$1 AND account_id=$2 AND status='approved'",[u.searchParams.get('id'),user.id])).rows[0];
+ if(!o)return html(res,404,'Receipt unavailable','');
+ const items=(await p.query('SELECT i.material_id,i.title,i.price_npr,e.revoked_at,t.status FROM commercial_transaction_items i JOIN commercial_entitlements e USING(transaction_id,material_id) JOIN commercial_transactions t ON t.id=i.transaction_id WHERE i.transaction_id=$1',[o.transaction_id])).rows;
+ return html(res,200,'Simulated commercial receipt','<p>Not proof of real payment.</p><p>'+esc(o.reference)+' · NPR '+esc(o.amount_npr)+'</p>'+items.map(i=>'<article>'+esc(i.title)+' · NPR '+esc(i.price_npr)+(i.revoked_at||i.status!=='settled'?' · Access inactive':' <a href="/account/commercial/document?id='+encodeURIComponent(i.material_id)+'">Download PDF</a>')+'</article>').join('')+'<a href="/account/commercial/orders">My orders</a>');
  }
  if(req.method==='GET'&&route==='/commercial/upload'){
  const id=u.searchParams.get('id');
@@ -382,7 +388,7 @@ async function account(req,res,u){
  }
  if(req.method==='GET'&&route==='/admin/commercial-review'){
  const rows=(await p.query('SELECT o.id,o.reference,o.amount_npr,o.status,o.created_at,a.email,EXISTS(SELECT 1 FROM manual_commercial_evidence e WHERE e.order_id=o.id) AS has_evidence FROM manual_commercial_orders o JOIN accounts a ON a.id=o.account_id ORDER BY o.created_at DESC LIMIT 100')).rows;
- return html(res,200,'Commercial payment review — preview','<p>Commercial collection and approval are disabled.</p>'+ (rows.length?rows.map(o=>'<article><strong>'+esc(o.reference)+'</strong><p>'+esc(o.email)+' · NPR '+esc(o.amount_npr)+' · '+esc(o.status)+'</p><p>Evidence: '+(o.has_evidence?'Received':'Not received')+'</p></article>').join(''):'<article>No commercial orders yet.</article>')+'<a href="/account/admin/revenue">Revenue dashboard</a> · <a href="/account/admin">Owner Studio</a>');
+ return html(res,200,'Commercial payment review — preview','<p>Commercial collection is disabled. Review controls are available only in isolated tests.</p>'+ (rows.length?rows.map(o=>'<article><strong>'+esc(o.reference)+'</strong><p>'+esc(o.email)+' · NPR '+esc(o.amount_npr)+' · '+esc(o.status)+'</p><p>Evidence: '+(o.has_evidence?'Received':'Not received')+'</p>'+((process.env.NODE_ENV==='test'&&process.env.BROWSER_TEST==='1'&&o.status==='pending')?(o.has_evidence?'<a href="/account/commercial/evidence?id='+encodeURIComponent(o.id)+'">View evidence</a>':'')+form('admin/commercial-approve','<input type="hidden" name="id" value="'+esc(o.id)+'"><button name="decision" value="approved" '+(o.has_evidence?'':'disabled')+'>Approve simulated payment</button><button name="decision" value="rejected">Reject</button>'):'')+'</article>').join(''):'<article>No commercial orders yet.</article>')+'<a href="/account/admin/revenue">Revenue dashboard</a> · <a href="/account/admin">Owner Studio</a>');
  }
  if(req.method==='GET'&&route==='/manual-qr'){
  const materials=(await p.query('SELECT m.id,m.title,m.price_npr,EXISTS(SELECT 1 FROM manual_test_cart c WHERE c.account_id=$1 AND c.material_id=m.id) AS in_cart FROM premium_materials m JOIN material_documents d ON d.material_id=m.id WHERE m.published ORDER BY m.title',[user.id])).rows;
