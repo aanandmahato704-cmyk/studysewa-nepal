@@ -75,6 +75,33 @@ const sharp=require('sharp');
  }
  assert.equal((await staff.request.get(base+'manual-qr/receipt?id='+id)).status(),404);
 
+ await admin.goto(base+'admin/commercial-qr');
+ await admin.locator('#file').setInputFiles({name:'fictional.png',mimeType:'image/png',buffer:image});
+ await admin.locator('#send').click();
+ await admin.waitForFunction(()=>document.querySelector('#status').textContent==='Saved');
+ assert.equal((await staff.request.get(base+'admin/commercial-qr-image')).status(),403);
+ assert.equal((await student.request.get(base+'commercial/document?id=browser-a')).status(),403);
+ await student.goto(base+'commercial/checkout');
+ await student.locator('[name=material][value=browser-a]').check();
+ await student.locator('[name=material][value=browser-b]').check();
+ assert.equal(await student.locator('#total').inputValue(),'30');
+ await student.locator('[name=reference]').fill('SIMULATED-COMMERCIAL123');
+ await student.getByRole('button',{name:'Submit simulated order'}).click();
+ const commercialLink=student.getByRole('link',{name:'Upload evidence'});
+ const commercialId=new URL(await commercialLink.getAttribute('href'),base).searchParams.get('id');
+ await commercialLink.click();
+ await student.locator('#file').setInputFiles({name:'fictional.png',mimeType:'image/png',buffer:image});
+ await student.locator('#send').click();
+ await student.waitForFunction(()=>document.querySelector('#status').textContent==='Saved');
+ assert.equal((await staff.request.get(base+'commercial/evidence?id='+commercialId)).status(),404);
+ assert.equal((await admin.request.get(base+'commercial/evidence?id='+commercialId)).status(),200);
+ await admin.goto(base+'admin/commercial-review');
+ await admin.locator('article').filter({hasText:'SIMULATED-COMMERCIAL123'}).getByRole('button',{name:'Approve simulated payment'}).click();
+ assert.equal((await student.request.get(base+'commercial/receipt?id='+commercialId)).status(),200);
+ for(const material of ['browser-a','browser-b']){
+ assert.equal((await student.request.get(base+'commercial/document?id='+material)).status(),200);
+ assert.equal((await staff.request.get(base+'commercial/document?id='+material)).status(),403);
+ }
   const tx=(await pool.query("INSERT INTO commercial_transactions(account_id,reference,amount_npr,status,settled_at) SELECT id,'FIXTURE-COMMERCIAL',77,'settled',now() FROM accounts WHERE email='student-browser@example.invalid' RETURNING id")).rows[0].id;
  await pool.query("INSERT INTO commercial_transaction_items(transaction_id,material_id,title,price_npr) VALUES($1,'browser-a','Browser A',77)",[tx]);
  await pool.query("INSERT INTO commercial_entitlements(transaction_id,material_id) VALUES($1,'browser-a')",[tx]);
