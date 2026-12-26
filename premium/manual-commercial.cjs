@@ -28,4 +28,29 @@ async function review(pool, {id, actor, decision}) {
 async function document(pool,accountId,materialId){
  return (await pool.query("SELECT d.pdf_data FROM material_documents d WHERE d.material_id=$1 AND EXISTS(SELECT 1 FROM commercial_entitlements e JOIN commercial_transactions t ON t.id=e.transaction_id WHERE e.material_id=d.material_id AND t.account_id=$2 AND t.status='settled' AND e.revoked_at IS NULL)",[materialId,accountId])).rows[0]||null;
 }
-module.exports={review,document};
+async function submit(pool,{accountId,reference,materialIds,expectedTotal}){
+ if(typeof reference!=='string'||!/^[A-Z0-9-]{6,100}$/.test(reference)||reference.startsWith('TEST-')||!Array.isArray(materialIds)||!materialIds.length||materialIds.length>30||new Set(materialIds).size!==materialIds.length||!/^\d{1,12}$/.test(String(expectedTotal)))return null;
+ const c=await pool.connect();
+ try{
+  await c.query('BEGIN');
+  const items=(await c.query('SELECT m.id,m.title,m.price_npr FROM premium_materials m JOIN material_documents d ON d.material_id=m.id WHERE m.published AND m.id=ANY($1::text[]) FOR SHARE OF m,d',[materialIds])).rows;
+  const total=items.reduce((s,i)=>s+BigInt(i.price_npr),0n);
+  if(items.length!==materialIds.length||total!==BigInt(expectedTotal)){await c.query('ROLLBACK');return null;}
+  const o=(await c.query('INSERT INTO manual_commercial_orders(account_id,reference,amount_npr) VALUES($1,$2,$3) ON CONFLICT(reference) DO NOTHING RETURNING id',[accountId,reference,total.toString()])).rows[0];
+  if(!o){await c.query('ROLLBACK');return null;}
+  for(const i of items)await c.query('INSERT INTO manual_commercial_items(order_id,material_id,title,price_npr) VALUES($1,$2,$3,$4)',[o.id,i.id,i.title,i.price_npr]);
+  await c.query('COMMIT');return o.id;
+ }catch(e){await c.query('ROLLBACK');throw e;}finally{c.release();}
+}
+async function evidence(pool,{accountId,id,bytes,mime}){
+ const clean=await require('./payment-image.cjs').sanitize(bytes,mime);
+ const c=await pool.connect();
+ try{
+  await c.query('BEGIN');
+  const o=(await c.query("SELECT id FROM manual_commercial_orders WHERE id::text=$1 AND account_id=$2 AND status='pending' FOR UPDATE",[id,accountId])).rows[0];
+  if(!o){await c.query('ROLLBACK');return false;}
+  await c.query('INSERT INTO manual_commercial_evidence(order_id,image_data) VALUES($1,$2) ON CONFLICT(order_id) DO UPDATE SET image_data=excluded.image_data,created_at=now()',[o.id,clean]);
+  await c.query('COMMIT');return true;
+ }catch(e){await c.query('ROLLBACK');throw e;}finally{c.release();}
+}
+module.exports={review,document,submit,evidence};
