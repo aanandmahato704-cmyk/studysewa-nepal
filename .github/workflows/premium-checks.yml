@@ -2,6 +2,9 @@ name: Premium checks
 on:
   push:
     branches: [premium-platform]
+  pull_request:
+    branches: [premium-platform]
+    paths: ['premium/**', '.github/workflows/premium-checks.yml']
   workflow_dispatch:
 permissions:
   contents: read
