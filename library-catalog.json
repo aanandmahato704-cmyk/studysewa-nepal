@@ -123,6 +123,7 @@
                   "name": "Data Structure and Algorithm",
                   "note": "dsa",
                   "supplementalPdf": {"title": "Chapter 1: Introduction to DSA — Question Answer Solutions", "href": "/pdf/PU-BE-Computer-Sem3-DSA-Chapter1-Solutions.pdf", "pages": 14},
+                  "supplementalPdfs": [{"title": "Chapter 2: Stack — Question Answer Solutions", "href": "/pdf/PU-BE-Computer-Sem3-DSA-Chapter2-Stack-Solutions.pdf", "pages": 14}],
                   "source": "https://www.whitehousecmt.edu.np/wp-content/uploads/2023/06/BE-Computer-Third-semester-New-Syllabus-effective-from-2021-Batch.pdf",
                   "batch": "2021 (2078)"
                 },
