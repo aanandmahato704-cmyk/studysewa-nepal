@@ -5,119 +5,129 @@
     "options": [
       "TCP",
       "UDP",
-      "ICMP",
-      "ARP"
+      "ARP",
+      "ICMP"
     ],
     "answer": 0,
-    "explanation": "TCP provides reliable ordered byte delivery."
+    "explanation": "TCP numbers bytes, retransmits missing data and reassembles it in order. UDP delivers independent datagrams.",
+    "topic": "1.4"
   },
   {
     "id": 2,
     "q": "Which IPv4 prefix contains 256 addresses?",
     "options": [
       "/25",
+      "/24",
       "/26",
-      "/28",
-      "/24"
+      "/28"
     ],
-    "answer": 3,
-    "explanation": "32−24 = 8 host bits, giving 256 addresses."
+    "answer": 1,
+    "explanation": "32−24 = 8 host bits, giving 256 addresses.",
+    "topic": "1.3"
   },
   {
     "id": 3,
     "q": "Which protocol resolves IPv4 addresses to local MAC addresses?",
     "options": [
-      "SMTP",
-      "FTP",
       "ARP",
-      "DNS"
+      "DNS",
+      "SMTP",
+      "FTP"
     ],
-    "answer": 2,
-    "explanation": "ARP resolves local IPv4 neighbors."
+    "answer": 0,
+    "explanation": "On an IPv4 LAN, ARP asks which MAC owns a next-hop IP. For a remote destination the host resolves its gateway’s MAC.",
+    "topic": "1.2"
   },
   {
     "id": 4,
     "q": "Which SQL clause filters grouped results?",
     "options": [
-      "SELECT",
-      "HAVING",
       "WHERE",
+      "HAVING",
+      "SELECT",
       "ORDER BY"
     ],
     "answer": 1,
-    "explanation": "HAVING applies conditions to groups."
+    "explanation": "WHERE filters input rows before grouping. HAVING filters completed groups, for example HAVING COUNT(*) > 2.",
+    "topic": "9.1"
   },
   {
     "id": 5,
     "q": "Which normal form removes partial dependencies of non-prime attributes on candidate keys?",
     "options": [
       "2NF",
-      "1NF",
+      "5NF",
       "4NF",
-      "5NF"
+      "1NF"
     ],
     "answer": 0,
-    "explanation": "Second normal form requires full functional dependency."
+    "explanation": "A 2NF table is in 1NF and no non-prime attribute depends on just part of any candidate key. Check composite keys first.",
+    "topic": "9.1"
   },
   {
     "id": 6,
     "q": "Which property makes a transaction all-or-nothing?",
     "options": [
-      "Isolation",
-      "Durability",
+      "Atomicity",
       "Consistency",
-      "Atomicity"
+      "Isolation",
+      "Durability"
     ],
-    "answer": 3,
-    "explanation": "Atomicity prevents partial transaction effects."
+    "answer": 0,
+    "explanation": "Atomicity prevents partial transaction effects.",
+    "topic": "9.2"
   },
   {
     "id": 7,
     "q": "Which scheduling policy can cause starvation of long jobs?",
     "options": [
       "Round robin",
-      "FIFO",
-      "Shortest job first",
-      "FCFS"
+      "Equal processor sharing",
+      "FCFS",
+      "Shortest job first"
     ],
-    "answer": 2,
-    "explanation": "Repeated short arrivals can delay long jobs."
+    "answer": 3,
+    "explanation": "A stream of shorter jobs can repeatedly displace a waiting long job at each scheduling decision.",
+    "topic": "10.2"
   },
   {
     "id": 8,
     "q": "Which mechanism translates virtual page numbers?",
     "options": [
+      "ALU",
       "Instruction register",
       "Page table",
-      "ALU",
       "Program counter"
     ],
-    "answer": 1,
-    "explanation": "Page tables map virtual pages to physical frames."
+    "answer": 2,
+    "explanation": "Index the page table by virtual page number, obtain the frame number and keep the original offset.",
+    "topic": "10.3"
   },
   {
     "id": 9,
     "q": "Which is a necessary condition for deadlock?",
     "options": [
+      "Unlimited resources",
       "Circular wait",
       "Preemption always allowed",
-      "Unlimited resources",
       "No mutual exclusion"
     ],
-    "answer": 0,
-    "explanation": "Circular wait is one of the Coffman conditions."
+    "answer": 1,
+    "explanation": "Circular wait is one of the Coffman conditions.",
+    "topic": "10.1"
   },
   {
     "id": 10,
     "q": "What is the output of XOR for inputs 1 and 1?",
     "options": [
+      "0",
       "1",
-      "2",
       "Undefined",
-      "0"
+      "2"
     ],
-    "answer": 3,
-    "explanation": "XOR is true only for unequal bits."
+    "answer": 0,
+    "explanation": "XOR is true only for unequal bits.",
+    "topic": "3.2"
   },
   {
     "id": 11,
@@ -125,239 +135,259 @@
     "options": [
       "8",
       "32",
-      "16",
-      "4"
+      "4",
+      "16"
     ],
-    "answer": 2,
-    "explanation": "Four bits encode 2^4 states."
+    "answer": 3,
+    "explanation": "Each bit has two states, giving 2 × 2 × 2 × 2 = 16 combinations.",
+    "topic": "3.4"
   },
   {
     "id": 12,
     "q": "Which circuit selects one of several inputs?",
     "options": [
-      "Register",
-      "Multiplexer",
+      "Counter",
       "Decoder",
-      "Counter"
+      "Multiplexer",
+      "Register"
     ],
-    "answer": 1,
-    "explanation": "A multiplexer routes the selected input to its output."
+    "answer": 2,
+    "explanation": "A multiplexer routes the selected input to its output.",
+    "topic": "3.3"
   },
   {
     "id": 13,
     "q": "Which cache policy allows a block in any cache line?",
     "options": [
-      "Fully associative",
-      "Direct mapped",
       "FIFO only",
-      "Write through"
+      "Direct mapped",
+      "Write through",
+      "Fully associative"
     ],
-    "answer": 0,
-    "explanation": "Fully associative placement has no fixed index restriction."
+    "answer": 3,
+    "explanation": "Fully associative placement has no fixed index restriction.",
+    "topic": "2.7"
   },
   {
     "id": 14,
     "q": "Which register normally holds the next instruction address?",
     "options": [
+      "Program counter",
       "Accumulator",
       "Status register",
-      "Memory data register",
-      "Program counter"
+      "Memory data register"
     ],
-    "answer": 3,
-    "explanation": "The PC tracks instruction sequencing."
+    "answer": 0,
+    "explanation": "The program counter supplies the next fetch address. A branch can replace the normal sequential address.",
+    "topic": "2.3"
   },
   {
     "id": 15,
     "q": "Which technique transfers data without CPU copying every word?",
     "options": [
-      "Recursion",
+      "Polling only",
       "Pipelining",
       "DMA",
-      "Polling only"
+      "Recursion"
     ],
     "answer": 2,
-    "explanation": "DMA controllers perform transfers independently."
+    "explanation": "DMA controllers perform transfers independently.",
+    "topic": "2.5"
   },
   {
     "id": 16,
     "q": "Which search uses f=g+h?",
     "options": [
-      "Binary search",
       "A*",
       "DFS",
-      "Linear search"
+      "Linear search",
+      "Binary search"
     ],
-    "answer": 1,
-    "explanation": "A* combines path cost and heuristic estimate."
+    "answer": 0,
+    "explanation": "A* combines path cost and heuristic estimate.",
+    "topic": "11.1"
   },
   {
     "id": 17,
     "q": "Which model recognizes regular languages?",
     "options": [
-      "Finite automaton",
       "General Turing machine only",
-      "Stack alone",
-      "SQL engine"
+      "Finite automaton",
+      "SQL engine",
+      "Stack alone"
     ],
-    "answer": 0,
-    "explanation": "Finite automata recognize exactly regular languages."
+    "answer": 1,
+    "explanation": "Finite automata recognize exactly regular languages.",
+    "topic": "12.2"
   },
   {
     "id": 18,
     "q": "Which compiler phase produces tokens?",
     "options": [
       "Parsing",
+      "Lexical analysis",
       "Linking",
-      "Register allocation",
-      "Lexical analysis"
+      "Register allocation"
     ],
-    "answer": 3,
-    "explanation": "The lexer groups characters into tokens."
+    "answer": 1,
+    "explanation": "The lexer groups characters into tokens.",
+    "topic": "13.2"
   },
   {
     "id": 19,
     "q": "Which data structure supports FIFO?",
     "options": [
+      "Stack",
       "Heap only",
       "Set",
-      "Queue",
-      "Stack"
+      "Queue"
     ],
-    "answer": 2,
-    "explanation": "A queue removes items in arrival order."
+    "answer": 3,
+    "explanation": "A queue removes items in arrival order.",
+    "topic": "7.2"
   },
   {
     "id": 20,
     "q": "Which algorithm has worst-case O(n log n) comparisons?",
     "options": [
       "Selection sort",
+      "Insertion sort",
       "Merge sort",
-      "Bubble sort",
-      "Insertion sort"
+      "Bubble sort"
     ],
-    "answer": 1,
-    "explanation": "Merge sort divides and merges in logarithmic levels."
+    "answer": 2,
+    "explanation": "A balanced split gives about log₂ n levels. At most linear comparison work per merge level gives O(n log n).",
+    "topic": "7.7"
   },
   {
     "id": 21,
     "q": "Which password storage approach is preferable?",
     "options": [
       "Salted Argon2id hash",
-      "Plaintext",
+      "Unsalted MD5",
       "Base64",
-      "Unsalted MD5"
+      "Plaintext"
     ],
     "answer": 0,
-    "explanation": "Argon2id is a memory-hard password hashing algorithm."
+    "explanation": "Argon2id is a memory-hard password hashing algorithm.",
+    "topic": "10.6"
   },
   {
     "id": 22,
     "q": "Which test targets values at input limits?",
     "options": [
-      "Load testing",
-      "Mutation testing",
+      "Boundary value analysis",
       "Installation testing",
-      "Boundary value analysis"
+      "Load testing",
+      "Mutation testing"
     ],
-    "answer": 3,
-    "explanation": "Boundary tests detect range and off-by-one defects."
+    "answer": 0,
+    "explanation": "Boundary tests detect range and off-by-one defects.",
+    "topic": "8.5"
   },
   {
     "id": 23,
     "q": "Which DNS record maps a name to an IPv6 address?",
     "options": [
       "PTR",
+      "MX",
       "TXT",
-      "AAAA",
-      "MX"
+      "AAAA"
     ],
-    "answer": 2,
-    "explanation": "AAAA stores IPv6 addresses."
+    "answer": 3,
+    "explanation": "AAAA stores an IPv6 address. An A record stores an IPv4 address and MX directs mail.",
+    "topic": "1.5"
   },
   {
     "id": 24,
     "q": "Which routing algorithm is associated with OSPF?",
     "options": [
-      "Kruskal",
-      "Dijkstra",
       "Bellman-Ford only",
-      "Prim"
+      "Dijkstra",
+      "Prim",
+      "Kruskal"
     ],
     "answer": 1,
-    "explanation": "OSPF computes shortest paths using link-state information."
+    "explanation": "OSPF computes shortest paths using link-state information.",
+    "topic": "1.3"
   },
   {
     "id": 25,
     "q": "What does a VLAN separate at layer 2?",
     "options": [
-      "Broadcast domains",
       "CPU cores",
       "TCP ports",
+      "Broadcast domains",
       "Disk partitions"
     ],
-    "answer": 0,
-    "explanation": "VLANs logically partition Ethernet broadcast domains."
+    "answer": 2,
+    "explanation": "VLANs logically partition Ethernet broadcast domains.",
+    "topic": "1.2"
   },
   {
     "id": 26,
     "q": "What is the IPv4 loopback address commonly used?",
     "options": [
+      "127.0.0.1",
       "0.0.0.0",
-      "224.0.0.1",
       "255.255.255.255",
-      "127.0.0.1"
+      "224.0.0.1"
     ],
-    "answer": 3,
-    "explanation": "127.0.0.0/8 is reserved for loopback."
+    "answer": 0,
+    "explanation": "127.0.0.0/8 is reserved for loopback.",
+    "topic": "1.3"
   },
   {
     "id": 27,
-    "q": "Which HTTP status means unauthorized authentication is required?",
+    "q": "Which HTTP status indicates missing or invalid authentication credentials?",
     "options": [
-      "301",
-      "500",
       "401",
+      "500",
+      "301",
       "200"
     ],
-    "answer": 2,
-    "explanation": "401 indicates missing or invalid authentication credentials."
+    "answer": 0,
+    "explanation": "401 indicates missing or invalid authentication credentials.",
+    "topic": "1.5"
   },
   {
     "id": 28,
     "q": "Which join retains unmatched rows from the left table?",
     "options": [
       "SELF JOIN",
-      "LEFT OUTER JOIN",
       "INNER JOIN",
-      "CROSS JOIN"
+      "CROSS JOIN",
+      "LEFT OUTER JOIN"
     ],
-    "answer": 1,
-    "explanation": "Unmatched right-side columns become NULL."
+    "answer": 3,
+    "explanation": "A left join keeps every left row. If a match is missing the right side contributes NULLs.",
+    "topic": "9.1"
   },
   {
     "id": 29,
     "q": "Which index structure supports ordered range scans efficiently?",
     "options": [
-      "B+ tree",
       "Unordered hash table",
+      "B+ tree",
       "Stack",
       "FIFO queue"
     ],
-    "answer": 0,
-    "explanation": "B+ tree leaves are ordered and typically linked."
+    "answer": 1,
+    "explanation": "B+ tree leaves are ordered and typically linked.",
+    "topic": "9.5"
   },
   {
     "id": 30,
     "q": "What does SQL COUNT(column) exclude?",
     "options": [
-      "Duplicate values",
-      "Negative values",
+      "NULL values",
       "Zero values",
-      "NULL values"
+      "Duplicate values",
+      "Negative values"
     ],
-    "answer": 3,
-    "explanation": "COUNT(column) counts non-NULL entries."
+    "answer": 0,
+    "explanation": "COUNT(column) skips NULL but retains duplicate non-NULL values. COUNT(*) counts rows regardless of NULLs.",
+    "topic": "9.1"
   },
   {
     "id": 31,
@@ -365,119 +395,129 @@
     "options": [
       "Page fault",
       "Buffer overflow",
-      "Dirty read",
-      "Cache miss"
+      "Cache miss",
+      "Dirty read"
     ],
-    "answer": 2,
-    "explanation": "A dirty read observes data that might roll back."
+    "answer": 3,
+    "explanation": "A dirty read observes data that might roll back.",
+    "topic": "9.2"
   },
   {
     "id": 32,
     "q": "Which technique records changes before modified database pages reach disk?",
     "options": [
-      "Token passing",
-      "Write-ahead logging",
       "Round robin",
-      "Demand paging"
+      "Write-ahead logging",
+      "Demand paging",
+      "Token passing"
     ],
     "answer": 1,
-    "explanation": "WAL ensures recovery information is durable first."
+    "explanation": "WAL ensures recovery information is durable first.",
+    "topic": "9.3"
   },
   {
     "id": 33,
-    "q": "What triggers a page fault?",
+    "q": "Which access can trigger a not-present page fault?",
     "options": [
+      "A successful context switch",
       "Access to a page not currently mapped as present",
-      "Every arithmetic operation",
       "Every cache hit",
-      "A successful context switch"
+      "Every arithmetic operation"
     ],
-    "answer": 0,
-    "explanation": "The OS handles the missing or invalid page mapping."
+    "answer": 1,
+    "explanation": "The OS handles the missing or invalid page mapping.",
+    "topic": "10.3"
   },
   {
     "id": 34,
     "q": "Which replacement policy evicts the least recently accessed page?",
     "options": [
+      "LRU",
       "FIFO",
       "LFU",
-      "Random",
-      "LRU"
+      "Random"
     ],
-    "answer": 3,
-    "explanation": "LRU uses recency rather than arrival or frequency."
+    "answer": 0,
+    "explanation": "LRU uses recency rather than arrival or frequency.",
+    "topic": "10.3"
   },
   {
     "id": 35,
     "q": "Which synchronization primitive counts available resource instances?",
     "options": [
+      "Program counter",
       "Page table",
       "Compiler lexer",
-      "Counting semaphore",
-      "Program counter"
+      "Counting semaphore"
     ],
-    "answer": 2,
-    "explanation": "Its count represents permits."
+    "answer": 3,
+    "explanation": "The counter tracks permits. An acquire consumes one permit and may wait when none remain. A release returns a permit.",
+    "topic": "10.1"
   },
   {
     "id": 36,
     "q": "Which scheduling policy assigns a time quantum?",
     "options": [
-      "Nonpreemptive priority",
       "Round robin",
+      "FCFS",
       "Nonpreemptive SJF",
-      "FCFS"
+      "Nonpreemptive priority"
     ],
-    "answer": 1,
-    "explanation": "Each ready process receives a bounded time slice."
+    "answer": 0,
+    "explanation": "Each ready process receives a bounded time slice.",
+    "topic": "10.2"
   },
   {
     "id": 37,
     "q": "Which file allocation method uses an index block of pointers?",
     "options": [
-      "Indexed allocation",
       "Contiguous allocation",
+      "Sequential scheduling",
       "Linked allocation only",
-      "Sequential scheduling"
+      "Indexed allocation"
     ],
-    "answer": 0,
-    "explanation": "An index stores addresses of file data blocks."
+    "answer": 3,
+    "explanation": "An index stores addresses of file data blocks.",
+    "topic": "10.4"
   },
   {
     "id": 38,
     "q": "Which Boolean identity is correct?",
     "options": [
-      "A + AB = B",
+      "A + AB = A",
       "A + AB = 0",
       "A + AB = AB",
-      "A + AB = A"
+      "A + AB = B"
     ],
-    "answer": 3,
-    "explanation": "Absorption removes the redundant product."
+    "answer": 0,
+    "explanation": "Factor A + AB as A(1+B). Since 1+B is always 1, the expression simplifies to A.",
+    "topic": "3.2"
   },
   {
     "id": 39,
     "q": "Which gate alone is functionally complete?",
     "options": [
-      "Buffer",
-      "AND",
       "NAND",
-      "XOR"
+      "XOR",
+      "Buffer",
+      "AND"
     ],
-    "answer": 2,
-    "explanation": "NAND can implement NOT, AND and OR."
+    "answer": 0,
+    "explanation": "Tying both NAND inputs together gives NOT. Inverting a NAND gives AND, and negating both inputs before NAND gives OR.",
+    "topic": "3.2"
   },
   {
     "id": 40,
     "q": "How many select lines are needed for an 8-to-1 multiplexer?",
     "options": [
-      "8",
       "3",
-      "2",
-      "4"
+      "4",
+      "8",
+      "2"
     ],
-    "answer": 1,
-    "explanation": "Three bits select eight inputs."
+    "answer": 0,
+    "explanation": "Three binary selections encode 2³ = 8 distinct input indices.",
+    "topic": "3.3"
   },
   {
     "id": 41,
@@ -489,323 +529,350 @@
       "10000000"
     ],
     "answer": 0,
-    "explanation": "Invert 00000001 and add one."
+    "explanation": "Start from +1 as 00000001. Inverting yields 11111110 and adding one yields 11111111.",
+    "topic": "2.2"
   },
   {
     "id": 42,
     "q": "Which flip-flop toggles when its T input is high at the active clock edge?",
     "options": [
-      "D flip-flop always",
       "SR latch always",
+      "D flip-flop always",
       "Buffer",
       "T flip-flop"
     ],
     "answer": 3,
-    "explanation": "T=1 complements the previous state."
+    "explanation": "The next state equals T XOR the current state. With T high the output toggles once per active edge.",
+    "topic": "3.4"
   },
   {
     "id": 43,
     "q": "Which hazard occurs when an instruction needs a previous instruction's result?",
     "options": [
-      "Power failure",
       "Disk fragmentation",
+      "Power failure",
       "Data hazard",
       "Structural hazard only"
     ],
     "answer": 2,
-    "explanation": "A dependency can require forwarding or stalling."
+    "explanation": "A dependency can require forwarding or stalling.",
+    "topic": "2.3"
   },
   {
     "id": 44,
     "q": "Which memory is typically volatile?",
     "options": [
-      "EEPROM",
-      "DRAM",
       "Flash",
-      "ROM"
+      "EEPROM",
+      "ROM",
+      "DRAM"
     ],
-    "answer": 1,
-    "explanation": "DRAM requires refresh and power."
+    "answer": 3,
+    "explanation": "DRAM stores charge that leaks away. Refresh preserves it only while power is supplied.",
+    "topic": "3.10"
   },
   {
     "id": 45,
     "q": "Which addressing mode includes the operand value in the instruction?",
     "options": [
-      "Immediate",
       "Indirect",
+      "Immediate",
       "Indexed",
       "Register indirect"
     ],
-    "answer": 0,
-    "explanation": "The instruction directly encodes the constant."
+    "answer": 1,
+    "explanation": "The instruction directly encodes the constant.",
+    "topic": "2.4"
   },
   {
     "id": 46,
     "q": "Which metric is cycles per instruction?",
     "options": [
-      "IPC",
-      "MIPS",
+      "CPI",
       "Bandwidth",
-      "CPI"
+      "IPC",
+      "MIPS"
     ],
-    "answer": 3,
-    "explanation": "CPI measures average clock cycles per instruction."
+    "answer": 0,
+    "explanation": "CPI measures average clock cycles per instruction.",
+    "topic": "2.3"
   },
   {
     "id": 47,
     "q": "Which cache write policy updates lower memory on every write?",
     "options": [
+      "Write-back",
       "Read-around",
       "Demand paging",
-      "Write-through",
-      "Write-back"
+      "Write-through"
     ],
-    "answer": 2,
-    "explanation": "Write-through propagates each write."
+    "answer": 3,
+    "explanation": "Write-through updates the next level for each store, whereas write-back can wait until a dirty line is evicted.",
+    "topic": "2.7"
   },
   {
     "id": 48,
     "q": "Which traversal visits a binary search tree in sorted key order?",
     "options": [
       "Level order",
-      "Inorder",
       "Preorder",
-      "Postorder"
+      "Postorder",
+      "Inorder"
     ],
-    "answer": 1,
-    "explanation": "Left, root, right yields ascending keys."
+    "answer": 3,
+    "explanation": "Left subtree keys are smaller and right keys larger. Visiting left, root, right recursively therefore produces sorted keys.",
+    "topic": "7.3"
   },
   {
     "id": 49,
     "q": "Which algorithm finds shortest paths in an unweighted graph?",
     "options": [
-      "BFS",
-      "DFS alone",
       "Heap sort",
-      "Kruskal"
+      "Kruskal",
+      "DFS alone",
+      "BFS"
     ],
-    "answer": 0,
-    "explanation": "BFS explores by increasing edge distance."
+    "answer": 3,
+    "explanation": "BFS explores by increasing edge distance.",
+    "topic": "7.6"
   },
   {
     "id": 50,
-    "q": "What is the average lookup complexity of a well-designed hash table?",
+    "q": "With uniform hashing and bounded load, which tight expected lookup bound applies?",
     "options": [
-      "O(n log n)",
-      "O(n²)",
+      "O(1)",
       "O(2^n)",
-      "O(1)"
+      "O(n log n)",
+      "O(n²)"
     ],
-    "answer": 3,
-    "explanation": "With controlled load and good hashing, expected lookup is constant."
+    "answer": 0,
+    "explanation": "With controlled load and good hashing, expected lookup is constant.",
+    "topic": "7.5"
   },
   {
     "id": 51,
     "q": "Which structure implements recursive function calls?",
     "options": [
-      "Graph adjacency matrix",
       "Hash set",
       "Stack",
+      "Graph adjacency matrix",
       "Queue"
     ],
-    "answer": 2,
-    "explanation": "Call frames are pushed and popped in LIFO order."
+    "answer": 1,
+    "explanation": "Call frames are pushed and popped in LIFO order.",
+    "topic": "6.3"
   },
   {
     "id": 52,
-    "q": "Which algorithm builds a minimum spanning tree by adding cheapest safe edges?",
+    "q": "Which algorithm scans undirected edges in increasing weight order and joins distinct components?",
     "options": [
+      "Floyd-Warshall",
       "Quickselect",
-      "Kruskal",
       "Binary search",
-      "Floyd-Warshall"
+      "Kruskal"
     ],
-    "answer": 1,
-    "explanation": "Kruskal adds edges without creating cycles."
+    "answer": 3,
+    "explanation": "Kruskal adds edges without creating cycles.",
+    "topic": "7.6"
   },
   {
     "id": 53,
     "q": "Which search strategy uses a heuristic alone to prioritize nodes?",
     "options": [
       "Greedy best-first",
-      "Uniform cost",
       "Breadth-first",
+      "Uniform cost",
       "Iterative deepening"
     ],
     "answer": 0,
-    "explanation": "Greedy best-first ranks nodes by estimated remaining cost."
+    "explanation": "Greedy best-first ranks nodes by estimated remaining cost.",
+    "topic": "11.1"
   },
   {
     "id": 54,
     "q": "Which learning method uses labeled examples?",
     "options": [
-      "Clustering",
-      "Association mining",
+      "Supervised learning",
       "Unsupervised learning",
-      "Supervised learning"
+      "Clustering",
+      "Association mining"
     ],
-    "answer": 3,
-    "explanation": "Labels supply target outputs during training."
+    "answer": 0,
+    "explanation": "Labels supply target outputs during training.",
+    "topic": "11.4"
   },
   {
     "id": 55,
     "q": "Which metric is TP/(TP+FP)?",
     "options": [
-      "Specificity",
-      "Accuracy",
       "Precision",
-      "Recall"
+      "Specificity",
+      "Recall",
+      "Accuracy"
     ],
-    "answer": 2,
-    "explanation": "Precision measures the fraction of positive predictions that are correct."
+    "answer": 0,
+    "explanation": "Precision measures the fraction of positive predictions that are correct.",
+    "topic": "11.4"
   },
   {
     "id": 56,
     "q": "Which technique helps estimate generalization across different training splits?",
     "options": [
-      "Label leakage",
       "Cross-validation",
+      "Label leakage",
       "Training accuracy alone",
       "Data duplication"
     ],
-    "answer": 1,
-    "explanation": "Cross-validation evaluates held-out folds."
+    "answer": 0,
+    "explanation": "Cross-validation evaluates held-out folds.",
+    "topic": "11.4"
   },
   {
     "id": 57,
     "q": "Which game-tree method eliminates branches that cannot change minimax decisions?",
     "options": [
+      "Gradient descent",
       "Alpha-beta pruning",
       "Linear probing",
-      "Gradient descent",
       "Breadth-first traversal alone"
     ],
-    "answer": 0,
-    "explanation": "Alpha and beta bounds identify irrelevant branches."
+    "answer": 1,
+    "explanation": "If a subtree cannot improve the best alternative already available to a player, its remaining branches can be skipped.",
+    "topic": "11.3"
   },
   {
     "id": 58,
     "q": "Which model represents uncertainty using a directed acyclic graph of conditional dependencies?",
     "options": [
+      "Bayesian network",
       "Finite automaton",
       "Linked list",
-      "Binary heap",
-      "Bayesian network"
+      "Binary heap"
     ],
-    "answer": 3,
-    "explanation": "Bayesian networks factor joint probabilities using conditional dependencies."
+    "answer": 0,
+    "explanation": "Bayesian networks factor joint probabilities using conditional dependencies.",
+    "topic": "11.5"
   },
   {
     "id": 59,
     "q": "Which compiler analysis detects incompatible operand types?",
     "options": [
-      "Link loading",
+      "Lexical analysis",
       "Instruction fetching",
       "Semantic analysis",
-      "Lexical analysis"
+      "Link loading"
     ],
     "answer": 2,
-    "explanation": "Semantic analysis checks meaning and type constraints."
+    "explanation": "Semantic analysis checks meaning and type constraints.",
+    "topic": "13.5"
   },
   {
     "id": 60,
     "q": "Which intermediate representation uses at most three addresses per instruction?",
     "options": [
       "HTML",
-      "Three-address code",
+      "Machine stack only",
       "ASCII text",
-      "Machine stack only"
+      "Three-address code"
     ],
-    "answer": 1,
-    "explanation": "Three-address code decomposes expressions into simple operations."
+    "answer": 3,
+    "explanation": "Three-address code decomposes expressions into simple operations.",
+    "topic": "13.7"
   },
   {
     "id": 61,
     "q": "Which optimization evaluates constant expressions at compile time?",
     "options": [
-      "Constant folding",
-      "Paging",
+      "Dynamic linking",
       "Register spilling",
-      "Dynamic linking"
+      "Paging",
+      "Constant folding"
     ],
-    "answer": 0,
-    "explanation": "Constant folding replaces known expressions with their values."
+    "answer": 3,
+    "explanation": "Constant folding replaces known expressions with their values.",
+    "topic": "13.8"
   },
   {
     "id": 62,
     "q": "Which parser constructs a derivation from the start symbol toward input tokens?",
     "options": [
-      "Bottom-up parser",
       "Assembler",
+      "Top-down parser",
       "Linker",
-      "Top-down parser"
+      "Bottom-up parser"
     ],
-    "answer": 3,
-    "explanation": "Top-down parsing expands grammar productions from the start symbol."
+    "answer": 1,
+    "explanation": "Top-down parsing expands grammar productions from the start symbol.",
+    "topic": "13.3"
   },
   {
     "id": 63,
     "q": "Which structure records identifiers and their attributes during compilation?",
     "options": [
+      "Routing table",
       "Page frame",
       "Interrupt vector only",
-      "Symbol table",
-      "Routing table"
+      "Symbol table"
     ],
-    "answer": 2,
-    "explanation": "A symbol table tracks names, types and scope information."
+    "answer": 3,
+    "explanation": "A symbol table tracks names, types and scope information.",
+    "topic": "13.2"
   },
   {
     "id": 64,
     "q": "Which language is not regular?",
     "options": [
       "All binary strings",
+      "(ab)*",
       "{a^n b^n : n >= 0}",
-      "a*",
-      "(ab)*"
+      "a*"
     ],
-    "answer": 1,
-    "explanation": "Matching arbitrary counts requires more memory than finite states provide."
+    "answer": 2,
+    "explanation": "Matching arbitrary counts requires more memory than finite states provide.",
+    "topic": "12.4"
   },
   {
     "id": 65,
     "q": "Which operation preserves regularity?",
     "options": [
-      "Complement",
+      "Halting detection",
       "Arbitrary infinite union",
-      "Unrestricted grammar generation",
-      "Halting detection"
+      "Complement",
+      "Unrestricted grammar generation"
     ],
-    "answer": 0,
-    "explanation": "Regular languages are closed under complement."
+    "answer": 2,
+    "explanation": "Complete the DFA with a sink if necessary. Swap its accepting and rejecting states to recognize the complement.",
+    "topic": "12.3"
   },
   {
     "id": 66,
     "q": "Which problem is undecidable for general Turing machines?",
     "options": [
       "Sorting finite integers",
+      "Halting problem",
       "Checking DFA acceptance",
-      "Adding integers",
-      "Halting problem"
+      "Adding integers"
     ],
-    "answer": 3,
-    "explanation": "No algorithm decides halting for every machine-input pair."
+    "answer": 1,
+    "explanation": "No algorithm decides halting for every machine-input pair.",
+    "topic": "12.9"
   },
   {
     "id": 67,
     "q": "What does a context-free grammar production have on its left side?",
     "options": [
-      "Exactly two terminals",
-      "Only the empty string",
       "One nonterminal",
-      "Any string of terminals"
+      "Any string of terminals",
+      "Only the empty string",
+      "Exactly two terminals"
     ],
-    "answer": 2,
-    "explanation": "A CFG rewrites a single nonterminal."
+    "answer": 0,
+    "explanation": "A context-free production replaces one nonterminal independently of the neighbouring symbols, as in S → aSb.",
+    "topic": "12.5"
   },
   {
     "id": 68,
-    "q": "Which class contains decision problems verifiable in polynomial time given a certificate?",
+    "q": "Which class is defined by polynomial-time verification of polynomial-length certificates for yes instances?",
     "options": [
       "Undecidable problems",
       "NP",
@@ -813,103 +880,112 @@
       "Regular languages only"
     ],
     "answer": 1,
-    "explanation": "NP is characterized by polynomial-time certificate verification."
+    "explanation": "NP is characterized by polynomial-time certificate verification.",
+    "topic": "12.10"
   },
   {
     "id": 69,
     "q": "Which cryptographic property prevents undetected message modification?",
     "options": [
-      "Integrity",
-      "Availability",
       "Compression",
-      "Anonymity"
+      "Integrity",
+      "Anonymity",
+      "Availability"
     ],
-    "answer": 0,
-    "explanation": "Integrity protects against unauthorized alteration."
+    "answer": 1,
+    "explanation": "Integrity protects against unauthorized alteration.",
+    "topic": "15.9"
   },
   {
     "id": 70,
     "q": "Which attack is mitigated by parameterized SQL queries?",
     "options": [
-      "Physical theft",
-      "Power outage",
       "DNS failure",
-      "SQL injection"
+      "Physical theft",
+      "SQL injection",
+      "Power outage"
     ],
-    "answer": 3,
-    "explanation": "Bound parameters keep user data separate from SQL syntax."
+    "answer": 2,
+    "explanation": "Bound parameters keep user data separate from SQL syntax.",
+    "topic": "9.8"
   },
   {
     "id": 71,
     "q": "Which access principle grants only necessary permissions?",
     "options": [
-      "Shared credentials",
+      "Default administrator",
       "Open access",
-      "Least privilege",
-      "Default administrator"
+      "Shared credentials",
+      "Least privilege"
     ],
-    "answer": 2,
-    "explanation": "Least privilege limits access to required operations."
+    "answer": 3,
+    "explanation": "Least privilege limits access to required operations.",
+    "topic": "10.6"
   },
   {
     "id": 72,
     "q": "Which cryptographic primitive uses a shared secret to authenticate a message?",
     "options": [
       "Plain SHA-256 alone",
-      "HMAC",
       "Unkeyed checksum",
+      "HMAC",
       "Base64"
     ],
-    "answer": 1,
-    "explanation": "HMAC combines a secret key with a hash function."
+    "answer": 2,
+    "explanation": "HMAC combines a secret key with a hash function.",
+    "topic": "15.9"
   },
   {
     "id": 73,
     "q": "Which security mechanism requires independent authentication factors?",
     "options": [
-      "MFA",
+      "CAPTCHA alone",
       "Single password reuse",
       "Public username",
-      "CAPTCHA alone"
+      "MFA"
     ],
-    "answer": 0,
-    "explanation": "MFA combines factors such as knowledge and possession."
+    "answer": 3,
+    "explanation": "MFA combines factors such as knowledge and possession.",
+    "topic": "10.6"
   },
   {
     "id": 74,
     "q": "Which development model emphasizes short iterations and feedback?",
     "options": [
-      "Strict waterfall",
-      "Big bang only",
       "Code-and-fix only",
-      "Agile"
+      "Big bang only",
+      "Agile",
+      "Strict waterfall"
     ],
-    "answer": 3,
-    "explanation": "Agile adapts through iterative delivery and feedback."
+    "answer": 2,
+    "explanation": "Agile adapts through iterative delivery and feedback.",
+    "topic": "8.1"
   },
   {
     "id": 75,
     "q": "Which UML diagram depicts interactions ordered over time?",
     "options": [
-      "Deployment diagram",
       "Package diagram",
+      "Deployment diagram",
       "Sequence diagram",
       "Class diagram"
     ],
     "answer": 2,
-    "explanation": "Sequence diagrams show messages between lifelines."
+    "explanation": "Sequence diagrams show messages between lifelines.",
+    "topic": "8.3"
   },
   {
     "id": 76,
     "q": "Which testing level checks interactions between components?",
     "options": [
       "Static formatting",
-      "Integration testing",
       "Unit testing only",
+      "Integration testing",
       "Acceptance testing only"
     ],
-    "answer": 1,
-    "explanation": "Integration testing targets interfaces and combined behavior."
+    "answer": 2,
+    "explanation": "Integration testing targets interfaces and combined behavior.",
+    "topic": "8.5"
   },
   {
     "id": 77,
@@ -921,31 +997,34 @@
       "Code duplication"
     ],
     "answer": 0,
-    "explanation": "Single responsibility groups related responsibilities."
+    "explanation": "Keep code that changes for one reason together. Separate a payroll rule from the format of the printed payslip.",
+    "topic": "8.4"
   },
   {
     "id": 78,
     "q": "Which metric counts independent control-flow paths?",
     "options": [
-      "Disk capacity",
-      "Network latency",
+      "Cyclomatic complexity",
       "Lines of comments",
-      "Cyclomatic complexity"
+      "Network latency",
+      "Disk capacity"
     ],
-    "answer": 3,
-    "explanation": "Cyclomatic complexity measures control-flow structure."
+    "answer": 0,
+    "explanation": "For one connected control-flow graph, E − N + 2 counts independent paths. A straight-line program has complexity one.",
+    "topic": "8.5"
   },
   {
     "id": 79,
     "q": "Which transmission impairment reduces signal strength?",
     "options": [
+      "Multiplexing",
       "Modulation",
-      "Encoding",
       "Attenuation",
-      "Multiplexing"
+      "Encoding"
     ],
     "answer": 2,
-    "explanation": "Attenuation is signal power loss."
+    "explanation": "Attenuation reduces received signal power with distance. A drop from 10 mW to 1 mW represents 10 dB loss.",
+    "topic": "5.4"
   },
   {
     "id": 80,
@@ -957,403 +1036,437 @@
       "De Morgan"
     ],
     "answer": 1,
-    "explanation": "The sampling rate must exceed twice the highest frequency for ideal reconstruction."
+    "explanation": "The sampling rate must exceed twice the highest frequency for ideal reconstruction.",
+    "topic": "3.9"
   },
   {
     "id": 81,
     "q": "Which device converts digital samples into an analog signal?",
     "options": [
-      "DAC",
       "ADC",
+      "Comparator only",
       "Multiplexer only",
-      "Comparator only"
+      "DAC"
     ],
-    "answer": 0,
-    "explanation": "A digital-to-analog converter produces analog output."
+    "answer": 3,
+    "explanation": "A digital-to-analog converter produces analog output.",
+    "topic": "3.9"
   },
   {
     "id": 82,
     "q": "Which law states that algebraic currents at a circuit node sum to zero?",
     "options": [
-      "Ohm law",
       "Faraday law",
       "Coulomb law",
-      "Kirchhoff current law"
+      "Kirchhoff current law",
+      "Ohm law"
     ],
-    "answer": 3,
-    "explanation": "Charge conservation implies zero net current at a node."
+    "answer": 2,
+    "explanation": "Charge conservation implies zero net current at a node.",
+    "topic": "4.1.1"
   },
   {
     "id": 83,
     "q": "Which circuit law relates voltage, current and resistance?",
     "options": [
-      "Gauss's law",
       "Snell's law",
+      "Lenz's law",
       "Ohm's law",
-      "Lenz's law"
+      "Gauss's law"
     ],
     "answer": 2,
-    "explanation": "For an ohmic resistor V=IR."
+    "explanation": "For an ohmic resistor at fixed conditions V=IR. Doubling voltage at constant resistance doubles current.",
+    "topic": "4.1.1"
   },
   {
     "id": 84,
     "q": "What is the equivalent resistance of 6 ohms and 3 ohms in parallel?",
     "options": [
-      "18 ohms",
+      "3 ohms",
       "2 ohms",
-      "9 ohms",
-      "3 ohms"
+      "18 ohms",
+      "9 ohms"
     ],
     "answer": 1,
-    "explanation": "R=6×3/(6+3)=2 ohms."
+    "explanation": "Parallel conductances add. The reciprocal of 1/6 + 1/3 is 2 ohms.",
+    "topic": "4.1.1"
   },
   {
     "id": 85,
     "q": "What is the power dissipated by a 10-ohm resistor carrying 2 A?",
     "options": [
-      "40 W",
       "20 W",
+      "40 W",
       "5 W",
       "100 W"
     ],
-    "answer": 0,
-    "explanation": "P=I²R=4×10=40 W."
+    "answer": 1,
+    "explanation": "Using P = I²R gives 2² × 10 = 40 W. Current must be squared.",
+    "topic": "4.1.1"
   },
   {
     "id": 86,
     "q": "What quantity cannot change instantaneously across an ideal capacitor with finite current?",
     "options": [
-      "Current",
-      "Resistance",
+      "Voltage",
       "Frequency",
-      "Voltage"
+      "Current",
+      "Resistance"
     ],
-    "answer": 3,
-    "explanation": "i=C dv/dt; a voltage jump would require impulse current."
+    "answer": 0,
+    "explanation": "i=C dv/dt; a voltage jump would require impulse current.",
+    "topic": "4.1.4"
   },
   {
     "id": 87,
     "q": "What quantity cannot change instantaneously through an ideal inductor with finite voltage?",
     "options": [
-      "Resistance",
-      "Capacitance",
       "Current",
-      "Voltage"
+      "Voltage",
+      "Resistance",
+      "Capacitance"
     ],
-    "answer": 2,
-    "explanation": "v=L di/dt; a current jump requires impulse voltage."
+    "answer": 0,
+    "explanation": "v=L di/dt; a current jump requires impulse voltage.",
+    "topic": "4.1.4"
   },
   {
     "id": 88,
     "q": "Which semiconductor junction is commonly used for rectification?",
     "options": [
       "Quartz crystal",
-      "PN junction diode",
+      "Inductor",
       "Ideal transformer",
-      "Inductor"
+      "PN junction diode"
     ],
-    "answer": 1,
-    "explanation": "A diode conducts preferentially in one direction."
+    "answer": 3,
+    "explanation": "A diode conducts preferentially in one direction.",
+    "topic": "4.2.1"
   },
   {
     "id": 89,
     "q": "Which transistor terminal controls a MOSFET channel?",
     "options": [
-      "Gate",
+      "Body diode",
       "Drain",
-      "Source",
-      "Body diode"
+      "Gate",
+      "Source"
     ],
-    "answer": 0,
-    "explanation": "Gate voltage controls channel conduction."
+    "answer": 2,
+    "explanation": "Gate voltage controls channel conduction.",
+    "topic": "4.2.1"
   },
   {
     "id": 90,
     "q": "Which amplifier configuration ideally has voltage gain -Rf/Rin?",
     "options": [
-      "Voltage follower",
       "Noninverting op-amp",
+      "Inverting op-amp",
       "Comparator",
-      "Inverting op-amp"
+      "Voltage follower"
     ],
-    "answer": 3,
-    "explanation": "Negative feedback gives the inverting gain ratio."
+    "answer": 1,
+    "explanation": "The ideal inverting node is at virtual ground. Equal input and feedback currents give Vout/Vin = −Rf/Rin.",
+    "topic": "4.2.6"
   },
   {
     "id": 91,
     "q": "Which modulation changes carrier frequency with the message?",
     "options": [
+      "AM",
       "ASK only",
       "PCM",
-      "FM",
-      "AM"
+      "FM"
     ],
-    "answer": 2,
-    "explanation": "Frequency modulation varies instantaneous carrier frequency."
+    "answer": 3,
+    "explanation": "Frequency modulation varies instantaneous carrier frequency.",
+    "topic": "5.2"
   },
   {
     "id": 92,
     "q": "Which multiplexing method assigns separate frequency bands?",
     "options": [
+      "Statistical time sharing only",
       "Packet fragmentation",
       "FDM",
-      "TDM",
-      "Statistical time sharing only"
+      "TDM"
     ],
-    "answer": 1,
-    "explanation": "FDM carries channels in different frequency bands."
+    "answer": 2,
+    "explanation": "FDM carries channels in different frequency bands.",
+    "topic": "5.1"
   },
   {
     "id": 93,
     "q": "Which coding technique detects all single-bit errors using one extra bit?",
     "options": [
-      "Parity",
       "Plain ASCII",
-      "NRZ alone",
-      "Manchester alone"
+      "Parity",
+      "Manchester alone",
+      "NRZ alone"
     ],
-    "answer": 0,
-    "explanation": "A single bit flip changes parity."
+    "answer": 1,
+    "explanation": "One flipped bit changes an even count of ones to odd or vice versa. Two flips may cancel the parity change.",
+    "topic": "5.3"
   },
   {
     "id": 94,
     "q": "What does Shannon capacity depend on for an AWGN channel?",
     "options": [
       "Cable color",
-      "Packet sequence only",
       "MAC address",
+      "Packet sequence only",
       "Bandwidth and signal-to-noise ratio"
     ],
     "answer": 3,
-    "explanation": "C=B log2(1+S/N)."
+    "explanation": "Shannon capacity is B log₂(1+S/N), with bandwidth in hertz and the signal-to-noise ratio in linear units.",
+    "topic": "5.4"
   },
   {
     "id": 95,
     "q": "Which protocol is commonly used to synchronize network clocks?",
     "options": [
-      "POP3",
+      "FTP",
       "ARP",
       "NTP",
-      "FTP"
+      "POP3"
     ],
     "answer": 2,
-    "explanation": "Network Time Protocol exchanges timing information."
+    "explanation": "Network Time Protocol exchanges timing information.",
+    "topic": "1.5"
   },
   {
     "id": 96,
     "q": "Which IPv6 address is the loopback address?",
     "options": [
       "fe80::",
-      "::1",
       "::",
+      "::1",
       "ff02::1"
     ],
-    "answer": 1,
-    "explanation": "::1 denotes the local host."
+    "answer": 2,
+    "explanation": "The compressed IPv6 loopback address ::1 routes to the same host. The address :: is unspecified.",
+    "topic": "1.3"
   },
   {
     "id": 97,
     "q": "Which network device forwards packets between IP subnets?",
     "options": [
-      "Router",
-      "Repeater",
+      "Patch panel",
       "Passive hub",
-      "Patch panel"
+      "Router",
+      "Repeater"
     ],
-    "answer": 0,
-    "explanation": "Routers forward using network-layer destinations."
+    "answer": 2,
+    "explanation": "Routers forward using network-layer destinations.",
+    "topic": "1.3"
   },
   {
     "id": 98,
     "q": "Which TCP mechanism establishes a connection?",
     "options": [
-      "ARP broadcast only",
       "DNS recursion",
+      "Three-way handshake",
       "CRC calculation",
-      "Three-way handshake"
+      "ARP broadcast only"
     ],
-    "answer": 3,
-    "explanation": "SYN, SYN-ACK and ACK establish connection state."
+    "answer": 1,
+    "explanation": "SYN, SYN-ACK and ACK establish connection state.",
+    "topic": "1.4"
   },
   {
     "id": 99,
     "q": "Which DNS record identifies a mail exchanger?",
     "options": [
-      "SOA only",
-      "CNAME only",
       "MX",
-      "AAAA"
+      "AAAA",
+      "CNAME only",
+      "SOA only"
     ],
-    "answer": 2,
-    "explanation": "MX identifies mail servers for a domain."
+    "answer": 0,
+    "explanation": "MX identifies mail servers for a domain.",
+    "topic": "1.5"
   },
   {
     "id": 100,
     "q": "Which OSI layer handles end-to-end transport?",
     "options": [
-      "Layer 7",
-      "Layer 4",
+      "Layer 2",
       "Layer 1",
-      "Layer 2"
+      "Layer 4",
+      "Layer 7"
     ],
-    "answer": 1,
-    "explanation": "The transport layer provides process-to-process communication."
+    "answer": 2,
+    "explanation": "The transport layer provides process-to-process communication.",
+    "topic": "1.1"
   },
   {
     "id": 101,
     "q": "Which database constraint uniquely identifies a row and prohibits NULL?",
     "options": [
-      "Primary key",
-      "Default",
       "Check only",
-      "Foreign key only"
+      "Default",
+      "Foreign key only",
+      "Primary key"
     ],
-    "answer": 0,
-    "explanation": "Primary keys enforce uniqueness and non-nullness."
+    "answer": 3,
+    "explanation": "Primary keys enforce uniqueness and non-nullness.",
+    "topic": "9.1"
   },
   {
     "id": 102,
     "q": "Which relational operation selects rows satisfying a predicate?",
     "options": [
+      "Selection",
       "Projection",
       "Cartesian product",
-      "Rename",
-      "Selection"
+      "Rename"
     ],
-    "answer": 3,
-    "explanation": "Selection filters tuples."
+    "answer": 0,
+    "explanation": "Selection restricts rows by a predicate. Projection instead chooses columns of a relation.",
+    "topic": "9.1"
   },
   {
     "id": 103,
     "q": "Which SQL operation combines result sets and removes duplicates by default?",
     "options": [
       "CROSS JOIN",
-      "UPDATE",
       "UNION",
+      "UPDATE",
       "UNION ALL"
     ],
-    "answer": 2,
-    "explanation": "UNION applies set semantics unless ALL is specified."
+    "answer": 1,
+    "explanation": "UNION applies set semantics unless ALL is specified.",
+    "topic": "9.1"
   },
   {
     "id": 104,
     "q": "Which isolation anomaly involves a repeated query returning newly inserted matching rows?",
     "options": [
-      "Deadlock only",
-      "Phantom read",
       "Dirty write",
-      "Lost packet"
+      "Deadlock only",
+      "Lost packet",
+      "Phantom read"
     ],
-    "answer": 1,
-    "explanation": "Phantoms change the matching row set."
+    "answer": 3,
+    "explanation": "When a repeated predicate finds newly inserted rows, the set changes. A nonrepeatable read instead changes an existing row.",
+    "topic": "9.2"
   },
   {
     "id": 105,
     "q": "Which database design technique reduces redundant dependencies?",
     "options": [
-      "Normalization",
-      "Replication",
       "Encryption",
-      "Sharding only"
+      "Sharding only",
+      "Replication",
+      "Normalization"
     ],
-    "answer": 0,
-    "explanation": "Normalization decomposes relations according to dependencies."
+    "answer": 3,
+    "explanation": "Normalization decomposes relations according to dependencies.",
+    "topic": "9.1"
   },
   {
     "id": 106,
     "q": "Which OS concept provides a private execution context with its own address space?",
     "options": [
+      "Interrupt vector",
       "Mutex",
       "File descriptor",
-      "Interrupt vector",
       "Process"
     ],
     "answer": 3,
-    "explanation": "A process owns an address space and execution resources."
+    "explanation": "A process owns an address space and execution resources.",
+    "topic": "10.1"
   },
   {
     "id": 107,
-    "q": "Which threads within one process normally share memory?",
+    "q": "Which threads normally share the virtual address space of a process?",
     "options": [
-      "No threads",
       "Only terminated threads",
       "All threads in that process",
+      "No threads",
       "Only kernel threads across all processes"
     ],
-    "answer": 2,
-    "explanation": "Threads share process address space but have separate stacks."
+    "answer": 1,
+    "explanation": "Threads share process address space but have separate stacks.",
+    "topic": "10.1"
   },
   {
     "id": 108,
     "q": "Which mechanism changes execution from one scheduled task to another?",
     "options": [
-      "Static linking",
-      "Context switch",
       "Page compression",
-      "Disk formatting"
+      "Disk formatting",
+      "Static linking",
+      "Context switch"
     ],
-    "answer": 1,
-    "explanation": "The scheduler saves and restores execution state."
+    "answer": 3,
+    "explanation": "The scheduler saves and restores execution state.",
+    "topic": "10.2"
   },
   {
     "id": 109,
     "q": "Which memory allocation problem leaves unusable gaps between variable-sized allocations?",
     "options": [
       "External fragmentation",
-      "Internal fragmentation only",
       "Cache coherence",
-      "Thrashing only"
+      "Thrashing only",
+      "Internal fragmentation only"
     ],
     "answer": 0,
-    "explanation": "Free space is split into noncontiguous holes."
+    "explanation": "Free space is split into noncontiguous holes.",
+    "topic": "10.3"
   },
   {
     "id": 110,
     "q": "What is thrashing in virtual memory?",
     "options": [
       "Fast cache hits",
-      "Successful compilation",
+      "Excessive paging with little useful execution",
       "Disk encryption",
-      "Excessive paging with little useful execution"
+      "Successful compilation"
     ],
-    "answer": 3,
-    "explanation": "Insufficient resident working sets cause repeated faults."
+    "answer": 1,
+    "explanation": "Insufficient resident working sets cause repeated faults.",
+    "topic": "10.3"
   },
   {
     "id": 111,
     "q": "Which data structure efficiently implements a priority queue?",
     "options": [
-      "FIFO queue only",
       "Call stack only",
       "Binary heap",
-      "Unsorted linked list only"
+      "Unsorted linked list only",
+      "FIFO queue only"
     ],
-    "answer": 2,
-    "explanation": "A heap supports efficient priority insertion and removal."
+    "answer": 1,
+    "explanation": "A heap supports efficient priority insertion and removal.",
+    "topic": "7.4"
   },
   {
     "id": 112,
-    "q": "What is the worst-case time of binary search on a sorted random-access array?",
+    "q": "Which tight worst-case growth rate applies to binary search on a sorted random-access array?",
     "options": [
-      "O(1)",
-      "O(log n)",
+      "O(n²)",
       "O(n)",
-      "O(n²)"
+      "O(1)",
+      "O(log n)"
     ],
-    "answer": 1,
-    "explanation": "Each comparison halves the remaining search range."
+    "answer": 3,
+    "explanation": "Each comparison halves the remaining search range.",
+    "topic": "7.1"
   },
   {
     "id": 113,
     "q": "Which C++ feature enables runtime polymorphism?",
     "options": [
-      "Virtual functions",
       "Macros",
-      "Namespaces",
-      "Templates alone"
+      "Templates alone",
+      "Virtual functions",
+      "Namespaces"
     ],
-    "answer": 0,
-    "explanation": "Virtual dispatch selects the overriding implementation at runtime."
+    "answer": 2,
+    "explanation": "Virtual dispatch selects the overriding implementation at runtime.",
+    "topic": "6.4"
   },
   {
     "id": 114,
@@ -1365,31 +1478,34 @@
       "RAII"
     ],
     "answer": 3,
-    "explanation": "RAII ties resource lifetime to object lifetime."
+    "explanation": "RAII ties resource lifetime to object lifetime.",
+    "topic": "6.3"
   },
   {
     "id": 115,
     "q": "Which Java keyword prevents a class from being subclassed?",
     "options": [
       "volatile",
-      "transient",
       "final",
-      "static"
+      "static",
+      "transient"
     ],
-    "answer": 2,
-    "explanation": "A final class cannot be extended."
+    "answer": 1,
+    "explanation": "Java rejects a subclass declaration extending a final class. A final method restricts overriding rather than inheritance of the class.",
+    "topic": "6.4"
   },
   {
     "id": 116,
     "q": "Which Python collection is immutable?",
     "options": [
-      "set",
-      "tuple",
       "list",
+      "tuple",
+      "set",
       "dict"
     ],
     "answer": 1,
-    "explanation": "Tuple elements cannot be reassigned."
+    "explanation": "A tuple cannot have an element replaced by assignment. A mutable object held inside it can still change.",
+    "topic": "6.1"
   },
   {
     "id": 117,
@@ -1397,59 +1513,64 @@
     "options": [
       "unique_ptr",
       "shared_ptr",
-      "weak_ptr",
-      "Raw reference"
+      "Raw reference",
+      "weak_ptr"
     ],
     "answer": 0,
-    "explanation": "unique_ptr transfers rather than copies ownership."
+    "explanation": "unique_ptr transfers rather than copies ownership.",
+    "topic": "6.4"
   },
   {
     "id": 118,
     "q": "Which operation on a stack removes its top element?",
     "options": [
-      "enqueue",
-      "peek",
       "insert at rear",
-      "pop"
+      "pop",
+      "peek",
+      "enqueue"
     ],
-    "answer": 3,
-    "explanation": "Pop removes the most recently pushed element."
+    "answer": 1,
+    "explanation": "Pop removes the most recently pushed element.",
+    "topic": "7.2"
   },
   {
     "id": 119,
     "q": "Which graph algorithm permits negative edges and detects reachable negative cycles?",
     "options": [
-      "Prim",
-      "Binary search",
       "Bellman-Ford",
-      "Dijkstra"
+      "Prim",
+      "Dijkstra",
+      "Binary search"
     ],
-    "answer": 2,
-    "explanation": "Repeated relaxation detects further improvements after V-1 passes."
+    "answer": 0,
+    "explanation": "Repeated relaxation detects further improvements after V-1 passes.",
+    "topic": "7.6"
   },
   {
     "id": 120,
     "q": "Which sorting algorithm is stable in its standard implementation?",
     "options": [
-      "In-place quicksort",
-      "Insertion sort",
+      "Selection sort",
       "Heap sort",
-      "Selection sort"
+      "Insertion sort",
+      "In-place quicksort"
     ],
-    "answer": 1,
-    "explanation": "Insertion sort preserves equal-key order when shifting only greater keys."
+    "answer": 2,
+    "explanation": "Insertion sort preserves equal-key order when shifting only greater keys.",
+    "topic": "7.7"
   },
   {
     "id": 121,
     "q": "Which tree maintains balance factors of -1, 0 or 1?",
     "options": [
       "AVL tree",
-      "Ordinary BST",
       "Trie",
+      "Ordinary BST",
       "Binary heap"
     ],
     "answer": 0,
-    "explanation": "AVL rotations maintain subtree height differences of at most one."
+    "explanation": "AVL rotations maintain subtree height differences of at most one.",
+    "topic": "7.3"
   },
   {
     "id": 122,
@@ -1457,215 +1578,233 @@
     "options": [
       "Merge sort",
       "Counting sort",
-      "Radix sort",
-      "Quicksort"
+      "Quicksort",
+      "Radix sort"
     ],
-    "answer": 3,
-    "explanation": "Partitioning separates elements around a chosen pivot."
+    "answer": 2,
+    "explanation": "Partitioning separates elements around a chosen pivot.",
+    "topic": "7.7"
   },
   {
     "id": 123,
     "q": "Which technique stores results of overlapping subproblems?",
     "options": [
-      "Linear probing",
-      "Packet switching",
+      "Random sampling",
       "Memoization",
-      "Random sampling"
+      "Linear probing",
+      "Packet switching"
     ],
-    "answer": 2,
-    "explanation": "Memoization caches computed subproblem results."
+    "answer": 1,
+    "explanation": "Memoization caches computed subproblem results.",
+    "topic": "7.4"
   },
   {
     "id": 124,
     "q": "Which graph representation uses O(V²) space?",
     "options": [
-      "Sparse incidence list",
-      "Adjacency matrix",
       "Adjacency list",
-      "Edge list"
+      "Adjacency matrix",
+      "Edge list",
+      "Sparse incidence list"
     ],
     "answer": 1,
-    "explanation": "A matrix allocates one entry per ordered vertex pair."
+    "explanation": "A matrix allocates one entry per ordered vertex pair.",
+    "topic": "7.6"
   },
   {
     "id": 125,
     "q": "Which graphics algorithm clips lines using region outcodes?",
     "options": [
       "Cohen-Sutherland",
+      "Phong shading",
       "Bresenham",
-      "Flood fill",
-      "Phong shading"
+      "Flood fill"
     ],
     "answer": 0,
-    "explanation": "Outcodes support trivial acceptance and rejection."
+    "explanation": "Outcodes support trivial acceptance and rejection.",
+    "topic": "14.6"
   },
   {
     "id": 126,
     "q": "Which transformation preserves distances and angles?",
     "options": [
-      "Nonuniform scaling",
       "Shearing",
+      "Rotation",
       "Perspective projection",
-      "Rotation"
+      "Nonuniform scaling"
     ],
-    "answer": 3,
-    "explanation": "A rotation is a rigid transformation."
+    "answer": 1,
+    "explanation": "Rotation preserves dot products between displacement vectors, so lengths and angles are unchanged.",
+    "topic": "14.6"
   },
   {
     "id": 127,
     "q": "Which graphics technique determines visible surfaces using depth values?",
     "options": [
-      "Texture wrapping",
-      "Line clipping",
       "Z-buffering",
-      "Flood fill"
+      "Flood fill",
+      "Line clipping",
+      "Texture wrapping"
     ],
-    "answer": 2,
-    "explanation": "The depth buffer retains the nearest visible fragment."
+    "answer": 0,
+    "explanation": "The depth buffer retains the nearest visible fragment.",
+    "topic": "14.10"
   },
   {
     "id": 128,
     "q": "Which image operation typically reduces high-frequency noise?",
     "options": [
-      "Threshold inversion",
-      "Low-pass filtering",
       "High-pass filtering",
-      "Edge sharpening"
+      "Edge sharpening",
+      "Low-pass filtering",
+      "Threshold inversion"
     ],
-    "answer": 1,
-    "explanation": "Low-pass filters attenuate rapid intensity changes."
+    "answer": 2,
+    "explanation": "Low-pass filters attenuate rapid intensity changes.",
+    "topic": "15.13"
   },
   {
     "id": 129,
-    "q": "Which image representation stores a histogram of intensity frequencies?",
+    "q": "Which summary counts the pixels at each gray level?",
     "options": [
-      "Intensity histogram",
       "Depth buffer",
+      "Run queue",
       "Vector path",
-      "Run queue"
+      "Intensity histogram"
     ],
-    "answer": 0,
-    "explanation": "A histogram counts pixels at each intensity."
+    "answer": 3,
+    "explanation": "A histogram counts pixels at each intensity.",
+    "topic": "15.13"
   },
   {
     "id": 130,
     "q": "Which compression technique is lossless?",
     "options": [
-      "Standard lossy JPEG",
-      "Lossy MP3",
       "Quantization alone",
-      "Huffman coding"
+      "Lossy MP3",
+      "Huffman coding",
+      "Standard lossy JPEG"
     ],
-    "answer": 3,
-    "explanation": "Huffman codes preserve symbols exactly."
+    "answer": 2,
+    "explanation": "A prefix-free Huffman code decodes to the original symbols exactly. Shorter codes are assigned to frequent symbols.",
+    "topic": "15.14"
   },
   {
     "id": 131,
     "q": "Which distributed systems property means replicas eventually converge without new updates?",
     "options": [
-      "Mutual exclusion",
       "Hard real-time scheduling",
+      "Mutual exclusion",
       "Eventual consistency",
       "Strict isolation"
     ],
     "answer": 2,
-    "explanation": "Replicas converge once updates cease and propagation completes."
+    "explanation": "Replicas converge once updates cease and propagation completes.",
+    "topic": "1.6"
   },
   {
     "id": 132,
-    "q": "Which distributed clock captures causal ordering through logical counters?",
+    "q": "Which logical clock respects happens-before order but cannot by itself identify concurrent events?",
     "options": [
-      "CPU cycle counter",
       "Lamport clock",
-      "Quartz oscillator alone",
-      "Wall clock only"
+      "CPU cycle counter",
+      "Wall clock only",
+      "Quartz oscillator alone"
     ],
-    "answer": 1,
-    "explanation": "If one event happens before another, its Lamport timestamp is smaller."
+    "answer": 0,
+    "explanation": "Causal order implies increasing Lamport timestamps. The reverse implication fails because unrelated events may also have different timestamps.",
+    "topic": "10.5"
   },
   {
     "id": 133,
     "q": "Which protocol coordinates atomic commit across distributed participants?",
     "options": [
-      "Two-phase commit",
+      "Round robin",
       "TCP slow start",
-      "ARP",
-      "Round robin"
+      "Two-phase commit",
+      "ARP"
     ],
-    "answer": 0,
-    "explanation": "Participants prepare before a coordinator issues commit or abort."
+    "answer": 2,
+    "explanation": "Participants prepare before a coordinator issues commit or abort.",
+    "topic": "9.6"
   },
   {
     "id": 134,
     "q": "Which parallel computing law bounds speedup due to serial work?",
     "options": [
       "Ohm's law",
+      "Amdahl's law",
       "Little's law",
-      "Moore's law",
-      "Amdahl's law"
+      "Moore's law"
     ],
-    "answer": 3,
-    "explanation": "The serial fraction limits maximum speedup."
+    "answer": 1,
+    "explanation": "The serial fraction limits maximum speedup.",
+    "topic": "15.2"
   },
   {
     "id": 135,
     "q": "Which embedded component resets a system when software stops servicing it?",
     "options": [
-      "Multiplexer",
-      "Voltage divider",
       "Watchdog timer",
-      "DAC"
+      "DAC",
+      "Voltage divider",
+      "Multiplexer"
     ],
-    "answer": 2,
-    "explanation": "A watchdog expires if not periodically refreshed."
+    "answer": 0,
+    "explanation": "A watchdog expires if not periodically refreshed.",
+    "topic": "15.12"
   },
   {
     "id": 136,
     "q": "Which interface commonly uses SDA and SCL lines?",
     "options": [
-      "RS-232",
+      "SPI",
       "I2C",
-      "UART",
-      "SPI"
+      "RS-232",
+      "UART"
     ],
     "answer": 1,
-    "explanation": "I2C uses serial data and serial clock lines."
+    "explanation": "I2C uses serial data and serial clock lines.",
+    "topic": "15.12"
   },
   {
     "id": 137,
     "q": "Which system must meet deadlines to avoid unacceptable failure?",
     "options": [
-      "Hard real-time system",
       "Batch system",
+      "Hard real-time system",
       "Best-effort system",
       "Offline archive"
     ],
-    "answer": 0,
-    "explanation": "Hard real-time correctness includes meeting deadlines."
+    "answer": 1,
+    "explanation": "Hard real-time correctness includes meeting deadlines.",
+    "topic": "15.12"
   },
   {
     "id": 138,
     "q": "Which GIS data model represents features as points, lines and polygons?",
     "options": [
       "Raster",
-      "Audio stream",
+      "Vector",
       "Relational tuple only",
-      "Vector"
+      "Audio stream"
     ],
-    "answer": 3,
-    "explanation": "Vector geometry encodes discrete spatial features."
+    "answer": 1,
+    "explanation": "Vector geometry encodes discrete spatial features.",
+    "topic": "15.16"
   },
   {
     "id": 139,
     "q": "Which GIS operation combines spatial layers based on overlapping geometry?",
     "options": [
-      "Hashing",
       "Tokenization",
       "Overlay",
+      "Hashing",
       "Sorting"
     ],
-    "answer": 2,
-    "explanation": "Overlay computes spatial relationships between layers."
+    "answer": 1,
+    "explanation": "Overlay computes spatial relationships between layers.",
+    "topic": "15.16"
   },
   {
     "id": 140,
@@ -1677,30 +1816,1333 @@
       "Passive radiometer"
     ],
     "answer": 1,
-    "explanation": "Active sensors transmit energy and measure its return."
+    "explanation": "Active sensors transmit energy and measure its return.",
+    "topic": "15.16"
   },
   {
     "id": 141,
     "q": "Which satellite navigation measurement estimates distance using signal travel time?",
     "options": [
-      "Pseudorange",
-      "Azimuth alone",
       "Pixel intensity",
-      "Magnetic flux"
+      "Magnetic flux",
+      "Azimuth alone",
+      "Pseudorange"
     ],
-    "answer": 0,
-    "explanation": "Travel time multiplied by light speed gives a range estimate with clock errors."
+    "answer": 3,
+    "explanation": "Travel time multiplied by light speed gives a range estimate with clock errors.",
+    "topic": "15.16"
   },
   {
     "id": 142,
     "q": "Which e-commerce security protocol protects HTTP traffic in transit?",
     "options": [
-      "FTP",
+      "TLS",
       "ARP",
       "Telnet",
-      "TLS"
+      "FTP"
+    ],
+    "answer": 0,
+    "explanation": "HTTPS uses TLS to protect traffic in transit and to authenticate the server when the client validates its certificate.",
+    "topic": "15.10"
+  },
+  {
+    "id": 143,
+    "q": "Which right is specifically protected by Nepal’s Article 27?",
+    "options": [
+      "Housing",
+      "Food",
+      "Education",
+      "Information"
     ],
     "answer": 3,
-    "explanation": "TLS provides encrypted authenticated transport."
+    "topic": "G1.1",
+    "explanation": "Article 27 concerns citizens seeking and receiving information on matters of personal or public interest. Identify lawful confidentiality limits before concluding that all records must be public."
+  },
+  {
+    "id": 144,
+    "q": "Which issue belongs to the Employee Adjustment Act 2075?",
+    "options": [
+      "Land survey",
+      "Customs valuation",
+      "Staff allocation following federal restructuring",
+      "Interest rates"
+    ],
+    "answer": 2,
+    "topic": "G1.2",
+    "explanation": "Adjustment concerns assigning personnel across levels of government. Distinguish placement of existing employees from open competitive recruitment."
+  },
+  {
+    "id": 145,
+    "q": "Which specification promotes competition?",
+    "options": [
+      "A personal recommendation",
+      "A hidden scoring criterion",
+      "A preferred vendor’s address",
+      "Measurable performance criteria"
+    ],
+    "answer": 3,
+    "topic": "G1.3",
+    "explanation": "Define the required performance and disclose evaluation criteria before receiving bids. Distinguish the enabling Act from procedures prescribed under it."
+  },
+  {
+    "id": 146,
+    "q": "Where should a candidate check procedural details under the federal procurement Act?",
+    "options": [
+      "Applicable amended procurement rules",
+      "An old answer key",
+      "A newspaper editorial",
+      "A supplier brochure"
+    ],
+    "answer": 0,
+    "topic": "G1.4",
+    "explanation": "Read the current rules with the parent Act for procedure, approval and records. Monetary limits can change, so identify the version applicable at the exam cutoff."
+  },
+  {
+    "id": 147,
+    "q": "What should be identified first when choosing the procurement rules for a Bagmati office?",
+    "options": [
+      "Contractor’s age",
+      "Procuring entity and governing jurisdiction",
+      "Bidder’s home district",
+      "Number of applicants alone"
+    ],
+    "answer": 1,
+    "topic": "G1.5",
+    "explanation": "Check the entity, authority and applicable provincial rules before choosing a method. A federal threshold copied into a provincial scenario needs legal support."
+  },
+  {
+    "id": 148,
+    "q": "An official seeks a personal payment to move a file. What issue is most directly raised?",
+    "options": [
+      "Budget forecasting",
+      "Seniority",
+      "Depreciation",
+      "Bribery"
+    ],
+    "answer": 3,
+    "topic": "G1.6",
+    "explanation": "An improper benefit linked to an official act is a bribery concern. Study the Prevention of Corruption Act 2059, distinguishing a documented public fee from a private inducement."
+  },
+  {
+    "id": 149,
+    "q": "What is the central concern of anti-money-laundering legislation?",
+    "options": [
+      "Setting a fiscal year",
+      "Concealing the illicit origin of assets",
+      "Paying a normal salary",
+      "Printing a receipt"
+    ],
+    "answer": 1,
+    "topic": "G1.7",
+    "explanation": "The central distinction is between lawful resources and proceeds of unlawful activity. Review identification, recordkeeping and reporting duties under the applicable version of the Act."
+  },
+  {
+    "id": 150,
+    "q": "For a report with both disclosable and protected fields, what should an officer assess?",
+    "options": [
+      "Whether protected details can be redacted",
+      "How to publish every identifier",
+      "Which font to use",
+      "Whether to delete all records"
+    ],
+    "answer": 0,
+    "topic": "G1.8",
+    "explanation": "Check the access request, applicable exceptions and whether the remainder can be released without exposing protected data. Document the reason for the decision."
+  },
+  {
+    "id": 151,
+    "q": "Which practice most directly supports accountability?",
+    "options": [
+      "Recording decisions with reasons and responsible officers",
+      "Using anonymous approvals",
+      "Concealing deadlines",
+      "Removing audit trails"
+    ],
+    "answer": 0,
+    "topic": "G1.9",
+    "explanation": "Good governance connects authority to responsibility. A dated decision, reasons and a complaint route allow citizens and supervisors to review service delivery."
+  },
+  {
+    "id": 152,
+    "q": "Before answering a service-condition question, which distinction matters most?",
+    "options": [
+      "Device brand",
+      "Room number",
+      "Office paint colour",
+      "Federal, provincial or local service"
+    ],
+    "answer": 3,
+    "topic": "G1.10",
+    "explanation": "Identify the service, level, appointing authority and effective law. Recruitment, transfer and disciplinary powers need to be checked separately."
+  },
+  {
+    "id": 153,
+    "q": "A district has 120,000 people on 600 km². Its population density is what?",
+    "options": [
+      "20 people/km²",
+      "2,000 people/km²",
+      "720 people/km²",
+      "200 people/km²"
+    ],
+    "answer": 3,
+    "topic": "G2.1",
+    "explanation": "Density divides population by area. Compare settlement patterns with migration, roads and economic opportunities. A district average can hide local concentrations."
+  },
+  {
+    "id": 154,
+    "q": "What directly drives a conventional hydropower turbine?",
+    "options": [
+      "Wind alone",
+      "Coal combustion",
+      "Solar radiation alone",
+      "Flowing water under a head"
+    ],
+    "answer": 3,
+    "topic": "G2.2",
+    "explanation": "Potential power depends on discharge and elevation difference. Seasonal flow, sediment and ecological limits help explain why theoretical and usable power differ."
+  },
+  {
+    "id": 155,
+    "q": "Why can two Nepal settlements at similar latitude grow different crops?",
+    "options": [
+      "Identical frost periods",
+      "Identical soils everywhere",
+      "Uniform rainfall",
+      "Different altitude and local climate"
+    ],
+    "answer": 3,
+    "topic": "G2.3",
+    "explanation": "Elevation affects temperature and the growing season. Monsoon exposure and irrigation also affect farming, settlement and seasonal work."
+  },
+  {
+    "id": 156,
+    "q": "Which event came first?",
+    "options": [
+      "Constitution promulgation in 2015",
+      "Republic declaration in 2008",
+      "Restoration of multiparty democracy in 1990",
+      "Democratic change of 1951"
+    ],
+    "answer": 3,
+    "topic": "G2.4",
+    "explanation": "Build a timeline from the end of Rana rule through the 1990 movement, the republic and the 2015 Constitution. Link each event to changes in representation."
+  },
+  {
+    "id": 157,
+    "q": "Which fiscal years does Nepal’s Sixteenth Plan cover?",
+    "options": [
+      "2024/25–2028/29",
+      "2020/21–2022/23",
+      "2019/20–2023/24",
+      "2030/31–2034/35"
+    ],
+    "answer": 0,
+    "topic": "G2.5",
+    "explanation": "The national Sixteenth Plan covers 2024/25–2028/29. Bagmati’s second periodic plan covers 2081/82–2085/86 BS. Compare targets with actual results rather than treating targets as achievements."
+  },
+  {
+    "id": 158,
+    "q": "Which measure is climate adaptation?",
+    "options": [
+      "Replacing diesel with solar solely to cut emissions",
+      "Measuring fuel sales",
+      "Accounting for carbon emissions",
+      "Raising flood-prone infrastructure"
+    ],
+    "answer": 3,
+    "topic": "G2.6",
+    "explanation": "Adaptation limits harm from hazards. Mitigation reduces emissions or enhances sinks. A raised server room reduces exposure to flooding even if electricity consumption stays constant."
+  },
+  {
+    "id": 159,
+    "q": "Which regional organization has its secretariat in Kathmandu?",
+    "options": [
+      "BIMSTEC",
+      "United Nations",
+      "ASEAN",
+      "SAARC"
+    ],
+    "answer": 3,
+    "topic": "G2.7",
+    "explanation": "SAARC’s secretariat is in Kathmandu, while BIMSTEC’s is in Dhaka. Distinguish these regional organizations from the UN, which Nepal joined in 1955."
+  },
+  {
+    "id": 160,
+    "q": "Which is a local government institution in Nepal?",
+    "options": [
+      "Provincial Assembly",
+      "Federal ministry",
+      "National Assembly",
+      "Rural municipality"
+    ],
+    "answer": 3,
+    "topic": "G2.8",
+    "explanation": "Federal, provincial and local governments have distinct and shared responsibilities. Identify the level before deciding which institution delivers a particular service."
+  },
+  {
+    "id": 161,
+    "q": "Which indicator directly measures end-to-end permit delivery time?",
+    "options": [
+      "Server purchase price",
+      "Desk count",
+      "Time between submission and decision",
+      "Number of posters"
+    ],
+    "answer": 2,
+    "topic": "G2.9",
+    "explanation": "Service delivery includes intake, processing, decision and grievance handling. Compare elapsed times and completion rates across wards to reveal uneven access."
+  },
+  {
+    "id": 162,
+    "q": "Which information helps a citizen use a service charter?",
+    "options": [
+      "Required papers, fee, time and responsible desk",
+      "Draft passwords",
+      "Private employee records",
+      "Vendor credentials"
+    ],
+    "answer": 0,
+    "topic": "G2.10",
+    "explanation": "A charter describes what to bring, where to apply, what to pay and when to expect a result. A complaint channel makes delays easier to address."
+  },
+  {
+    "id": 163,
+    "q": "Which is an outcome of a literacy programme?",
+    "options": [
+      "Improved reading proficiency",
+      "Sessions held",
+      "Books distributed",
+      "Classrooms rented"
+    ],
+    "answer": 0,
+    "topic": "G2.11",
+    "explanation": "Outputs count delivered activities. Outcomes measure change in the target population. Compare proficiency against a baseline and consider other influences."
+  },
+  {
+    "id": 164,
+    "q": "A manager compares actual performance with targets and corrects deviations. Which function is this?",
+    "options": [
+      "Recruitment alone",
+      "Delegation alone",
+      "Procurement alone",
+      "Controlling"
+    ],
+    "answer": 3,
+    "topic": "G2.12",
+    "explanation": "Planning sets objectives, organizing allocates duties, directing motivates the team and controlling checks results. Coordination aligns units whose decisions depend on each other."
+  },
+  {
+    "id": 165,
+    "q": "What does budget variance measure here?",
+    "options": [
+      "Total staff count",
+      "Difference between planned and actual amounts",
+      "District area",
+      "An asset serial number"
+    ],
+    "answer": 1,
+    "topic": "G2.13",
+    "explanation": "A plan sets priorities, a budget authorizes resources and accounting records transactions. Spending 90 against an allocation of 100 gives an underspend of 10, which alone does not prove efficiency."
+  },
+  {
+    "id": 166,
+    "q": "Population rises from 50,000 to 52,000 in a year. What is the growth rate?",
+    "options": [
+      "2%",
+      "5%",
+      "4%",
+      "10%"
+    ],
+    "answer": 2,
+    "topic": "G2.1",
+    "explanation": "The increase is 2,000. Divide by the original 50,000 and multiply by 100. Always identify the reference population."
+  },
+  {
+    "id": 167,
+    "q": "Which figure is associated with Nepal’s unification in the eighteenth century?",
+    "options": [
+      "King Tribhuvan",
+      "Prithvi Narayan Shah",
+      "B. P. Koirala",
+      "Ganesh Man Singh"
+    ],
+    "answer": 1,
+    "topic": "G2.4",
+    "explanation": "Prithvi Narayan Shah led the Gorkha expansion associated with unification. The other figures belong to later periods of political change."
+  },
+  {
+    "id": 168,
+    "q": "Which conserves a species in its natural habitat?",
+    "options": [
+      "A seed vault alone",
+      "A laboratory culture",
+      "A museum specimen",
+      "A protected native forest"
+    ],
+    "answer": 3,
+    "topic": "G2.6",
+    "explanation": "In situ conservation maintains organisms and ecological relationships in place. Ex situ conservation uses facilities outside the original habitat."
+  },
+  {
+    "id": 169,
+    "q": "Which regional grouping links South and Southeast Asia around the Bay of Bengal?",
+    "options": [
+      "BIMSTEC",
+      "MERCOSUR",
+      "African Union",
+      "European Union"
+    ],
+    "answer": 0,
+    "topic": "G2.7",
+    "explanation": "BIMSTEC promotes cooperation across the Bay of Bengal region. Nepal belongs to it as well as SAARC, so membership alone does not distinguish them."
+  },
+  {
+    "id": 170,
+    "q": "Which step should precede a pilot to measure change reliably?",
+    "options": [
+      "Suppress user feedback",
+      "Record baseline performance",
+      "Announce success",
+      "Discard old results"
+    ],
+    "answer": 1,
+    "topic": "G2.11",
+    "explanation": "Collect comparable starting measurements. A before-and-after difference is informative but may also reflect seasonal effects or changes in demand."
+  },
+  {
+    "id": 171,
+    "q": "A supervisor lets a team choose how to meet an agreed deadline. What is delegated?",
+    "options": [
+      "The budget law",
+      "The legal identity of the office",
+      "All accountability forever",
+      "Operational discretion"
+    ],
+    "answer": 3,
+    "topic": "G2.12",
+    "explanation": "Delegation assigns decision authority within limits. Agree on milestones and escalation rules so the supervisor retains oversight while staff can act."
+  },
+  {
+    "id": 172,
+    "q": "Which control reduces the risk of an unauthorized payment?",
+    "options": [
+      "One person approves their own claim",
+      "Separate preparation and approval",
+      "Discard receipts",
+      "Share approver accounts"
+    ],
+    "answer": 1,
+    "topic": "G2.13",
+    "explanation": "Segregation of duties adds an independent check. Reconcile approved claims against bank records and investigate differences."
+  },
+  {
+    "id": 173,
+    "q": "In May 2026 Nepal requested more preparation time for what transition?",
+    "options": [
+      "Leaving SAARC",
+      "Introducing the 2015 Constitution",
+      "Graduation from the least developed country category",
+      "Admission to the UN"
+    ],
+    "answer": 2,
+    "topic": "G3",
+    "explanation": "The UN LDC portal records a request on 15 May 2026. Separate the date of a request from any subsequent decision or effective date."
+  },
+  {
+    "id": 174,
+    "q": "Which UN observance applies to 2026?",
+    "options": [
+      "International Year of Quinoa",
+      "International Year of Light",
+      "International Year of the Woman Farmer",
+      "International Year of Pulses"
+    ],
+    "answer": 2,
+    "topic": "G3",
+    "explanation": "UN resolution 78/279 designates 2026 to recognize women farmers. Record the observance and year together, since multiple themes may share a year."
+  },
+  {
+    "id": 175,
+    "q": "Which city hosted COP29 in 2024?",
+    "options": [
+      "Glasgow",
+      "Paris",
+      "Baku",
+      "Dubai"
+    ],
+    "answer": 2,
+    "topic": "G3",
+    "explanation": "Baku hosted COP29 in Azerbaijan. Climate finance was a central outcome. Do not confuse the location with Dubai, which hosted COP28."
+  },
+  {
+    "id": 176,
+    "q": "What anniversary did the UN mark in 2025?",
+    "options": [
+      "100th",
+      "50th",
+      "80th",
+      "65th"
+    ],
+    "answer": 2,
+    "topic": "G3",
+    "explanation": "The United Nations was founded in 1945. Subtracting 1945 from 2025 gives 80. Distinguish this date from Nepal’s admission in 1955."
+  },
+  {
+    "id": 177,
+    "q": "Keyboard is to input as monitor is to what?",
+    "options": [
+      "Output",
+      "Compilation",
+      "Routing",
+      "Storage"
+    ],
+    "answer": 0,
+    "topic": "G4.1",
+    "explanation": "Identify the relationship before comparing choices. A keyboard is an input device and a monitor is an output device. In classification tasks look for the item that breaks the shared rule."
+  },
+  {
+    "id": 178,
+    "q": "A candidate is 7th from the top and 9th from the bottom without ties. How many candidates are there?",
+    "options": [
+      "16",
+      "15",
+      "14",
+      "17"
+    ],
+    "answer": 1,
+    "topic": "G4.1",
+    "explanation": "Add the ranks and subtract the person counted twice. For direction problems draw signed north and east axes before computing net displacement."
+  },
+  {
+    "id": 179,
+    "q": "All permits have IDs. Some files are permits. What follows?",
+    "options": [
+      "All files are permits",
+      "Some files have IDs",
+      "No file has an ID",
+      "All IDs are files"
+    ],
+    "answer": 1,
+    "topic": "G4.1",
+    "explanation": "The known permit files inherit the ID property. Do not reverse an implication. For assertion-reason items test each statement before asking whether one explains the other."
+  },
+  {
+    "id": 180,
+    "q": "A price rises 20% then falls 20%. What is the net change?",
+    "options": [
+      "4% increase",
+      "No change",
+      "40% decrease",
+      "4% decrease"
+    ],
+    "answer": 3,
+    "topic": "G4.2",
+    "explanation": "Start with 100, increase to 120 and subtract 24 to get 96. Profit and loss percentages usually refer to cost, so check the denominator."
+  },
+  {
+    "id": 181,
+    "q": "A finishes in 6 days and B in 3. Together at constant independent rates they take how long?",
+    "options": [
+      "9 days",
+      "2 days",
+      "1 day",
+      "4 days"
+    ],
+    "answer": 1,
+    "topic": "G4.2",
+    "explanation": "Daily rates add to 1/6 + 1/3 = 1/2 job. The reciprocal gives two days. Averaging completion times gives the wrong result."
+  },
+  {
+    "id": 182,
+    "q": "For the rule multiply by two then add one, what follows 2, 5, 11, 23?",
+    "options": [
+      "48",
+      "47",
+      "45",
+      "46"
+    ],
+    "answer": 1,
+    "topic": "G4.2",
+    "explanation": "Apply 2×23+1. In number analogies verify the rule on every supplied pair. For letter codes compare offsets and test wraparound before decoding."
+  },
+  {
+    "id": 183,
+    "q": "Two wards report 12 and 18 cases. A dashboard shows a mean of 16. What is the correct simple mean?",
+    "options": [
+      "14",
+      "30",
+      "16",
+      "15"
+    ],
+    "answer": 3,
+    "topic": "G4.2",
+    "explanation": "Sum 30 and divide by two. Reconcile source totals, dates and missing rows before computing a mean or interpreting a chart."
+  },
+  {
+    "id": 184,
+    "q": "A right-pointing arrow is reflected in a vertical mirror. Which way does it point?",
+    "options": [
+      "Right",
+      "Left",
+      "Up",
+      "Down"
+    ],
+    "answer": 1,
+    "topic": "G4.3",
+    "explanation": "A vertical mirror reverses horizontal displacement. A horizontal water reflection reverses vertical displacement. In figure matrices compare orientation, count and shading independently."
+  },
+  {
+    "id": 185,
+    "q": "Of 40 learners, 22 use notes, 18 use quizzes and 8 use both. How many use neither?",
+    "options": [
+      "0",
+      "8",
+      "16",
+      "10"
+    ],
+    "answer": 1,
+    "topic": "G4.3",
+    "explanation": "The Venn union contains 22+18−8=32. Subtract from 40. Subtract the intersection once because the original sum counts it twice."
+  },
+  {
+    "id": 186,
+    "q": "A painted solid cube is cut into 27 equal cubes. How many have exactly two painted faces?",
+    "options": [
+      "12",
+      "1",
+      "8",
+      "6"
+    ],
+    "answer": 0,
+    "topic": "G4.3",
+    "explanation": "Only the middle cube on each of 12 edges qualifies. Corners have three painted faces. For dice nets track which faces become opposite after folding."
+  },
+  {
+    "id": 187,
+    "q": "Choose the verb. Each of the applications ___ complete.",
+    "options": [
+      "have",
+      "were",
+      "is",
+      "are"
+    ],
+    "answer": 2,
+    "topic": "G5.1",
+    "explanation": "Each is singular even with a plural noun after of. In a report, first locate the subject and then check tense and agreement."
+  },
+  {
+    "id": 188,
+    "q": "The engineer avoided ___ the same file twice.",
+    "options": [
+      "uploaded",
+      "uploading",
+      "to upload",
+      "upload"
+    ],
+    "answer": 1,
+    "topic": "G5.1",
+    "explanation": "Avoid takes a gerund. Compare “decided to upload”, where decide takes a to-infinitive. The governing verb determines the form."
+  },
+  {
+    "id": 189,
+    "q": "Choose the conventional past-tense backshift for “I am ready,” she said.",
+    "options": [
+      "She says she had ready.",
+      "She said she was ready.",
+      "She said I ready.",
+      "She said she be ready."
+    ],
+    "answer": 1,
+    "topic": "G5.1",
+    "explanation": "Change the speaker reference from I to she and shift am to was after the past reporting verb. Use a complete clause in a formal report."
+  },
+  {
+    "id": 190,
+    "q": "शुद्ध शब्द कुन हो?",
+    "options": [
+      "परिक्षा",
+      "परीछा",
+      "परिक्ष्या",
+      "परीक्षा"
+    ],
+    "answer": 3,
+    "topic": "G5.2",
+    "explanation": "परीक्षा शब्दमा ‘री’ दीर्घ हुन्छ र ‘क्ष’ संयुक्त अक्षर प्रयोग हुन्छ। उदाहरण — आज लिखित परीक्षा छ।"
+  },
+  {
+    "id": 191,
+    "q": "शुद्ध शब्द छान्नुहोस्।",
+    "options": [
+      "बिकास",
+      "बिकाश",
+      "विकास",
+      "वीकास"
+    ],
+    "answer": 2,
+    "topic": "G5.2",
+    "explanation": "विकास शब्दमा सुरुमा ‘व’ र अन्त्यमा ‘स’ आउँछ। उदाहरण — स्थानीय विकासमा जनसहभागिता आवश्यक छ।"
+  },
+  {
+    "id": 192,
+    "q": "कुन वाक्य शुद्ध छ?",
+    "options": [
+      "शिक्षकले प्रश्न शोध्नुभयो।",
+      "शिक्षकले प्रस्न सोध्नुभयो।",
+      "सिक्षकले प्रश्न सोध्नुभयो।",
+      "शिक्षकले प्रश्न सोध्नुभयो।"
+    ],
+    "answer": 3,
+    "topic": "G5.2",
+    "explanation": "शिक्षक र प्रश्नमा ‘श’ प्रयोग हुन्छ। कुनै कुरा जान्न प्रश्न गर्ने अर्थमा ‘सोध्नु’ लेखिन्छ।"
+  },
+  {
+    "id": 193,
+    "q": "Which design uses distinct program and data memory paths?",
+    "options": [
+      "Direct mapping",
+      "Round robin",
+      "Unified von Neumann",
+      "Harvard"
+    ],
+    "answer": 3,
+    "topic": "2.1",
+    "explanation": "Separate paths can fetch instructions while accessing data. Unified memory uses a shared address space for both."
+  },
+  {
+    "id": 194,
+    "q": "Which operation causes signed overflow in four-bit two’s complement?",
+    "options": [
+      "3 + 2",
+      "−2 − 1",
+      "7 + 1",
+      "−3 + 1"
+    ],
+    "answer": 2,
+    "topic": "2.6",
+    "explanation": "The representable interval is −8 through 7. The mathematical result 8 falls outside it."
+  },
+  {
+    "id": 195,
+    "q": "On the 8086 what physical address corresponds to 1000h:0020h?",
+    "options": [
+      "12000h",
+      "10002h",
+      "10020h",
+      "1020h"
+    ],
+    "answer": 2,
+    "topic": "2.8",
+    "explanation": "Shift the segment left four bits to get 10000h and add the offset 0020h."
+  },
+  {
+    "id": 196,
+    "q": "What is the decimal value of 1101.1₂?",
+    "options": [
+      "14.5",
+      "13.5",
+      "11.5",
+      "13.1"
+    ],
+    "answer": 1,
+    "topic": "3.1",
+    "explanation": "The set bits contribute 8, 4, 1 and one half, giving 13.5."
+  },
+  {
+    "id": 197,
+    "q": "What are the sum and carry of a full adder with all three inputs high?",
+    "options": [
+      "0 and 0",
+      "1 and 1",
+      "0 and 1",
+      "1 and 0"
+    ],
+    "answer": 1,
+    "topic": "3.5",
+    "explanation": "The three ones add to decimal three, which is binary 11."
+  },
+  {
+    "id": 198,
+    "q": "How many output lines does a fully decoded three-bit input need?",
+    "options": [
+      "9",
+      "3",
+      "8",
+      "6"
+    ],
+    "answer": 2,
+    "topic": "3.6",
+    "explanation": "Each of the eight binary input combinations selects a distinct output."
+  },
+  {
+    "id": 199,
+    "q": "How many flip-flops are minimally sufficient for a binary-encoded modulo-12 counter?",
+    "options": [
+      "6",
+      "12",
+      "4",
+      "3"
+    ],
+    "answer": 2,
+    "topic": "3.7",
+    "explanation": "Three bits encode eight states. Four bits encode sixteen, enough for twelve states."
+  },
+  {
+    "id": 200,
+    "q": "Minimum output high is 3.2 V and minimum input high is 2 V. What is the high noise margin?",
+    "options": [
+      "3.2 V",
+      "1.2 V",
+      "5.2 V",
+      "2 V"
+    ],
+    "answer": 1,
+    "topic": "3.8",
+    "explanation": "The guaranteed high output exceeds the input threshold by 3.2 minus 2.0 volts."
+  },
+  {
+    "id": 201,
+    "q": "At resonance in a series RLC circuit, what happens to net reactance?",
+    "options": [
+      "It becomes infinite",
+      "It becomes zero",
+      "It equals twice XL",
+      "It equals R"
+    ],
+    "answer": 1,
+    "topic": "4.1.2",
+    "explanation": "The inductive and capacitive reactances have equal magnitude and opposite signs."
+  },
+  {
+    "id": 202,
+    "q": "An ideal transformer has 600 primary and 150 secondary turns. With 120 V input, what is its output?",
+    "options": [
+      "60 V",
+      "480 V",
+      "30 V",
+      "15 V"
+    ],
+    "answer": 2,
+    "topic": "4.1.3",
+    "explanation": "The secondary has a quarter as many turns, so the voltage is one quarter of 120 V."
+  },
+  {
+    "id": 203,
+    "q": "For a BJT at Ic = 2 mA with thermal voltage 25 mV, estimate gm.",
+    "options": [
+      "0.8 S",
+      "0.08 S",
+      "0.002 S",
+      "12.5 S"
+    ],
+    "answer": 1,
+    "topic": "4.2.2",
+    "explanation": "Divide collector current by thermal voltage. 0.002 divided by 0.025 is 0.08 siemens."
+  },
+  {
+    "id": 204,
+    "q": "At fixed base voltage, what does increasing emitter current through an emitter resistor do to VBE?",
+    "options": [
+      "Sets it equal to VCC",
+      "Always doubles it",
+      "Reduces it",
+      "Raises it"
+    ],
+    "answer": 2,
+    "topic": "4.2.3",
+    "explanation": "A higher emitter voltage reduces the difference between base and emitter, opposing the current rise."
+  },
+  {
+    "id": 205,
+    "q": "A voltage gain magnitude falls to 0.707 of its midband value. What is its approximate change?",
+    "options": [
+      "−3 dB",
+      "+3 dB",
+      "0 dB",
+      "−20 dB"
+    ],
+    "answer": 0,
+    "topic": "4.2.4",
+    "explanation": "Use 20 log₁₀(0.707) for a voltage ratio, giving about −3.01 dB."
+  },
+  {
+    "id": 206,
+    "q": "Which ideal amplifier class conducts for an entire input cycle?",
+    "options": [
+      "A",
+      "AB at 200 degrees",
+      "B",
+      "C"
+    ],
+    "answer": 0,
+    "topic": "4.2.5",
+    "explanation": "A Class A stage conducts through 360 degrees. An ideal Class B device conducts for half the cycle."
+  },
+  {
+    "id": 207,
+    "q": "A loop starts i at 1, runs while i ≤ 8 and doubles i each time. How many iterations occur?",
+    "options": [
+      "8",
+      "5",
+      "4",
+      "3"
+    ],
+    "answer": 2,
+    "topic": "6.2",
+    "explanation": "The body executes for 1, 2, 4 and 8. The next value, 16, fails the test."
+  },
+  {
+    "id": 208,
+    "q": "Which pattern lets a client swap a sorting policy without changing the caller?",
+    "options": [
+      "Strategy",
+      "Facade",
+      "Singleton",
+      "Observer"
+    ],
+    "answer": 0,
+    "topic": "6.5",
+    "explanation": "Strategy places interchangeable algorithms behind the same interface, letting the caller select an implementation."
+  },
+  {
+    "id": 209,
+    "q": "An event has probability 0.3 and would cost 20 person-days. What is its expected effort impact?",
+    "options": [
+      "60 person-days",
+      "0.6 person-days",
+      "6 person-days",
+      "20 person-days"
+    ],
+    "answer": 2,
+    "topic": "8.2",
+    "explanation": "Multiply probability by impact. The expected value does not guarantee the actual delay."
+  },
+  {
+    "id": 210,
+    "q": "A team adapts its software solely for a new operating system. What maintenance type is this?",
+    "options": [
+      "Adaptive",
+      "Archiving",
+      "Corrective only",
+      "Emergency rollback"
+    ],
+    "answer": 0,
+    "topic": "8.6",
+    "explanation": "The environment changed, so the work preserves compatibility even without an original defect."
+  },
+  {
+    "id": 211,
+    "q": "Which model explicitly assesses organizational software process maturity?",
+    "options": [
+      "OSI",
+      "ER model",
+      "TCP/IP",
+      "CMM"
+    ],
+    "answer": 3,
+    "topic": "8.7",
+    "explanation": "The Capability Maturity Model addresses institutional process maturity, unlike a data or network model."
+  },
+  {
+    "id": 212,
+    "q": "What best reveals whether a database plans an index scan or a table scan?",
+    "options": [
+      "Transaction ID alone",
+      "User password",
+      "Column alias",
+      "Execution plan"
+    ],
+    "answer": 3,
+    "topic": "9.4",
+    "explanation": "An execution plan identifies access methods, join order and estimated costs."
+  },
+  {
+    "id": 213,
+    "q": "In a sales star schema, what commonly stores the transaction measures?",
+    "options": [
+      "Schema comment",
+      "Fact table",
+      "Time dimension",
+      "Product label"
+    ],
+    "answer": 1,
+    "topic": "9.7",
+    "explanation": "A fact table has a stated grain and stores measures such as amount, with keys into dimensions."
+  },
+  {
+    "id": 214,
+    "q": "Which NLP task assigns noun or verb labels to words in context?",
+    "options": [
+      "Disk scheduling",
+      "Routing",
+      "Part-of-speech tagging",
+      "Image segmentation"
+    ],
+    "answer": 2,
+    "topic": "11.2",
+    "explanation": "A tagger classifies the grammatical role of a token, which may change according to its context."
+  },
+  {
+    "id": 215,
+    "q": "In action planning, what must hold before an action is applicable?",
+    "options": [
+      "All future effects",
+      "The final goal already",
+      "Its preconditions",
+      "A negative path cost"
+    ],
+    "answer": 2,
+    "topic": "11.6",
+    "explanation": "Preconditions restrict when an action can occur. Effects describe the state that follows."
+  },
+  {
+    "id": 216,
+    "q": "Which component provides measured position for robot feedback?",
+    "options": [
+      "Motor driver alone",
+      "Encoder",
+      "Power supply",
+      "Heat sink"
+    ],
+    "answer": 1,
+    "topic": "11.7",
+    "explanation": "An encoder reports displacement or angle, allowing a controller to compare actual and desired positions."
+  },
+  {
+    "id": 217,
+    "q": "Which BNF component represents a syntactic category expanded by rules?",
+    "options": [
+      "Nonterminal",
+      "Input character only",
+      "Clock cycle",
+      "End of file"
+    ],
+    "answer": 0,
+    "topic": "12.1",
+    "explanation": "A nonterminal such as expression can be rewritten, while terminals form the final string."
+  },
+  {
+    "id": 218,
+    "q": "In the context-free pumping decomposition uvxyz, which parts repeat together?",
+    "options": [
+      "v and y",
+      "u and x",
+      "u and z",
+      "x only"
+    ],
+    "answer": 0,
+    "topic": "12.6",
+    "explanation": "The required strings have form uvⁱxyⁱz. The two pumped pieces cannot both be empty."
+  },
+  {
+    "id": 219,
+    "q": "Which feature distinguishes a standard Turing machine from a finite automaton?",
+    "options": [
+      "A starting state",
+      "An input alphabet",
+      "A finite set of states",
+      "An unbounded read-write tape"
+    ],
+    "answer": 3,
+    "topic": "12.7",
+    "explanation": "A finite automaton also has states and an alphabet but lacks the machine’s unbounded writable tape."
+  },
+  {
+    "id": 220,
+    "q": "What may a recognizer do on a string outside its language?",
+    "options": [
+      "Accept after one transition",
+      "Always accept",
+      "Run forever",
+      "Always halt and accept"
+    ],
+    "answer": 2,
+    "topic": "12.8",
+    "explanation": "Recognizers must accept members. Nonmembers may be rejected or may never halt."
+  },
+  {
+    "id": 221,
+    "q": "Which compiler component typically selects target-machine instructions?",
+    "options": [
+      "Source editor",
+      "Lexer",
+      "Preprocessor macro table",
+      "Back end"
+    ],
+    "answer": 3,
+    "topic": "13.1",
+    "explanation": "The back end converts intermediate operations to instructions for a chosen target."
+  },
+  {
+    "id": 222,
+    "q": "Which attribute is computed from child nodes and passed toward a parse-tree root?",
+    "options": [
+      "External linkage",
+      "Uninitialized",
+      "Inherited from a parent",
+      "Synthesized"
+    ],
+    "answer": 3,
+    "topic": "13.4",
+    "explanation": "A synthesized attribute can add two child values to form a parent expression value."
+  },
+  {
+    "id": 223,
+    "q": "Where is a typical active procedure call’s return address stored conceptually?",
+    "options": [
+      "Lexical token",
+      "Activation record",
+      "Source comment",
+      "Grammar production"
+    ],
+    "answer": 1,
+    "topic": "13.6",
+    "explanation": "Each invocation needs its own continuation information so recursive calls can return in reverse order."
+  },
+  {
+    "id": 224,
+    "q": "Which compilation approach can specialize code using the current run’s hot paths?",
+    "options": [
+      "Static linking only",
+      "Pretty printing",
+      "Just-in-time compilation",
+      "Lexical scanning alone"
+    ],
+    "answer": 2,
+    "topic": "13.9",
+    "explanation": "JIT compilation occurs during execution and can use observed runtime behaviour to optimize frequent paths."
+  },
+  {
+    "id": 225,
+    "q": "How many bytes hold a raw 100 × 50 RGB image at 8 bits per channel without padding?",
+    "options": [
+      "15000",
+      "5000",
+      "40000",
+      "120000"
+    ],
+    "answer": 0,
+    "topic": "14.1",
+    "explanation": "There are 5,000 pixels and three one-byte channels per pixel. 120,000 would be the size in bits."
+  },
+  {
+    "id": 226,
+    "q": "What should happen before testing a screen click against world-space objects?",
+    "options": [
+      "Transform coordinates to a common frame",
+      "Clear all objects",
+      "Halve every coordinate",
+      "Discard the viewport"
+    ],
+    "answer": 0,
+    "topic": "14.2",
+    "explanation": "The cursor and object geometry must refer to the same coordinate system before hit testing."
+  },
+  {
+    "id": 227,
+    "q": "Which classic incremental line algorithm uses an integer decision parameter?",
+    "options": [
+      "Bresenham",
+      "Huffman",
+      "Dijkstra",
+      "Kruskal"
+    ],
+    "answer": 0,
+    "topic": "14.3",
+    "explanation": "The decision variable selects between nearby pixel positions without recomputing a floating-point slope at every step."
+  },
+  {
+    "id": 228,
+    "q": "A polygon meets a scanline at x = 1, 4, 7 and 9. Which intervals are inside by the even-odd rule?",
+    "options": [
+      "1–9 entirely",
+      "4–7 only",
+      "1–4 and 7–9",
+      "1–7 and 4–9"
+    ],
+    "answer": 2,
+    "topic": "14.4",
+    "explanation": "Starting outside, each crossing toggles inside status. Pair the sorted intersections."
+  },
+  {
+    "id": 229,
+    "q": "Which technique draws a new frame off-screen before swapping it into view?",
+    "options": [
+      "Back-face culling",
+      "Clipping",
+      "Double buffering",
+      "Depth testing"
+    ],
+    "answer": 2,
+    "topic": "14.5",
+    "explanation": "Front and back buffers separate display from drawing so the viewer need not see a partial frame."
+  },
+  {
+    "id": 230,
+    "q": "With a camera facing a fixed direction, a translation of the camera right by 3 changes a fixed point’s camera-space x by what?",
+    "options": [
+      "0",
+      "−3",
+      "+3",
+      "+6"
+    ],
+    "answer": 1,
+    "topic": "14.7",
+    "explanation": "The view transform applies the inverse camera movement, so the stationary world appears to move left."
+  },
+  {
+    "id": 231,
+    "q": "With column vectors, how do you map a child-local point p through child C then parent P?",
+    "options": [
+      "P+C+p",
+      "Cp only",
+      "CPp",
+      "PCp"
+    ],
+    "answer": 3,
+    "topic": "14.8",
+    "explanation": "The rightmost matrix acts first. Parent motion also moves the child."
+  },
+  {
+    "id": 232,
+    "q": "In a pinhole camera, what happens to projected height if object depth doubles with other factors fixed?",
+    "options": [
+      "It is unchanged",
+      "It quadruples",
+      "It halves",
+      "It doubles"
+    ],
+    "answer": 2,
+    "topic": "14.9",
+    "explanation": "The projected size is proportional to focal length divided by depth, so doubling depth halves the image size."
+  },
+  {
+    "id": 233,
+    "q": "Which shading method interpolates vertex normals before evaluating lighting per fragment?",
+    "options": [
+      "Gouraud shading",
+      "Flat shading",
+      "Wireframe drawing",
+      "Phong shading"
+    ],
+    "answer": 3,
+    "topic": "14.11",
+    "explanation": "Phong shading interpolates normals. Gouraud shading interpolates colours calculated at vertices."
+  },
+  {
+    "id": 234,
+    "q": "A single server is busy until time 9. A job arrives at time 6 with no other job waiting. Find its wait.",
+    "options": [
+      "6 units",
+      "3 units",
+      "9 units",
+      "15 units"
+    ],
+    "answer": 1,
+    "topic": "15.1",
+    "explanation": "Service starts at 9. Subtract arrival time 6 to find waiting time before service."
+  },
+  {
+    "id": 235,
+    "q": "At 10 Mb/s and 50 ms round trip, what is the bandwidth-delay product?",
+    "options": [
+      "500000 bits",
+      "200000 bits",
+      "500000 bytes",
+      "50000 bits"
+    ],
+    "answer": 0,
+    "topic": "15.3",
+    "explanation": "Multiply 10,000,000 bits/s by 0.05 s. Convert bits to bytes only by dividing by eight."
+  },
+  {
+    "id": 236,
+    "q": "A 3 × 3 convolution operates on a 7 × 7 image without padding at stride 1. What is the spatial output size?",
+    "options": [
+      "5 × 5",
+      "3 × 3",
+      "7 × 7",
+      "9 × 9"
+    ],
+    "answer": 0,
+    "topic": "15.4",
+    "explanation": "The filter fits at 7−3+1 positions on each axis, giving five rows and five columns."
+  },
+  {
+    "id": 237,
+    "q": "Which behaviour illustrates adaptive learning on a website?",
+    "options": [
+      "Delete all navigation",
+      "Suggest revision after repeated errors",
+      "Show the same static PDF to everyone",
+      "Change a file extension"
+    ],
+    "answer": 1,
+    "topic": "15.5",
+    "explanation": "An adaptive interface uses learner interactions to adjust suggestions while leaving the full syllabus accessible."
+  },
+  {
+    "id": 238,
+    "q": "What reduces coupling between presentation code and storage implementation?",
+    "options": [
+      "Shared mutable globals everywhere",
+      "A stable service interface",
+      "SQL scattered in views",
+      "Hard-coded paths in buttons"
+    ],
+    "answer": 1,
+    "topic": "15.6",
+    "explanation": "A service interface isolates the user interface from database-specific details and allows independent testing."
+  },
+  {
+    "id": 239,
+    "q": "Which component mediates requests to remote objects in CORBA?",
+    "options": [
+      "CPU cache",
+      "File descriptor",
+      "Page table",
+      "Object request broker"
+    ],
+    "answer": 3,
+    "topic": "15.7",
+    "explanation": "The broker locates objects and routes invocations across process boundaries."
+  },
+  {
+    "id": 240,
+    "q": "At 8 kHz, how many samples occur in a 20 ms audio frame?",
+    "options": [
+      "8000",
+      "160",
+      "400",
+      "16"
+    ],
+    "answer": 1,
+    "topic": "15.8",
+    "explanation": "Convert 20 ms to 0.020 s and multiply by 8,000 samples per second."
+  },
+  {
+    "id": 241,
+    "q": "Two independent tasks take 4 and 7 days. A 3-day task follows both. What is the earliest finish with sufficient resources?",
+    "options": [
+      "14 days",
+      "11 days",
+      "10 days",
+      "7 days"
+    ],
+    "answer": 2,
+    "topic": "15.11",
+    "explanation": "The longer parallel task determines when the final task starts. Add 3 to 7."
+  },
+  {
+    "id": 242,
+    "q": "Which inference method starts with known facts and fires applicable rules?",
+    "options": [
+      "Rasterization",
+      "Backward chaining",
+      "Forward chaining",
+      "Binary search"
+    ],
+    "answer": 2,
+    "topic": "15.15",
+    "explanation": "Forward chaining derives new facts from existing facts. Backward chaining begins with a goal and seeks supporting premises."
   }
 ]

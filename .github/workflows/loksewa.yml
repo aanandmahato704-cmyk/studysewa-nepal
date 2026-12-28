@@ -1,0 +1,42 @@
+name: Lok Sewa verification
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'bagmati*'
+      - 'loksewa-*'
+      - 'index.html'
+      - '*SOURCE_REGISTER.json'
+      - 'SYLLABUS_COVERAGE.json'
+      - 'CONTENT_MANIFEST.json'
+      - 'scripts/test-loksewa.*'
+      - '.github/workflows/loksewa.yml'
+      - 'federal-psc-*'
+      - 'sudurpashchim-*'
+      - 'gandaki-*'
+      - 'nea-*'
+      - 'noc-*'
+      - 'nrb-*'
+      - 'ntc-*'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install PyMuPDF==1.26.6
+      - run: python scripts/test-loksewa.py
+      - run: node --check bagmati.js
+      - run: npm install --no-save --package-lock=false playwright@1.58.2
+      - run: npx playwright install --with-deps chromium
+      - run: sudo apt-get install -y poppler-utils fonts-noto-core
+      - run: node scripts/test-loksewa.cjs

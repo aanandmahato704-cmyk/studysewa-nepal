@@ -1,297 +1,1989 @@
 {
-  "status": "partial official indexed excerpts; not full PDF inspection",
   "source": "https://ppsc.bagamati.gov.np/syllabus-files/7th-Computer-Engineer-1669823500.pdf",
-  "pages": [
-    2,
-    4,
-    10
-  ],
-  "paper1": {
-    "general": 50,
-    "technical": 50
-  },
+  "schemeCopy": "https://gyankitab.com/materials/bagmati-ppsc-computer-engineer-level-7-syllabus/download#page=1",
+  "checked": "2026-12-28",
+  "status": "Original revision notes mapped to numbered syllabus headings. Independent academic review pending. Timing and question counts cross-checked against a third-party copy. No claim of current legal consolidation.",
   "units": [
     {
-      "unit": 1,
+      "id": "1",
+      "title": "Networks",
+      "section": "A",
+      "papers": [
+        1,
+        2
+      ],
+      "pages": [
+        4,
+        8
+      ],
       "topics": [
         {
-          "topic": "Protocol layers and switching",
-          "coverage": "not audited"
+          "id": "1.1",
+          "title": "Layers and switching",
+          "note": "A link frame moves between neighbours, an IP packet between hosts, and a segment between processes. Circuit switching reserves capacity. Packet switching shares it, so bursts cause queues. A 1,500-byte frame takes 12,000 / 10⁷ = 1.2 ms to serialize at 10 Mb/s, excluding propagation.",
+          "resource": "bagmati-study-tracker.html#1.1",
+          "questions": [
+            100
+          ],
+          "coverage": "note + practice"
         },
         {
-          "topic": "Link layer and LAN",
-          "coverage": "not audited"
+          "id": "1.2",
+          "title": "The local link",
+          "note": "Ethernet switches learn source MACs. Hubs repeat bits, bridges filter frames and ARP finds the next hop’s MAC. A CRC detects corruption while redundancy can correct it. Shared half-duplex Ethernet uses collision detection, Wi-Fi avoids collisions and point-to-point WAN links can use PPP.",
+          "resource": "bagmati-study-tracker.html#1.2",
+          "questions": [
+            3,
+            25
+          ],
+          "coverage": "note + practice"
         },
         {
-          "topic": "IP routing and addressing",
-          "coverage": "not audited"
+          "id": "1.3",
+          "title": "IP and routes",
+          "note": "For 192.0.2.95/26, the block size is 64. Network .64, broadcast .127, hosts .65–.126. Routers use longest prefix match, RIP uses hop counts and OSPF uses a link-state graph. IPv4 may fragment en route. IPv6 routers signal oversize packets via ICMPv6 instead. Virtual circuits maintain path state unlike datagram forwarding.",
+          "resource": "bagmati-study-tracker.html#1.3",
+          "questions": [
+            2,
+            24,
+            26,
+            96,
+            97
+          ],
+          "coverage": "note + practice",
+          "writtenQuestion": 1
         },
         {
-          "topic": "TCP and UDP",
-          "coverage": "not audited"
+          "id": "1.4",
+          "title": "Transport",
+          "note": "Ports demultiplex conversations. TCP numbers bytes, acknowledges delivery and retransmits losses. The smaller of congestion and receive windows bounds outstanding bytes. With windows of 32 and 20 KiB, at most 20 KiB can be outstanding. UDP omits these guarantees.",
+          "resource": "bagmati-study-tracker.html#1.4",
+          "questions": [
+            1,
+            98
+          ],
+          "coverage": "note + practice"
         },
         {
-          "topic": "Application protocols",
-          "coverage": "not audited"
+          "id": "1.5",
+          "title": "Applications",
+          "note": "DNS resolves names. HTTP caches revalidate stale objects. SMTP transfers mail, IMAP reads it and FTP separates control from data. A TCP server binds, listens and accepts a new socket per connection. A successful DNS lookup does not prove the server accepts connections.",
+          "resource": "bagmati-study-tracker.html#1.5",
+          "questions": [
+            23,
+            27,
+            95,
+            99
+          ],
+          "coverage": "note + practice"
         },
         {
-          "topic": "Distributed systems",
-          "coverage": "not audited"
+          "id": "1.6",
+          "title": "Clusters",
+          "note": "Nodes fail independently. If a server commits before its reply is lost, an immediate retry may duplicate a transaction. Send the same request ID, record it atomically with the update and return the saved result on repeats.",
+          "resource": "bagmati-study-tracker.html#1.6",
+          "questions": [
+            131
+          ],
+          "coverage": "note + practice"
         }
       ]
     },
     {
-      "unit": 2,
+      "id": "2",
+      "title": "Architecture and microprocessors",
+      "section": "A",
+      "papers": [
+        1,
+        2
+      ],
+      "pages": [
+        4,
+        8
+      ],
       "topics": [
         {
-          "topic": "Architecture and sequential circuits",
-          "coverage": "not audited"
+          "id": "2.1",
+          "title": "State and architecture",
+          "note": "Derive a state table from a diagram, then choose flip-flop inputs and output logic. A parity machine toggles on 1 and holds on 0. Harvard separates instruction and data paths, while a unified von Neumann design shares them. RISC and CISC describe instruction-set choices.",
+          "resource": "bagmati-study-tracker.html#2.1",
+          "coverage": "note + practice",
+          "questions": [
+            193
+          ]
         },
         {
-          "topic": "Data representation and instructions",
-          "coverage": "not audited"
+          "id": "2.2",
+          "title": "Representation and buses",
+          "note": "Fetch through the address and data buses with control signals, decode, execute and write back. For eight-bit −5, invert 00000101 and add one to obtain 11111011. The same bits interpreted unsigned give 251.",
+          "resource": "bagmati-study-tracker.html#2.2",
+          "questions": [
+            41
+          ],
+          "coverage": "note + practice"
         },
         {
-          "topic": "Processor organization",
-          "coverage": "not audited"
+          "id": "2.3",
+          "title": "Datapath",
+          "note": "Opcode selects the operation, operand fields select data and the control unit routes registers through the ALU. For one million instructions at CPI 2 on a 1 GHz clock, time = instructions × CPI / frequency = 2 ms.",
+          "resource": "bagmati-study-tracker.html#2.3",
+          "questions": [
+            14,
+            43,
+            46
+          ],
+          "coverage": "note + practice"
         },
         {
-          "topic": "Addressing modes",
-          "coverage": "not audited"
+          "id": "2.4",
+          "title": "Addressing",
+          "note": "Immediate encodes a value. Direct encodes a location. Indirect follows a pointer. Indexed addressing adds an offset. With base 1000, index 3 and four-byte elements, the effective address is 1012.",
+          "resource": "bagmati-study-tracker.html#2.4",
+          "questions": [
+            45
+          ],
+          "coverage": "note + practice"
         },
         {
-          "topic": "I/O and DMA",
-          "coverage": "not audited"
+          "id": "2.5",
+          "title": "I/O and DMA",
+          "note": "Polling repeatedly checks status. An interrupt lets a device request service. Memory-mapped registers use load/store instructions. For a large block, program the DMA source, destination and count, then handle completion rather than copying each byte through CPU registers.",
+          "resource": "bagmati-study-tracker.html#2.5",
+          "questions": [
+            15
+          ],
+          "coverage": "note + practice"
         },
         {
-          "topic": "Arithmetic",
-          "coverage": "not audited"
+          "id": "2.6",
+          "title": "Arithmetic",
+          "note": "An adder can subtract B by complementing B and setting carry-in. Signed overflow occurs when equal-sign addends yield an opposite-sign result. In four bits 0111 + 0001 = 1000, so +8 is outside the signed range.",
+          "resource": "bagmati-study-tracker.html#2.6",
+          "coverage": "note + practice",
+          "questions": [
+            194
+          ]
         },
         {
-          "topic": "Memory",
-          "coverage": "not audited"
+          "id": "2.7",
+          "title": "Memory hierarchy",
+          "note": "Temporal locality reuses values, spatial locality favours neighbours. Direct mapping fixes one cache slot, set association offers several. With a 2 ns hit and 80 ns additional miss cost at 5% misses, average access = 2 + .05 × 80 = 6 ns.",
+          "resource": "bagmati-study-tracker.html#2.7",
+          "questions": [
+            13,
+            47
+          ],
+          "coverage": "note + practice",
+          "writtenQuestion": 2
         },
         {
-          "topic": "808x processors",
-          "coverage": "not audited"
+          "id": "2.8",
+          "title": "808x programming and interfaces",
+          "note": "An 8085 has a 16-bit address bus and addresses 64 KiB. On 8086, segment × 16 + offset gives the physical address. For 1200h:0030h this is 12030h. Address decoding selects a peripheral and read/write strobes control transfer.",
+          "resource": "bagmati-study-tracker.html#2.8",
+          "coverage": "note + practice",
+          "questions": [
+            195
+          ]
         }
       ]
     },
     {
-      "unit": 3,
+      "id": "3",
+      "title": "Digital design",
+      "section": "A",
+      "papers": [
+        1,
+        2
+      ],
+      "pages": [
+        4,
+        8
+      ],
       "topics": [
         {
-          "topic": "Number systems",
-          "coverage": "not audited"
+          "id": "3.1",
+          "title": "Number systems",
+          "note": "Discrete levels model digital states while an analog signal varies continuously. Convert 1011.01₂ by adding positional weights 8 + 2 + 1 + ¼ = 11.25. Hex groups four binary digits per symbol.",
+          "resource": "bagmati-study-tracker.html#3.1",
+          "coverage": "note + practice",
+          "questions": [
+            196
+          ]
         },
         {
-          "topic": "Logic gates",
-          "coverage": "not audited"
+          "id": "3.2",
+          "title": "Gates",
+          "note": "NAND with tied inputs implements NOT. Invert a NAND output for AND, or invert both inputs before NAND for OR by De Morgan’s law. This proves functional completeness by construction.",
+          "resource": "bagmati-study-tracker.html#3.2",
+          "questions": [
+            10,
+            38,
+            39
+          ],
+          "coverage": "note + practice"
         },
         {
-          "topic": "Combinational circuits",
-          "coverage": "not audited"
+          "id": "3.3",
+          "title": "Combinational blocks",
+          "note": "Outputs depend on current inputs only. For a 2:1 multiplexer, Y = S′D0 + SD1. At S=1 the first term vanishes. A decoder instead activates a line for an input code.",
+          "resource": "bagmati-study-tracker.html#3.3",
+          "questions": [
+            12,
+            40
+          ],
+          "coverage": "note + practice"
         },
         {
-          "topic": "Sequential circuits",
-          "coverage": "not audited"
+          "id": "3.4",
+          "title": "Sequential blocks",
+          "note": "A latch is level-sensitive. An edge-triggered D flip-flop samples D on the active edge. Respect setup and hold times. A T flip-flop with T high divides a periodic clock by two.",
+          "resource": "bagmati-study-tracker.html#3.4",
+          "questions": [
+            11,
+            42
+          ],
+          "coverage": "note + practice"
         },
         {
-          "topic": "Arithmetic circuits",
-          "coverage": "not audited"
+          "id": "3.5",
+          "title": "Arithmetic circuits",
+          "note": "For a full adder, S=A⊕B⊕Cin and Cout=AB + Cin(A⊕B). With A=B=1 and Cin=0 the sum bit is 0 and carry 1. Cascading stages adds carry delay.",
+          "resource": "bagmati-study-tracker.html#3.5",
+          "coverage": "note + practice",
+          "questions": [
+            197
+          ]
         },
         {
-          "topic": "MSI circuits",
-          "coverage": "not audited"
+          "id": "3.6",
+          "title": "MSI logic",
+          "note": "A medium-scale decoder implements minterms. To realize a three-input function high on codes 1, 3 and 6, OR those outputs of an active-high 3-to-8 decoder. Check the polarity before wiring gates.",
+          "resource": "bagmati-study-tracker.html#3.6",
+          "coverage": "note + practice",
+          "questions": [
+            198
+          ]
         },
         {
-          "topic": "Counters and registers",
-          "coverage": "not audited"
+          "id": "3.7",
+          "title": "Counters and registers",
+          "note": "For modulus 10 choose four bits because 8 < 10 ≤ 16. Redirect state 9 to zero and recover unused states. A shift register moves data one position per clock instead of incrementing it.",
+          "resource": "bagmati-study-tracker.html#3.7",
+          "coverage": "note + practice",
+          "questions": [
+            199
+          ]
         },
         {
-          "topic": "Logic families",
-          "coverage": "not audited"
+          "id": "3.8",
+          "title": "Logic families",
+          "note": "Compare TTL and CMOS by input thresholds, output drive, power and delay. High noise margin equals minimum high output minus minimum high input. For 4.4 V and 3.5 V the margin is 0.9 V.",
+          "resource": "bagmati-study-tracker.html#3.8",
+          "coverage": "note + practice",
+          "questions": [
+            200
+          ]
         },
         {
-          "topic": "Analog interfaces",
-          "coverage": "not audited"
+          "id": "3.9",
+          "title": "Analog conversion",
+          "note": "An ADC samples and quantizes. A DAC reconstructs levels. With 8 bits over a 5 V interval the ideal bin width is 5/256 ≈ 19.53 mV. Filter out frequencies above the intended band before sampling.",
+          "resource": "bagmati-study-tracker.html#3.9",
+          "questions": [
+            80,
+            81
+          ],
+          "coverage": "note + practice"
         },
         {
-          "topic": "Memory devices",
-          "coverage": "not audited"
+          "id": "3.10",
+          "title": "Memory devices",
+          "note": "SRAM stores a bistable state. DRAM refreshes capacitor charge. Flash retains data without power. A 1K × 8 device needs ten address lines and holds 1,024 bytes.",
+          "resource": "bagmati-study-tracker.html#3.10",
+          "questions": [
+            44
+          ],
+          "coverage": "note + practice"
         }
       ]
     },
     {
-      "unit": 9,
+      "id": "4",
+      "title": "Electrical engineering and electronics",
+      "section": "A",
+      "papers": [
+        1,
+        2
+      ],
+      "pages": [
+        4,
+        5,
+        8,
+        9
+      ],
       "topics": [
         {
-          "topic": "Relational design and SQL",
-          "coverage": "not audited"
+          "id": "4.1.1",
+          "title": "Circuit analysis",
+          "note": "Use KCL at nodes and KVL around closed loops. Parallel 6 Ω and 3 Ω branches give 1/R = 1/6 + 1/3 = 1/2. At 12 V the total current is 6 A, equal to the sum of 2 A and 4 A.",
+          "resource": "bagmati-study-tracker.html#4.1.1",
+          "questions": [
+            82,
+            83,
+            84,
+            85
+          ],
+          "coverage": "note + practice"
         },
         {
-          "topic": "Transactions and concurrency",
-          "coverage": "not audited"
+          "id": "4.1.2",
+          "title": "AC fundamentals",
+          "note": "Inductive reactance is 2πfL and capacitive reactance is 1/(2πfC). In a series circuit with R=3 and net reactance 4 Ω, impedance magnitude is 5 Ω. At 10 V RMS, current is 2 A and real power is 12 W.",
+          "resource": "bagmati-study-tracker.html#4.1.2",
+          "coverage": "note + practice",
+          "questions": [
+            201
+          ]
         },
         {
-          "topic": "Recovery",
-          "coverage": "not audited"
+          "id": "4.1.3",
+          "title": "Magnetism and transformers",
+          "note": "Magnetomotive force NI drives flux through reluctance. An ideal transformer has Vs/Vp = Ns/Np and the inverse current ratio. With 1000 primary and 100 secondary turns, 230 V becomes 23 V.",
+          "resource": "bagmati-study-tracker.html#4.1.3",
+          "coverage": "note + practice",
+          "questions": [
+            202
+          ]
         },
         {
-          "topic": "Query optimization",
-          "coverage": "not audited"
+          "id": "4.1.4",
+          "title": "Transients and filters",
+          "note": "A charging capacitor reaches about 63% of its final change after RC. For 10 kΩ and 10 µF, τ = 0.1 s. Taking output across the capacitor gives a low-pass filter with cutoff 1/(2πRC) ≈ 1.59 Hz.",
+          "resource": "bagmati-study-tracker.html#4.1.4",
+          "questions": [
+            86,
+            87
+          ],
+          "coverage": "note + practice"
         },
         {
-          "topic": "Indexing",
-          "coverage": "not audited"
+          "id": "4.2.1",
+          "title": "Diodes and transistors",
+          "note": "Forward bias permits substantial diode current. With a 5 V source, a 0.7 V diode approximation and a 1 kΩ resistor, current is 4.3 mA. A BJT uses base drive, while a MOSFET responds to gate-source voltage.",
+          "resource": "bagmati-study-tracker.html#4.2.1",
+          "questions": [
+            88,
+            89
+          ],
+          "coverage": "note + practice"
         },
         {
-          "topic": "Distributed and object databases",
-          "coverage": "not audited"
+          "id": "4.2.2",
+          "title": "Transistor models",
+          "note": "Use a DC model to locate the operating point then linearize about it. For a BJT at 1 mA and thermal voltage near 25 mV, small-signal transconductance is Ic/Vt ≈ 0.04 S.",
+          "resource": "bagmati-study-tracker.html#4.2.2",
+          "coverage": "note + practice",
+          "questions": [
+            203
+          ]
         },
         {
-          "topic": "Mining and warehousing",
-          "coverage": "not audited"
+          "id": "4.2.3",
+          "title": "Bias and amplification",
+          "note": "Choose a quiescent point with room for output swing. An emitter resistor provides negative feedback, since higher current raises emitter voltage and reduces base-emitter drive at fixed base voltage.",
+          "resource": "bagmati-study-tracker.html#4.2.3",
+          "coverage": "note + practice",
+          "questions": [
+            204
+          ]
         },
         {
-          "topic": "Security",
-          "coverage": "not audited"
+          "id": "4.2.4",
+          "title": "Small signals",
+          "note": "A bypassed common-emitter stage approximately gives −gm times effective collector resistance. At 0.04 S and 1 kΩ this gives −40. Coupling capacitors limit low frequencies and parasitic capacitances limit high frequencies.",
+          "resource": "bagmati-study-tracker.html#4.2.4",
+          "coverage": "note + practice",
+          "questions": [
+            205
+          ]
+        },
+        {
+          "id": "4.2.5",
+          "title": "Power, feedback and oscillation",
+          "note": "Class A conducts throughout a cycle. Class B halves conduction but can cause crossover distortion. Negative feedback reduces gain sensitivity. Sustained sinusoidal oscillation requires unity loop magnitude and zero net phase modulo 360° in steady state.",
+          "resource": "bagmati-study-tracker.html#4.2.5",
+          "coverage": "note + practice",
+          "questions": [
+            206
+          ]
+        },
+        {
+          "id": "4.2.6",
+          "title": "Operational amplifiers",
+          "note": "With ideal negative feedback and linear operation, input voltages are nearly equal and input currents negligible. An inverting stage with 20 kΩ feedback and 5 kΩ input yields −4. A 0.2 V input gives −0.8 V if supply rails allow it.",
+          "resource": "bagmati-study-tracker.html#4.2.6",
+          "questions": [
+            90
+          ],
+          "coverage": "note + practice"
         }
       ]
     },
     {
-      "unit": 10,
+      "id": "5",
+      "title": "Communication",
+      "section": "A",
+      "papers": [
+        1,
+        2
+      ],
+      "pages": [
+        5,
+        9
+      ],
       "topics": [
         {
-          "topic": "Processes and synchronization",
-          "coverage": "not audited"
+          "id": "5.1",
+          "title": "Signal path",
+          "note": "Trace source, encoder, modulator, channel, demodulator, decoder and destination. Analog systems convey continuous variation. Digital receivers decide symbols despite noise. At 8,000 samples/s and eight bits/sample, raw rate is 64 kb/s.",
+          "resource": "bagmati-study-tracker.html#5.1",
+          "questions": [
+            92
+          ],
+          "coverage": "note + practice"
         },
         {
-          "topic": "Scheduling",
-          "coverage": "not audited"
+          "id": "5.2",
+          "title": "Modulation",
+          "note": "AM varies amplitude and FM varies frequency. Digital PSK selects phases. Four distinct QPSK phases encode two bits each. At 2,400 symbols/s, uncoded bit rate is 4,800 bit/s.",
+          "resource": "bagmati-study-tracker.html#5.2",
+          "questions": [
+            91
+          ],
+          "coverage": "note + practice"
         },
         {
-          "topic": "Memory",
-          "coverage": "not audited"
+          "id": "5.3",
+          "title": "Error control",
+          "note": "Even parity catches odd counts of flipped bits but misses some double errors. A code of minimum distance d detects d−1 bit errors or corrects floor((d−1)/2). Distance 3 corrects one.",
+          "resource": "bagmati-study-tracker.html#5.3",
+          "questions": [
+            93
+          ],
+          "coverage": "note + practice"
         },
         {
-          "topic": "I/O and files",
-          "coverage": "not audited"
-        },
-        {
-          "topic": "Distributed systems",
-          "coverage": "not audited"
-        },
-        {
-          "topic": "Security",
-          "coverage": "not audited"
+          "id": "5.4",
+          "title": "Performance",
+          "note": "Convert dB to linear SNR with 10^(dB/10). For 3 kHz and linear SNR 31, capacity = 3000 log₂(32) = 15 kb/s. Eight erroneous bits in a million give BER 0.000008, a different measure from capacity.",
+          "resource": "bagmati-study-tracker.html#5.4",
+          "questions": [
+            79,
+            94
+          ],
+          "coverage": "note + practice",
+          "writtenQuestion": 3
         }
       ]
     },
     {
-      "unit": 11,
+      "id": "6",
+      "title": "Programming",
+      "section": "B",
+      "papers": [
+        1,
+        2
+      ],
+      "pages": [
+        5,
+        9
+      ],
       "topics": [
         {
-          "topic": "Search",
-          "coverage": "not audited"
+          "id": "6.1",
+          "title": "Types and abstract data",
+          "note": "A type constrains values and operations. An ADT specifies behaviour independent of representation. An array queue and linked queue both promise FIFO, although one may impose a fixed capacity.",
+          "resource": "bagmati-study-tracker.html#6.1",
+          "questions": [
+            116
+          ],
+          "coverage": "note + practice"
         },
         {
-          "topic": "NLP",
-          "coverage": "not audited"
+          "id": "6.2",
+          "title": "Control flow",
+          "note": "Assignments change state and comparisons test it. To sum 1 through n, start at zero and add i for i=1…n. After each iteration the sum equals i(i+1)/2. For n=4 this gives 10.",
+          "resource": "bagmati-study-tracker.html#6.2",
+          "coverage": "note + practice",
+          "questions": [
+            207
+          ]
         },
         {
-          "topic": "Games",
-          "coverage": "not audited"
+          "id": "6.3",
+          "title": "Functions",
+          "note": "Define parameters, preconditions and return values. Passing a copy protects the caller’s scalar, while a reference can modify it. Recursion needs a stopping case and strict progress, so factorial(3) = 3 × 2 × 1 × 1.",
+          "resource": "bagmati-study-tracker.html#6.3",
+          "questions": [
+            51,
+            114
+          ],
+          "coverage": "note + practice"
         },
         {
-          "topic": "Learning",
-          "coverage": "not audited"
+          "id": "6.4",
+          "title": "Object design",
+          "note": "Encapsulation protects invariants. Composition models a library containing loans. Inheritance models interchangeable subtypes. Calling a virtual fee method via a base reference selects the actual subtype’s implementation.",
+          "resource": "bagmati-study-tracker.html#6.4",
+          "questions": [
+            113,
+            115,
+            117
+          ],
+          "coverage": "note + practice"
         },
         {
-          "topic": "Reasoning",
-          "coverage": "not audited"
-        },
-        {
-          "topic": "Planning",
-          "coverage": "not audited"
-        },
-        {
-          "topic": "Vision and robotics",
-          "coverage": "not audited"
+          "id": "6.5",
+          "title": "Patterns and frameworks",
+          "note": "Strategy swaps an algorithm behind an interface. Give a checkout a pricing policy instead of branching on every customer type. A framework controls the calling sequence and invokes registered application code.",
+          "resource": "bagmati-study-tracker.html#6.5",
+          "coverage": "note + practice",
+          "questions": [
+            208
+          ]
         }
       ]
     },
     {
-      "unit": 12,
+      "id": "7",
+      "title": "Data structures",
+      "section": "B",
+      "papers": [
+        1,
+        2
+      ],
+      "pages": [
+        5,
+        9
+      ],
       "topics": [
         {
-          "topic": "Grammars",
-          "coverage": "not audited"
+          "id": "7.1",
+          "title": "Analysis",
+          "note": "Time and extra space answer different questions. Big O bounds growth above, Θ tightly bounds it. Linear search can end after one comparison, averages (n+1)/2 for uniformly likely successful positions and needs n in the worst case.",
+          "resource": "bagmati-study-tracker.html#7.1",
+          "questions": [
+            112
+          ],
+          "coverage": "note + practice"
         },
         {
-          "topic": "Finite automata",
-          "coverage": "not audited"
+          "id": "7.2",
+          "title": "Linear structures",
+          "note": "A stack uses LIFO, a queue FIFO. In a circular buffer of length five, the index after four is zero by (4+1) mod 5. Maintain a count or reserve a slot to distinguish full from empty.",
+          "resource": "bagmati-study-tracker.html#7.2",
+          "questions": [
+            19,
+            118
+          ],
+          "coverage": "note + practice"
         },
         {
-          "topic": "Closure",
-          "coverage": "not audited"
+          "id": "7.3",
+          "title": "Trees",
+          "note": "Inorder traversal of a BST yields sorted keys. Inserting 30,20,10 into AVL needs a right rotation at 30, giving root 20. Red-black trees use colours, 2–3 trees split nodes and splay trees rotate accessed keys upward.",
+          "resource": "bagmati-study-tracker.html#7.3",
+          "questions": [
+            48,
+            121
+          ],
+          "coverage": "note + practice",
+          "writtenQuestion": 4
         },
         {
-          "topic": "Pumping lemma",
-          "coverage": "not audited"
+          "id": "7.4",
+          "title": "Algorithm design",
+          "note": "Divide and conquer splits independent problems. Dynamic programming caches overlapping states. Greedy choices need a proof. With coins 1,3,4 and amount 6 greedy takes 4+1+1 but two 3s win. Exhaustive recursion can confirm this, while a priority queue orders promising states.",
+          "resource": "bagmati-study-tracker.html#7.4",
+          "questions": [
+            111,
+            123
+          ],
+          "coverage": "note + practice"
         },
         {
-          "topic": "CFG and PDA",
-          "coverage": "not audited"
+          "id": "7.5",
+          "title": "Hash tables",
+          "note": "With h(k)=k mod 7, keys 10 and 17 both map to 3. Chain entries or probe other slots. Expected constant lookup requires good distribution and controlled load. A single long chain can degrade to linear time.",
+          "resource": "bagmati-study-tracker.html#7.5",
+          "questions": [
+            50
+          ],
+          "coverage": "note + practice"
         },
         {
-          "topic": "Context-free pumping lemma",
-          "coverage": "not audited"
+          "id": "7.6",
+          "title": "Graphs",
+          "note": "Directed edges encode one-way relations. BFS finds minimum edge counts. For A→B, A→C, C→D, D has distance two from A. Use a weighted algorithm when costs vary. Adjacency lists use Θ(V+E) storage.",
+          "resource": "bagmati-study-tracker.html#7.6",
+          "questions": [
+            49,
+            52,
+            119,
+            124
+          ],
+          "coverage": "note + practice"
         },
         {
-          "topic": "Turing machines",
-          "coverage": "not audited"
-        },
-        {
-          "topic": "Enumerable languages",
-          "coverage": "not audited"
-        },
-        {
-          "topic": "Undecidability",
-          "coverage": "not audited"
-        },
-        {
-          "topic": "Complexity",
-          "coverage": "not audited"
+          "id": "7.7",
+          "title": "Sorting",
+          "note": "Insertion sort is stable when equal items stay in order. Merge sort splits and merges in Θ(n log n). Quicksort partitions in place in common implementations but repeatedly choosing an extreme pivot can cost Θ(n²).",
+          "resource": "bagmati-study-tracker.html#7.7",
+          "questions": [
+            20,
+            120,
+            122
+          ],
+          "coverage": "note + practice"
         }
       ]
     },
     {
-      "unit": 13,
+      "id": "8",
+      "title": "Software engineering",
+      "section": "B",
+      "papers": [
+        1,
+        2
+      ],
+      "pages": [
+        5,
+        6,
+        9,
+        10
+      ],
       "topics": [
         {
-          "topic": "Compiler structure",
-          "coverage": "not audited"
+          "id": "8.1",
+          "title": "Life cycles",
+          "note": "Use a staged process when requirements are stable, iterative delivery for feedback and a risk-driven spiral for uncertain technology. Prototype unreliable connectivity before building a large offline form system.",
+          "resource": "bagmati-study-tracker.html#8.1",
+          "questions": [
+            74
+          ],
+          "coverage": "note + practice"
         },
         {
-          "topic": "Lexical analysis",
-          "coverage": "not audited"
+          "id": "8.2",
+          "title": "Project management",
+          "note": "Define milestones, dependencies, ownership and a versioned baseline. For a 25% risk of four days of rework, expected delay is one day. Estimate effort separately from elapsed time and track defects by release.",
+          "resource": "bagmati-study-tracker.html#8.2",
+          "coverage": "note + practice",
+          "questions": [
+            209
+          ]
         },
         {
-          "topic": "Parsing",
-          "coverage": "not audited"
+          "id": "8.3",
+          "title": "Requirements",
+          "note": "Elicit user goals, document normal and exception paths, then review acceptance tests. Replace “fast” with “95% of searches under two seconds at 100 concurrent users.” A class model captures structure and a sequence diagram shows behaviour.",
+          "resource": "bagmati-study-tracker.html#8.3",
+          "questions": [
+            75
+          ],
+          "coverage": "note + practice"
         },
         {
-          "topic": "Translation",
-          "coverage": "not audited"
+          "id": "8.4",
+          "title": "Design",
+          "note": "Separate interface, application rules and storage to isolate change. Reuse a repository interface across services. Walk through failure cases with stakeholders, then validate that the resulting workflow solves the original need.",
+          "resource": "bagmati-study-tracker.html#8.4",
+          "questions": [
+            77
+          ],
+          "coverage": "note + practice"
         },
         {
-          "topic": "Type checking",
-          "coverage": "not audited"
+          "id": "8.5",
+          "title": "Implementation",
+          "note": "Use coding standards and modular boundaries. Static analysis finds suspicious constructs, unit tests isolate rules, integration tests check collaborators and regression tests protect previous fixes. For retries, assert one stored record per request ID.",
+          "resource": "bagmati-study-tracker.html#8.5",
+          "questions": [
+            22,
+            76,
+            78
+          ],
+          "coverage": "note + practice"
         },
         {
-          "topic": "Runtime storage",
-          "coverage": "not audited"
+          "id": "8.6",
+          "title": "Maintenance",
+          "note": "Classify fixes as corrective, adaptive, perfective or preventive. For a database upgrade, check compatibility, rehearse migration, preserve a rollback path and monitor queries before retiring the old version.",
+          "resource": "bagmati-study-tracker.html#8.6",
+          "coverage": "note + practice",
+          "questions": [
+            210
+          ]
+        },
+        {
+          "id": "8.7",
+          "title": "Process improvement",
+          "note": "Formal specifications describe invariants. CASE tools help trace models to tests. Process maturity frameworks such as CMM examine repeatability, while ISO quality systems emphasize documented controls. Track escaped defects per release instead of counting tools.",
+          "resource": "bagmati-study-tracker.html#8.7",
+          "coverage": "note + practice",
+          "questions": [
+            211
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "title": "Database systems",
+      "section": "B",
+      "papers": [
+        1,
+        2
+      ],
+      "pages": [
+        6,
+        10
+      ],
+      "topics": [
+        {
+          "id": "9.1",
+          "title": "Design and SQL",
+          "note": "Turn entities into tables, relationships into foreign keys and many-to-many links into junction tables. If StudentID determines Department and Department determines Office, store the office once per department. SELECT department, COUNT(*) FROM student GROUP BY department counts rows even if some attributes are null.",
+          "resource": "bagmati-study-tracker.html#9.1",
+          "questions": [
+            4,
+            5,
+            28,
+            30,
+            101,
+            102,
+            103,
+            105
+          ],
+          "coverage": "note + practice"
+        },
+        {
+          "id": "9.2",
+          "title": "Concurrency",
+          "note": "Two sessions reading 10 seats and both writing 9 lose a booking. Use a single conditional decrement and check the affected row count in a transaction. Acyclic conflict graphs imply conflict serializability. Acquire multiple locks in consistent order.",
+          "resource": "bagmati-study-tracker.html#9.2",
+          "questions": [
+            6,
+            31,
+            104
+          ],
+          "coverage": "note + practice",
+          "writtenQuestion": 5
+        },
+        {
+          "id": "9.3",
+          "title": "Crash recovery",
+          "note": "A failed statement may need rollback, a restart needs log recovery and lost media needs backup restoration. Write log records before dirty pages. In an undo/redo design, redo required updates and undo unfinished work.",
+          "resource": "bagmati-study-tracker.html#9.3",
+          "questions": [
+            32
+          ],
+          "coverage": "note + practice"
+        },
+        {
+          "id": "9.4",
+          "title": "Query optimization",
+          "note": "Compare estimated rows and page reads. Filtering a million records to a hundred before a join can reduce work. A sequential scan may still win if nearly every page is needed. Inspect the execution plan and actual counts.",
+          "resource": "bagmati-study-tracker.html#9.4",
+          "coverage": "note + practice",
+          "questions": [
+            212
+          ]
+        },
+        {
+          "id": "9.5",
+          "title": "Indexing",
+          "note": "A hash index supports equality efficiently. A B+ tree orders keys and links leaves for ranges. On (district,date), a district with a date interval fits the leading key, while date alone may require scanning many districts.",
+          "resource": "bagmati-study-tracker.html#9.5",
+          "questions": [
+            29
+          ],
+          "coverage": "note + practice"
+        },
+        {
+          "id": "9.6",
+          "title": "Distributed and object databases",
+          "note": "Partitioning divides rows, replication copies them. Two-phase commit asks participants to prepare before a decision, which can block during a coordinator failure. Object databases preserve identity and references across sessions.",
+          "resource": "bagmati-study-tracker.html#9.6",
+          "questions": [
+            133
+          ],
+          "coverage": "note + practice"
+        },
+        {
+          "id": "9.7",
+          "title": "Warehousing and mining",
+          "note": "A fact table stores measures at a declared grain, such as one transaction. Dimensions give time and office. Aggregate monthly totals for reporting. Mining instead learns associations or predicts outcomes, which must be evaluated on held-out records.",
+          "resource": "bagmati-study-tracker.html#9.7",
+          "coverage": "note + practice",
+          "questions": [
+            213
+          ]
+        },
+        {
+          "id": "9.8",
+          "title": "Access management",
+          "note": "Grant roles only needed operations, use parameter binding and record privileged changes. A reporting role can read an aggregated view without access to applicant phone numbers. Test denied operations as well as successful ones.",
+          "resource": "bagmati-study-tracker.html#9.8",
+          "questions": [
+            70
+          ],
+          "coverage": "note + practice"
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "title": "Operating systems",
+      "section": "B",
+      "papers": [
+        1,
+        2
+      ],
+      "pages": [
+        6,
+        10
+      ],
+      "topics": [
+        {
+          "id": "10.1",
+          "title": "Execution and synchronization",
+          "note": "Threads share an address space but keep private stacks. Multiple processors can execute simultaneously. Protect read-modify-write operations with mutual exclusion. Deadlock needs exclusive use, hold-and-wait, no forced removal and circular wait. Microkernels move many services into separate processes.",
+          "resource": "bagmati-study-tracker.html#10.1",
+          "questions": [
+            9,
+            35,
+            106,
+            107
+          ],
+          "coverage": "note + practice"
+        },
+        {
+          "id": "10.2",
+          "title": "Scheduling",
+          "note": "With jobs 6, 2 and 4 arriving together, FCFS waits are 0,6,8 and average 14/3. Nonpreemptive shortest-job-first waits are 0,2,6 and average 8/3. Round robin improves responsiveness but frequent switching costs time.",
+          "resource": "bagmati-study-tracker.html#10.2",
+          "questions": [
+            7,
+            36,
+            108
+          ],
+          "coverage": "note + practice",
+          "writtenQuestion": 6
+        },
+        {
+          "id": "10.3",
+          "title": "Virtual memory",
+          "note": "A 4 KiB page uses 12 offset bits. Address 0x2345 is page 2, offset 0x345. If frame 7 holds it, physical address is 0x7345. A TLB miss may find a present mapping, whereas a missing resident page needs fault handling.",
+          "resource": "bagmati-study-tracker.html#10.3",
+          "questions": [
+            8,
+            33,
+            34,
+            109,
+            110
+          ],
+          "coverage": "note + practice"
+        },
+        {
+          "id": "10.4",
+          "title": "Files and devices",
+          "note": "A driver translates requests into controller operations. Directories map names to file metadata. Indexed allocation locates separated blocks without traversing a chain. Buffering smooths rate differences but unflushed writes can be lost on failure.",
+          "resource": "bagmati-study-tracker.html#10.4",
+          "questions": [
+            37
+          ],
+          "coverage": "note + practice"
+        },
+        {
+          "id": "10.5",
+          "title": "Distributed services",
+          "note": "Remote procedure calls hide message passing but cannot hide failure. A timeout leaves the result uncertain. Give a client a request identifier to query a cluster for the outcome before retrying.",
+          "resource": "bagmati-study-tracker.html#10.5",
+          "questions": [
+            132
+          ],
+          "coverage": "note + practice"
+        },
+        {
+          "id": "10.6",
+          "title": "System protection",
+          "note": "Authentication establishes identity. Authorization checks the requested operation. Keep the trusted computing base small. For an owner-only file, test access by another signed-in user, an anonymous user and a revoked owner.",
+          "resource": "bagmati-study-tracker.html#10.6",
+          "questions": [
+            21,
+            71,
+            73
+          ],
+          "coverage": "note + practice"
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "title": "Artificial intelligence",
+      "section": "C",
+      "papers": [
+        1,
+        2
+      ],
+      "pages": [
+        6,
+        10
+      ],
+      "topics": [
+        {
+          "id": "11.1",
+          "title": "Search",
+          "note": "Breadth first expands by depth, uniform cost by g and A* by g+h. A node with g=4,h=2 precedes one with g=1,h=6. An admissible heuristic never overestimates and consistency supports graph search without reopening nodes.",
+          "resource": "bagmati-study-tracker.html#11.1",
+          "questions": [
+            16,
+            53
+          ],
+          "coverage": "note + practice"
+        },
+        {
+          "id": "11.2",
+          "title": "Natural language",
+          "note": "Tokenize text, represent features, train on labelled examples and evaluate on unseen material. For a complaint classifier split near-duplicate templates together to avoid leaking identical examples into the test set.",
+          "resource": "bagmati-study-tracker.html#11.2",
+          "coverage": "note + practice",
+          "questions": [
+            214
+          ]
+        },
+        {
+          "id": "11.3",
+          "title": "Games",
+          "note": "In minimax a maximizing player assumes an optimal minimizing opponent. With leaf pairs (3,5) and (2,9), the minimizing children return 3 and 2 so the root chooses 3. Alpha-beta can skip 9 after seeing 2.",
+          "resource": "bagmati-study-tracker.html#11.3",
+          "questions": [
+            57
+          ],
+          "coverage": "note + practice",
+          "writtenQuestion": 7
+        },
+        {
+          "id": "11.4",
+          "title": "Learning",
+          "note": "Supervised learning uses labels, clustering groups unlabelled data. With TP=8, FP=2 and FN=4, precision is 8/10 while recall is 8/12. Check recall if missing a case is costly.",
+          "resource": "bagmati-study-tracker.html#11.4",
+          "questions": [
+            54,
+            55,
+            56
+          ],
+          "coverage": "note + practice"
+        },
+        {
+          "id": "11.5",
+          "title": "Reasoning",
+          "note": "From “all valid permits have an ID” and a valid permit, infer an ID by modus ponens. An ID alone cannot establish validity. A Bayesian network instead factors uncertain dependencies into conditional probabilities.",
+          "resource": "bagmati-study-tracker.html#11.5",
+          "questions": [
+            58
+          ],
+          "coverage": "note + practice"
+        },
+        {
+          "id": "11.6",
+          "title": "Planning",
+          "note": "Describe actions with preconditions and effects. For a certificate, verify identity before approval, then issue only after approval. A plan is legal when each precondition holds at the step where the action executes.",
+          "resource": "bagmati-study-tracker.html#11.6",
+          "coverage": "note + practice",
+          "questions": [
+            215
+          ]
+        },
+        {
+          "id": "11.7",
+          "title": "Vision and robotics",
+          "note": "Calibrate a camera, locate objects, transform positions to robot coordinates and use feedback to correct motion. A five-pixel shift means 10 mm only on a calibrated plane with a 2 mm/pixel scale.",
+          "resource": "bagmati-study-tracker.html#11.7",
+          "coverage": "note + practice",
+          "questions": [
+            216
+          ]
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "title": "Computation theory",
+      "section": "C",
+      "papers": [
+        1,
+        2
+      ],
+      "pages": [
+        6,
+        7,
+        10
+      ],
+      "topics": [
+        {
+          "id": "12.1",
+          "title": "Languages and BNF",
+          "note": "An alphabet supplies symbols, a language is a set of strings, and a grammar generates strings. The rule S → aS or ε derives aa by applying the recursive rule twice and then the empty production.",
+          "resource": "bagmati-study-tracker.html#12.1",
+          "coverage": "note + practice",
+          "questions": [
+            217
+          ]
+        },
+        {
+          "id": "12.2",
+          "title": "Finite machines",
+          "note": "A DFA uses one transition for each state-symbol pair. An NFA can have several possibilities. States representing even and odd counts of 1 toggle on 1 and hold on 0. Regular expressions and regular grammars describe the same class.",
+          "resource": "bagmati-study-tracker.html#12.2",
+          "questions": [
+            17
+          ],
+          "coverage": "note + practice"
+        },
+        {
+          "id": "12.3",
+          "title": "Closure",
+          "note": "To intersect two DFAs follow paired states and accept only if both components accept. For complement, complete the DFA before reversing acceptance. A homomorphism replaces each symbol with a fixed string, preserving regularity.",
+          "resource": "bagmati-study-tracker.html#12.3",
+          "questions": [
+            65
+          ],
+          "coverage": "note + practice"
+        },
+        {
+          "id": "12.4",
+          "title": "Regular pumping",
+          "note": "A long accepting run must repeat a state. Suppose aⁿbⁿ were regular with pumping length p. In aᵖbᵖ every allowed nonempty loop within the first p symbols contains only a. Removing it breaks equality, a contradiction.",
+          "resource": "bagmati-study-tracker.html#12.4",
+          "questions": [
+            64
+          ],
+          "coverage": "note + practice"
+        },
+        {
+          "id": "12.5",
+          "title": "Grammars and stacks",
+          "note": "A CFG rewrites one nonterminal. S → aSb or ε generates balanced counts. A pushdown automaton pushes on a and pops on b. A grammar is ambiguous if one string has two parse trees. Nondeterministic pushdown machines recognize exactly the context-free languages.",
+          "resource": "bagmati-study-tracker.html#12.5",
+          "questions": [
+            67
+          ],
+          "coverage": "note + practice"
+        },
+        {
+          "id": "12.6",
+          "title": "Context-free pumping",
+          "note": "For a long string split as uvxyz, require a bounded middle vxy, nonempty combined v and y, and synchronized repetition of v and y. In aᵖbᵖcᵖ the middle touches at most two blocks, so pumping cannot preserve all three equal counts.",
+          "resource": "bagmati-study-tracker.html#12.6",
+          "coverage": "note + practice",
+          "questions": [
+            218
+          ]
+        },
+        {
+          "id": "12.7",
+          "title": "Turing machines",
+          "note": "A transition reads a symbol, writes one, changes state and moves the head. A decider halts on all inputs. For unary increment, scan right through the ones, write one at the first blank and halt.",
+          "resource": "bagmati-study-tracker.html#12.7",
+          "coverage": "note + practice",
+          "questions": [
+            219
+          ]
+        },
+        {
+          "id": "12.8",
+          "title": "Enumeration",
+          "note": "A recognizer accepts members but may loop on nonmembers. To enumerate accepted strings, interleave simulations over all candidate strings so a single infinite run cannot stall the list. Unrestricted grammars generate these languages.",
+          "resource": "bagmati-study-tracker.html#12.8",
+          "coverage": "note + practice",
+          "questions": [
+            220
+          ]
+        },
+        {
+          "id": "12.9",
+          "title": "Hierarchy and limits",
+          "note": "Regular languages sit inside context-free, then context-sensitive, then recursively enumerable languages. The halting problem is undecidable. The Church–Turing thesis connects effective computation to machine computation and is a thesis rather than a formal theorem.",
+          "resource": "bagmati-study-tracker.html#12.9",
+          "questions": [
+            66
+          ],
+          "coverage": "note + practice"
+        },
+        {
+          "id": "12.10",
+          "title": "Complexity",
+          "note": "P concerns polynomial-time decision. NP permits polynomial-time checking of a polynomial-size certificate. A proposed Hamiltonian cycle can be checked by confirming each vertex occurs once and every required edge exists. Efficient checking does not prove efficient search.",
+          "resource": "bagmati-study-tracker.html#12.10",
+          "questions": [
+            68
+          ],
+          "coverage": "note + practice"
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "title": "Compilers",
+      "section": "C",
+      "papers": [
+        1,
+        2
+      ],
+      "pages": [
+        7,
+        10,
+        11
+      ],
+      "topics": [
+        {
+          "id": "13.1",
+          "title": "Compilation pipeline",
+          "note": "The front end recognizes source structure, the middle end transforms an intermediate representation and the back end emits target instructions. A missing bracket is syntactic, an undeclared name is a semantic problem.",
+          "resource": "bagmati-study-tracker.html#13.1",
+          "coverage": "note + practice",
+          "questions": [
+            221
+          ]
+        },
+        {
+          "id": "13.2",
+          "title": "Lexical analysis",
+          "note": "Group characters into token kinds and values. In total>=10, emit identifier, greater-or-equal and integer. Longest match treats >= as one operator. The symbol table stores identifier attributes beyond token boundaries.",
+          "resource": "bagmati-study-tracker.html#13.2",
+          "questions": [
+            18,
+            63
+          ],
+          "coverage": "note + practice"
+        },
+        {
+          "id": "13.3",
+          "title": "Parsing",
+          "note": "Top-down parsing predicts productions. Bottom-up parsing shifts symbols and reduces handles. For predictive parsing remove immediate left recursion, replacing E → E+T or T with a term followed by zero or more +T tails.",
+          "resource": "bagmati-study-tracker.html#13.3",
+          "questions": [
+            62
+          ],
+          "coverage": "note + practice"
+        },
+        {
+          "id": "13.4",
+          "title": "Translation",
+          "note": "Attach attributes and actions to productions. For E → E1 + T, compute E.value from E1.value plus T.value. Synthesized attributes flow up the tree, inherited information flows from context.",
+          "resource": "bagmati-study-tracker.html#13.4",
+          "coverage": "note + practice",
+          "questions": [
+            222
+          ]
+        },
+        {
+          "id": "13.5",
+          "title": "Type checking",
+          "note": "Compare operand types with operator rules. A language may widen an integer to a real before addition, while adding a record to a number may be rejected. Distinguish static checks from runtime checks.",
+          "resource": "bagmati-study-tracker.html#13.5",
+          "questions": [
+            59
+          ],
+          "coverage": "note + practice"
+        },
+        {
+          "id": "13.6",
+          "title": "Runtime storage",
+          "note": "Static storage survives calls, stack frames hold activation records and a heap supports objects with independent lifetimes. Recursive calls need separate parameter and return-address storage even though they share code.",
+          "resource": "bagmati-study-tracker.html#13.6",
+          "coverage": "note + practice",
+          "questions": [
+            223
+          ]
+        },
+        {
+          "id": "13.7",
+          "title": "Intermediate code",
+          "note": "Lower x=(a+b)*c to t1=a+b followed by x=t1*c. Each instruction has one operator. This makes dependencies explicit before register allocation.",
+          "resource": "bagmati-study-tracker.html#13.7",
+          "questions": [
+            60
+          ],
+          "coverage": "note + practice",
+          "writtenQuestion": 8
+        },
+        {
+          "id": "13.8",
+          "title": "Data flow and optimization",
+          "note": "A definition reaches a use if a path carries it without replacement. Replace x=2*3 by x=6. Remove an overwritten assignment only when its result is unused and evaluation has no observable effects.",
+          "resource": "bagmati-study-tracker.html#13.8",
+          "questions": [
+            61
+          ],
+          "coverage": "note + practice"
+        },
+        {
+          "id": "13.9",
+          "title": "Modern compilers",
+          "note": "A common IR allows several language front ends and processor back ends. Ahead-of-time compilation reduces startup work. A just-in-time compiler can specialize frequently executed paths using measured behaviour at runtime.",
+          "resource": "bagmati-study-tracker.html#13.9",
+          "coverage": "note + practice",
+          "questions": [
+            224
+          ]
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "title": "Computer graphics",
+      "section": "C",
+      "papers": [
+        1,
+        2
+      ],
+      "pages": [
+        7,
+        11
+      ],
+      "topics": [
+        {
+          "id": "14.1",
+          "title": "Graphics models",
+          "note": "Vector objects retain geometric descriptions. Raster images store samples. A 640 × 480 image at three bytes per pixel needs 921,600 bytes before compression and padding.",
+          "resource": "bagmati-study-tracker.html#14.1",
+          "coverage": "note + practice",
+          "questions": [
+            225
+          ]
+        },
+        {
+          "id": "14.2",
+          "title": "Interaction",
+          "note": "Convert pointer coordinates into the same reference frame as the scene. To select a rectangle, compare the transformed point with its minimum and maximum bounds. A drag uses the difference from the initial point.",
+          "resource": "bagmati-study-tracker.html#14.2",
+          "coverage": "note + practice",
+          "questions": [
+            226
+          ]
+        },
+        {
+          "id": "14.3",
+          "title": "Primitives",
+          "note": "For a line from (0,0) to (4,2), DDA takes four steps of (1,0.5) before rounding. Bresenham uses incremental integer error instead. Both approximate continuous geometry on a discrete grid.",
+          "resource": "bagmati-study-tracker.html#14.3",
+          "coverage": "note + practice",
+          "questions": [
+            227
+          ]
+        },
+        {
+          "id": "14.4",
+          "title": "Scan conversion",
+          "note": "For each scanline intersect polygon boundaries, sort x coordinates and fill alternating intervals. Count a shared vertex only once by including a lower endpoint and excluding an upper one.",
+          "resource": "bagmati-study-tracker.html#14.4",
+          "coverage": "note + practice",
+          "questions": [
+            228
+          ]
+        },
+        {
+          "id": "14.5",
+          "title": "Hardware",
+          "note": "The GPU processes vertices and fragments in parallel. A frame buffer stores colour, a depth buffer visibility. Double buffering draws off-screen then swaps to avoid showing an unfinished frame.",
+          "resource": "bagmati-study-tracker.html#14.5",
+          "coverage": "note + practice",
+          "questions": [
+            229
+          ]
+        },
+        {
+          "id": "14.6",
+          "title": "2D transformations",
+          "note": "Scaling (2,1) by two then translating by (3,0) gives (7,2). Reversing the order gives (10,2). Map the clipped world window to a viewport after applying model transformations.",
+          "resource": "bagmati-study-tracker.html#14.6",
+          "questions": [
+            125,
+            126
+          ],
+          "coverage": "note + practice"
+        },
+        {
+          "id": "14.7",
+          "title": "3D viewing",
+          "note": "Transform local points to world space, then to camera space, then project and clip. Moving the camera right by two translates stationary scene points left by two in camera coordinates.",
+          "resource": "bagmati-study-tracker.html#14.7",
+          "coverage": "note + practice",
+          "questions": [
+            230
+          ]
+        },
+        {
+          "id": "14.8",
+          "title": "Hierarchy",
+          "note": "A child transformation is relative to its parent. In a robot arm, rotate the shoulder before positioning the elbow. With column vectors use world = parent × local, so the local transform acts first.",
+          "resource": "bagmati-study-tracker.html#14.8",
+          "coverage": "note + practice",
+          "questions": [
+            231
+          ]
+        },
+        {
+          "id": "14.9",
+          "title": "Projection",
+          "note": "Orthographic projection preserves parallel directions along a plane. In a simple positive-depth perspective camera x′=fx/z. With f=4,x=2, depth 2 yields 4 and depth 4 yields 2.",
+          "resource": "bagmati-study-tracker.html#14.9",
+          "coverage": "note + practice",
+          "questions": [
+            232
+          ]
+        },
+        {
+          "id": "14.10",
+          "title": "Visibility",
+          "note": "A depth buffer compares each fragment against the nearest stored depth. If smaller means nearer, 0.3 replaces 0.7. Restore depth state and clear the buffer between frames.",
+          "resource": "bagmati-study-tracker.html#14.10",
+          "questions": [
+            127
+          ],
+          "coverage": "note + practice"
+        },
+        {
+          "id": "14.11",
+          "title": "Shading",
+          "note": "Diffuse intensity scales with max(0,N·L) for unit vectors. At 60° the factor is 0.5. Gouraud interpolates vertex colours, while Phong shading interpolates normals before evaluating illumination.",
+          "resource": "bagmati-study-tracker.html#14.11",
+          "coverage": "note + practice",
+          "questions": [
+            233
+          ]
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "title": "Emerging technologies and electives",
+      "section": "C",
+      "papers": [
+        1,
+        2
+      ],
+      "pages": [
+        7,
+        11
+      ],
+      "topics": [
+        {
+          "id": "15.1",
+          "title": "Simulation",
+          "note": "Define state, events and performance measures. In a one-server queue with arrivals at 0 and 2 and service times 5 and 1, the second customer waits 3. Validate event order against a hand trace before running many trials.",
+          "resource": "bagmati-study-tracker.html#15.1",
+          "coverage": "note + practice",
+          "questions": [
+            234
+          ]
+        },
+        {
+          "id": "15.2",
+          "title": "Parallel work",
+          "note": "With 20% serial work and four workers, ideal speedup is 1/(0.2+0.8/4)=2.5. Coordination, load imbalance and network latency reduce that bound.",
+          "resource": "bagmati-study-tracker.html#15.2",
+          "questions": [
+            134
+          ],
+          "coverage": "note + practice"
+        },
+        {
+          "id": "15.3",
+          "title": "High-speed networks",
+          "note": "The bandwidth-delay product estimates in-flight capacity. At 100 Mb/s and 40 ms round trip, it is four megabits or 500,000 bytes. A much smaller send window can limit utilization.",
+          "resource": "bagmati-study-tracker.html#15.3",
+          "coverage": "note + practice",
+          "questions": [
+            235
+          ]
+        },
+        {
+          "id": "15.4",
+          "title": "Neural vision",
+          "note": "A neuron applies an activation to a weighted sum. A convolution shares weights over image locations. A 3 × 3 kernel on a 5 × 5 image with unit stride and no padding yields a 3 × 3 output.",
+          "resource": "bagmati-study-tracker.html#15.4",
+          "coverage": "note + practice",
+          "questions": [
+            236
+          ]
+        },
+        {
+          "id": "15.5",
+          "title": "Adaptive web",
+          "note": "Adapt navigation to the user’s stated goals and recent errors. After two missed subnetting tasks, offer a short worked example and a new problem. Keep the full index available and allow learners to clear history.",
+          "resource": "bagmati-study-tracker.html#15.5",
+          "coverage": "note + practice",
+          "questions": [
+            237
+          ]
+        },
+        {
+          "id": "15.6",
+          "title": "Architecture",
+          "note": "Layered systems separate rules from presentation. Events decouple producers from consumers but introduce delay and duplicate delivery. A payment receipt worker should ignore an already processed transaction ID.",
+          "resource": "bagmati-study-tracker.html#15.6",
+          "coverage": "note + practice",
+          "questions": [
+            238
+          ]
+        },
+        {
+          "id": "15.7",
+          "title": "Distributed objects",
+          "note": "An object request broker locates a remote object and marshals arguments. DCOM extends component calls across machines. A local-looking call may time out after execution, so distinguish retries from new operations.",
+          "resource": "bagmati-study-tracker.html#15.7",
+          "coverage": "note + practice",
+          "questions": [
+            239
+          ]
+        },
+        {
+          "id": "15.8",
+          "title": "Speech",
+          "note": "Segment a sampled waveform into short overlapping frames, window them and extract spectral features. At 16 kHz a 25 ms frame has 400 samples. A 10 ms hop moves by 160 samples.",
+          "resource": "bagmati-study-tracker.html#15.8",
+          "coverage": "note + practice",
+          "questions": [
+            240
+          ]
+        },
+        {
+          "id": "15.9",
+          "title": "Network protection",
+          "note": "Encryption protects confidentiality. Authenticated transport checks integrity and server identity when certificates are validated. Protect stored credentials with salted password hashing. Separate authentication from authorization on every protected resource.",
+          "resource": "bagmati-study-tracker.html#15.9",
+          "questions": [
+            69,
+            72
+          ],
+          "coverage": "note + practice"
+        },
+        {
+          "id": "15.10",
+          "title": "E-commerce",
+          "note": "Create an order with a server-side amount, verify payment status against the provider and grant access once. Compare currency, reference and amount. A screenshot alone cannot establish settlement.",
+          "resource": "bagmati-study-tracker.html#15.10",
+          "questions": [
+            142
+          ],
+          "coverage": "note + practice"
+        },
+        {
+          "id": "15.11",
+          "title": "Project controls",
+          "note": "Draw dependencies before estimating completion. Tasks of 3 and 5 days run concurrently then a 2-day integration starts. Critical duration is max(3,5)+2=7 days. Delay on the shorter path has two days of slack.",
+          "resource": "bagmati-study-tracker.html#15.11",
+          "coverage": "note + practice",
+          "questions": [
+            241
+          ]
+        },
+        {
+          "id": "15.12",
+          "title": "Embedded systems",
+          "note": "Inputs from sensors drive timed actions. A watchdog detects missed service intervals. In a 10 ms loop, 3 ms acquisition, 4 ms work and 1 ms output leave 2 ms margin before accounting for interrupts.",
+          "resource": "bagmati-study-tracker.html#15.12",
+          "questions": [
+            135,
+            136,
+            137
+          ],
+          "coverage": "note + practice"
+        },
+        {
+          "id": "15.13",
+          "title": "Image processing",
+          "note": "Averaging smooths local noise but blurs edges. A median of 10,11,255 is 11 and resists the isolated outlier. Gradient kernels instead highlight sharp changes in intensity.",
+          "resource": "bagmati-study-tracker.html#15.13",
+          "questions": [
+            128,
+            129
+          ],
+          "coverage": "note + practice"
+        },
+        {
+          "id": "15.14",
+          "title": "Multimedia",
+          "note": "Combine audio and video using timestamps. Stereo PCM at 48 kHz and 16 bits requires 48,000 × 16 × 2 = 1,536,000 bit/s. Lossless coding preserves samples, while lossy codecs trade detail for size.",
+          "resource": "bagmati-study-tracker.html#15.14",
+          "questions": [
+            130
+          ],
+          "coverage": "note + practice"
+        },
+        {
+          "id": "15.15",
+          "title": "Expert systems",
+          "note": "A knowledge base contains facts and rules. Forward chaining derives consequences, backward chaining seeks premises for a goal. For a permit decision, display the rule that fired and route conflicting evidence to review.",
+          "resource": "bagmati-study-tracker.html#15.15",
+          "coverage": "note + practice",
+          "questions": [
+            242
+          ]
+        },
+        {
+          "id": "15.16",
+          "title": "GIS and positioning",
+          "note": "Vector data stores points, lines and polygons. Raster cells represent continuous fields. Align coordinate systems before overlaying ward boundaries on flood imagery. Active sensors transmit energy and satellite navigation estimates pseudoranges from signal delay.",
+          "resource": "bagmati-study-tracker.html#15.16",
+          "questions": [
+            138,
+            139,
+            140,
+            141
+          ],
+          "coverage": "note + practice"
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "title": "Writing and design",
+      "section": "D",
+      "papers": [
+        2
+      ],
+      "pages": [
+        11
+      ],
+      "topics": [
+        {
+          "id": "16.1",
+          "title": "Technical writing",
+          "note": "For a ten-mark proposal state the service failure and who is affected, compare two alternatives, justify one with measurable constraints and close with rollout, risk and evaluation. A useful conclusion is “pilot two wards and compare median wait time against the prior four weeks.”",
+          "resource": "bagmati-study-tracker.html#16.1",
+          "coverage": "note + practice",
+          "writtenQuestion": 9
+        },
+        {
+          "id": "16.2",
+          "title": "Systems case study",
+          "note": "Choose one design approach. Map actors, normal and exception paths, persistent entities and trust boundaries. For municipal permits, require one submission ID, many documents and a decision log. Test simultaneous approval, offline retries, unauthorized reads and recovery before proposing acceptance.",
+          "resource": "bagmati-study-tracker.html#16.2",
+          "coverage": "note + practice",
+          "writtenQuestion": 10
+        }
+      ]
+    },
+    {
+      "id": "G1",
+      "title": "Constitution and law",
+      "section": "General",
+      "pages": [
+        2,
+        3
+      ],
+      "papers": [
+        1
+      ],
+      "topics": [
+        {
+          "id": "G1.1",
+          "title": "Constitution",
+          "note": "Article 27 concerns citizens seeking and receiving information on matters of personal or public interest. Identify lawful confidentiality limits before concluding that all records must be public.",
+          "resource": "bagmati-study-tracker.html#G1.1",
+          "questions": [
+            143
+          ],
+          "coverage": "note + practice"
+        },
+        {
+          "id": "G1.2",
+          "title": "Employee adjustment",
+          "note": "Adjustment concerns assigning personnel across levels of government. Distinguish placement of existing employees from open competitive recruitment.",
+          "resource": "bagmati-study-tracker.html#G1.2",
+          "questions": [
+            144
+          ],
+          "coverage": "note + practice"
+        },
+        {
+          "id": "G1.3",
+          "title": "Procurement Act 2063",
+          "note": "Define the required performance and disclose evaluation criteria before receiving bids. Distinguish the enabling Act from procedures prescribed under it.",
+          "resource": "bagmati-study-tracker.html#G1.3",
+          "questions": [
+            145
+          ],
+          "coverage": "note + practice"
+        },
+        {
+          "id": "G1.4",
+          "title": "Procurement Rules 2064",
+          "note": "Read the current rules with the parent Act for procedure, approval and records. Monetary limits can change, so identify the version applicable at the exam cutoff.",
+          "resource": "bagmati-study-tracker.html#G1.4",
+          "questions": [
+            146
+          ],
+          "coverage": "note + practice"
+        },
+        {
+          "id": "G1.5",
+          "title": "Provincial procurement rules 2076",
+          "note": "Check the entity, authority and applicable provincial rules before choosing a method. A federal threshold copied into a provincial scenario needs legal support.",
+          "resource": "bagmati-study-tracker.html#G1.5",
+          "questions": [
+            147
+          ],
+          "coverage": "note + practice"
+        },
+        {
+          "id": "G1.6",
+          "title": "Corruption prevention",
+          "note": "An improper benefit linked to an official act is a bribery concern. Study the Prevention of Corruption Act 2059, distinguishing a documented public fee from a private inducement.",
+          "resource": "bagmati-study-tracker.html#G1.6",
+          "questions": [
+            148
+          ],
+          "coverage": "note + practice"
+        },
+        {
+          "id": "G1.7",
+          "title": "Money laundering prevention",
+          "note": "The central distinction is between lawful resources and proceeds of unlawful activity. Review identification, recordkeeping and reporting duties under the applicable version of the Act.",
+          "resource": "bagmati-study-tracker.html#G1.7",
+          "questions": [
+            149
+          ],
+          "coverage": "note + practice"
+        },
+        {
+          "id": "G1.8",
+          "title": "Provincial information law 2076",
+          "note": "Check the access request, applicable exceptions and whether the remainder can be released without exposing protected data. Document the reason for the decision.",
+          "resource": "bagmati-study-tracker.html#G1.8",
+          "questions": [
+            150
+          ],
+          "coverage": "note + practice"
+        },
+        {
+          "id": "G1.9",
+          "title": "Provincial good governance 2077",
+          "note": "Good governance connects authority to responsibility. A dated decision, reasons and a complaint route allow citizens and supervisors to review service delivery.",
+          "resource": "bagmati-study-tracker.html#G1.9",
+          "questions": [
+            151
+          ],
+          "coverage": "note + practice"
+        },
+        {
+          "id": "G1.10",
+          "title": "Civil service laws",
+          "note": "Identify the service, level, appointing authority and effective law. Recruitment, transfer and disciplinary powers need to be checked separately.",
+          "resource": "bagmati-study-tracker.html#G1.10",
+          "questions": [
+            152
+          ],
+          "coverage": "note + practice"
+        }
+      ]
+    },
+    {
+      "id": "G2",
+      "title": "General awareness",
+      "section": "General",
+      "pages": [
+        2,
+        3
+      ],
+      "papers": [
+        1
+      ],
+      "topics": [
+        {
+          "id": "G2.1",
+          "title": "Geography and demography",
+          "note": "Density divides population by area. Compare settlement patterns with migration, roads and economic opportunities. A district average can hide local concentrations. The increase is 2,000. Divide by the original 50,000 and multiply by 100. Always identify the reference population.",
+          "resource": "bagmati-study-tracker.html#G2.1",
+          "questions": [
+            153,
+            166
+          ],
+          "coverage": "note + practice"
+        },
+        {
+          "id": "G2.2",
+          "title": "Natural resources",
+          "note": "Potential power depends on discharge and elevation difference. Seasonal flow, sediment and ecological limits help explain why theoretical and usable power differ.",
+          "resource": "bagmati-study-tracker.html#G2.2",
+          "questions": [
+            154
+          ],
+          "coverage": "note + practice"
+        },
+        {
+          "id": "G2.3",
+          "title": "Climate and livelihoods",
+          "note": "Elevation affects temperature and the growing season. Monsoon exposure and irrigation also affect farming, settlement and seasonal work.",
+          "resource": "bagmati-study-tracker.html#G2.3",
+          "questions": [
+            155
+          ],
+          "coverage": "note + practice"
+        },
+        {
+          "id": "G2.4",
+          "title": "Modern history",
+          "note": "Build a timeline from the end of Rana rule through the 1990 movement, the republic and the 2015 Constitution. Link each event to changes in representation. Prithvi Narayan Shah led the Gorkha expansion associated with unification. The other figures belong to later periods of political change.",
+          "resource": "bagmati-study-tracker.html#G2.4",
+          "questions": [
+            156,
+            167
+          ],
+          "coverage": "note + practice"
+        },
+        {
+          "id": "G2.5",
+          "title": "Periodic plans",
+          "note": "The national Sixteenth Plan covers 2024/25–2028/29. Bagmati’s second periodic plan covers 2081/82–2085/86 BS. Compare targets with actual results rather than treating targets as achievements.",
+          "resource": "bagmati-study-tracker.html#G2.5",
+          "questions": [
+            157
+          ],
+          "coverage": "note + practice"
+        },
+        {
+          "id": "G2.6",
+          "title": "Environment and science",
+          "note": "Adaptation limits harm from hazards. Mitigation reduces emissions or enhances sinks. A raised server room reduces exposure to flooding even if electricity consumption stays constant. In situ conservation maintains organisms and ecological relationships in place. Ex situ conservation uses facilities outside the original habitat.",
+          "resource": "bagmati-study-tracker.html#G2.6",
+          "questions": [
+            158,
+            168
+          ],
+          "coverage": "note + practice"
+        },
+        {
+          "id": "G2.7",
+          "title": "International affairs",
+          "note": "SAARC’s secretariat is in Kathmandu, while BIMSTEC’s is in Dhaka. Distinguish these regional organizations from the UN, which Nepal joined in 1955. BIMSTEC promotes cooperation across the Bay of Bengal region. Nepal belongs to it as well as SAARC, so membership alone does not distinguish them.",
+          "resource": "bagmati-study-tracker.html#G2.7",
+          "questions": [
+            159,
+            169
+          ],
+          "coverage": "note + practice"
+        },
+        {
+          "id": "G2.8",
+          "title": "Government",
+          "note": "Federal, provincial and local governments have distinct and shared responsibilities. Identify the level before deciding which institution delivers a particular service.",
+          "resource": "bagmati-study-tracker.html#G2.8",
+          "questions": [
+            160
+          ],
+          "coverage": "note + practice"
+        },
+        {
+          "id": "G2.9",
+          "title": "Public service scope",
+          "note": "Service delivery includes intake, processing, decision and grievance handling. Compare elapsed times and completion rates across wards to reveal uneven access.",
+          "resource": "bagmati-study-tracker.html#G2.9",
+          "questions": [
+            161
+          ],
+          "coverage": "note + practice"
+        },
+        {
+          "id": "G2.10",
+          "title": "Citizen charter",
+          "note": "A charter describes what to bring, where to apply, what to pay and when to expect a result. A complaint channel makes delays easier to address.",
+          "resource": "bagmati-study-tracker.html#G2.10",
+          "questions": [
+            162
+          ],
+          "coverage": "note + practice"
+        },
+        {
+          "id": "G2.11",
+          "title": "Public policy",
+          "note": "Outputs count delivered activities. Outcomes measure change in the target population. Compare proficiency against a baseline and consider other influences. Collect comparable starting measurements. A before-and-after difference is informative but may also reflect seasonal effects or changes in demand.",
+          "resource": "bagmati-study-tracker.html#G2.11",
+          "questions": [
+            163,
+            170
+          ],
+          "coverage": "note + practice"
+        },
+        {
+          "id": "G2.12",
+          "title": "Management",
+          "note": "Planning sets objectives, organizing allocates duties, directing motivates the team and controlling checks results. Coordination aligns units whose decisions depend on each other. Delegation assigns decision authority within limits. Agree on milestones and escalation rules so the supervisor retains oversight while staff can act.",
+          "resource": "bagmati-study-tracker.html#G2.12",
+          "questions": [
+            164,
+            171
+          ],
+          "coverage": "note + practice"
+        },
+        {
+          "id": "G2.13",
+          "title": "Public finance",
+          "note": "A plan sets priorities, a budget authorizes resources and accounting records transactions. Spending 90 against an allocation of 100 gives an underspend of 10, which alone does not prove efficiency. Segregation of duties adds an independent check. Reconcile approved claims against bank records and investigate differences.",
+          "resource": "bagmati-study-tracker.html#G2.13",
+          "questions": [
+            165,
+            172
+          ],
+          "coverage": "note + practice"
+        }
+      ]
+    },
+    {
+      "id": "G3",
+      "title": "Current affairs · dated examples",
+      "section": "General",
+      "pages": [
+        2,
+        3
+      ],
+      "papers": [
+        1
+      ],
+      "topics": [
+        {
+          "id": "G3",
+          "title": "Nepal and the UN",
+          "note": "The UN LDC portal records a request on 15 May 2026. Separate the date of a request from any subsequent decision or effective date. UN resolution 78/279 designates 2026 to recognize women farmers. Record the observance and year together, since multiple themes may share a year. Baku hosted COP29 in Azerbaijan. Climate finance was a central outcome. Do not confuse the location with Dubai, which hosted COP28. The United Nations was founded in 1945. Subtracting 1945 from 2025 gives 80. Distinguish this date from Nepal’s admission in 1955. Date every current-affairs fact. Review national and international developments again before sitting the examination.",
+          "resource": "bagmati-study-tracker.html#G3",
+          "questions": [
+            173,
+            174,
+            175,
+            176
+          ],
+          "coverage": "note + practice"
+        }
+      ]
+    },
+    {
+      "id": "G4",
+      "title": "Reasoning and aptitude",
+      "section": "General",
+      "pages": [
+        2,
+        3
+      ],
+      "papers": [
+        1
+      ],
+      "topics": [
+        {
+          "id": "G4.1",
+          "title": "Verbal analogy",
+          "note": "Identify the relationship before comparing choices. A keyboard is an input device and a monitor is an output device. In classification tasks look for the item that breaks the shared rule. Add the ranks and subtract the person counted twice. For direction problems draw signed north and east axes before computing net displacement. The known permit files inherit the ID property. Do not reverse an implication. For assertion-reason items test each statement before asking whether one explains the other. For jumbles, regroup letters into likely roots. In a series check alternating steps. For a code matrix, compare row and column relations separately. Walking 3 km east then 4 north leaves a straight-line distance of 5 km, not the path length of 7.",
+          "resource": "bagmati-study-tracker.html#G4.1",
+          "questions": [
+            177,
+            178,
+            179
+          ],
+          "coverage": "note + practice"
+        },
+        {
+          "id": "G4.2",
+          "title": "Percentage and ratio",
+          "note": "Start with 100, increase to 120 and subtract 24 to get 96. Profit and loss percentages usually refer to cost, so check the denominator. Daily rates add to 1/6 + 1/3 = 1/2 job. The reciprocal gives two days. Averaging completion times gives the wrong result. Apply 2×23+1. In number analogies verify the rule on every supplied pair. For letter codes compare offsets and test wraparound before decoding. Sum 30 and divide by two. Reconcile source totals, dates and missing rows before computing a mean or interpreting a chart. A 2:3 allocation of 150 gives 60 and 90 by dividing into five equal shares. Apply the same arithmetic relation to both sides of a numerical analogy.",
+          "resource": "bagmati-study-tracker.html#G4.2",
+          "questions": [
+            180,
+            181,
+            182,
+            183
+          ],
+          "coverage": "note + practice"
+        },
+        {
+          "id": "G4.3",
+          "title": "Reflection",
+          "note": "A vertical mirror reverses horizontal displacement. A horizontal water reflection reverses vertical displacement. In figure matrices compare orientation, count and shading independently. The Venn union contains 22+18−8=32. Subtract from 40. Subtract the intersection once because the original sum counts it twice. Only the middle cube on each of 12 edges qualifies. Corners have three painted faces. For dice nets track which faces become opposite after folding. For figure series, analogies, classification, matrices and pattern completion, test one feature at a time. Rotate component figures before recombining them. In a sequence ↑ → ↓, a continuing clockwise quarter turn gives ←.",
+          "resource": "bagmati-study-tracker.html#G4.3",
+          "questions": [
+            184,
+            185,
+            186
+          ],
+          "coverage": "note + practice"
+        }
+      ]
+    },
+    {
+      "id": "G5",
+      "title": "English and Nepali",
+      "section": "General",
+      "pages": [
+        2,
+        3
+      ],
+      "papers": [
+        1
+      ],
+      "topics": [
+        {
+          "id": "G5.1",
+          "title": "English agreement",
+          "note": "Each is singular even with a plural noun after of. In a report, first locate the subject and then check tense and agreement. Avoid takes a gerund. Compare “decided to upload”, where decide takes a to-infinitive. The governing verb determines the form. Change the speaker reference from I to she and shift am to was after the past reporting verb. Use a complete clause in a formal report. In “The new clerk checked it carefully at noon and left”, “the” is a determiner, “new” an adjective, “clerk” a noun, “checked” a verb, “it” a pronoun, “carefully” an adverb, “at” a preposition and “and” a conjunction. An interjection such as “Oh!” is usually inappropriate in a formal letter.",
+          "resource": "bagmati-study-tracker.html#G5.1",
+          "questions": [
+            187,
+            188,
+            189
+          ],
+          "coverage": "note + practice"
+        },
+        {
+          "id": "G5.2",
+          "title": "ह्रस्व र दीर्घ",
+          "note": "परीक्षा शब्दमा ‘री’ दीर्घ हुन्छ र ‘क्ष’ संयुक्त अक्षर प्रयोग हुन्छ। उदाहरण — आज लिखित परीक्षा छ। विकास शब्दमा सुरुमा ‘व’ र अन्त्यमा ‘स’ आउँछ। उदाहरण — स्थानीय विकासमा जनसहभागिता आवश्यक छ। शिक्षक र प्रश्नमा ‘श’ प्रयोग हुन्छ। कुनै कुरा जान्न प्रश्न गर्ने अर्थमा ‘सोध्नु’ लेखिन्छ।",
+          "resource": "bagmati-study-tracker.html#G5.2",
+          "questions": [
+            190,
+            191,
+            192
+          ],
+          "coverage": "note + practice"
+        }
+      ]
+    },
+    {
+      "id": "S",
+      "title": "Group discussion and interview",
+      "section": "Stage II",
+      "papers": [],
+      "pages": [
+        1,
+        12
+      ],
+      "topics": [
+        {
+          "id": "S.1",
+          "title": "Group discussion · 10 marks",
+          "note": "Practice a 30-minute leaderless discussion about retaining skilled workers. Define one cause, support it with an example and invite a response. Compare incentives with training, then summarize one point of agreement and one unresolved trade-off. Take turns and distinguish evidence from opinion.",
+          "resource": "bagmati-study-tracker.html#S.1",
+          "coverage": "note"
+        },
+        {
+          "id": "S.2",
+          "title": "Board interview · 30 marks",
+          "note": "Prepare a two-minute example of resolving a service outage. State your role, timeline, evidence, decision and measured result. If asked whether to skip review to meet a deadline, explain the risk, a compliant fallback and who can authorize an exception.",
+          "resource": "bagmati-study-tracker.html#S.2",
+          "coverage": "note"
         }
       ]
     }
