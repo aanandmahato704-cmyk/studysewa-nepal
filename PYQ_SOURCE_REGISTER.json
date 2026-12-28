@@ -1,0 +1,27 @@
+{
+  "checked": "2026-12-28",
+  "scope": "Bagmati Computer Engineer Level 7",
+  "verifiedPapers": [],
+  "excluded": [
+    {
+      "url": "https://gyankitab.com/old-questions/psc",
+      "reason": "Federal PSC archive, different appointing authority."
+    },
+    {
+      "url": "https://www.collegenp.com/result/bagmati-pradesh-lok-sewa-aayog-written-exam-result-of-computer-engineer-2081",
+      "reason": "Result announcement, no authenticated question sheet."
+    }
+  ],
+  "required": [
+    "authority",
+    "post",
+    "level",
+    "yearBS",
+    "paper",
+    "source",
+    "page",
+    "reviewer",
+    "checked",
+    "solution"
+  ]
+}

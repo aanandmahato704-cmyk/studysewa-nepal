@@ -1,0 +1,19 @@
+{
+  "checked": "2026-12-28",
+  "scope": "Bagmati Computer Engineer Level 7",
+  "verifiedVacancies": [],
+  "source": "https://ppsc.bagamati.gov.np/",
+  "required": [
+    "authority",
+    "post",
+    "level",
+    "notice",
+    "source",
+    "opens",
+    "deadline",
+    "checked",
+    "reviewer"
+  ],
+  "timezone": "Asia/Kathmandu",
+  "status": "No authenticated active vacancy included. Check the commission for deadline amendments."
+}
