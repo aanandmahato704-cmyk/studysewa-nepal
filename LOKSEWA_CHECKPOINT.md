@@ -2,7 +2,7 @@
 
 28 December 2026 · Draft PR #13 · No release
 
-Open the Lok Sewa section of the home page, then choose **All study tracks** or **Bagmati exams**. Serve the project at the repository root over HTTP. The new study pages load JSON from the same origin.
+Open the Lok Sewa section of the home page, open **Bagmati Province · Computer Engineer Level 7**, then choose **All tracks** or **Exams**. Serve the project at the repository root over HTTP. The new study pages load JSON from the same origin.
 
 ## Coverage
 

@@ -28,7 +28,8 @@ const pdfText=b=>execFileSync('pdftotext',['-','-'],{input:b,encoding:'utf8'}).r
    const submit=async()=>{await click('#submit');await click('#grade')};
    const fit=async()=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),p.url());
    await goto('index.html#loksewa');
-   await click('#loksewa a[href="loksewa-paths.html"]');
+   await click('#loksewa a[href="bagmati-computer-engineer.html"]');
+   await click('nav a[href="loksewa-paths.html"]');
    await p.waitForSelector('#find');
    assert.equal(await p.locator('article').count(),12);
    await p.fill('#find','Karnali');assert.equal(await p.locator('article:visible').count(),1);
