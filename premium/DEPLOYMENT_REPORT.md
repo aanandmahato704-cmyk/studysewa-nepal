@@ -1,0 +1,2 @@
+# Deployment review
+Production unchanged. Preview frontend https://studysewa-nepal-premium.onrender.com/ and backend https://studysewa-premium-api.onrender.com/ use premium-platform. Render reported frontend build in progress dep-dclsug48p29s73b6knu0 and backend queued dep-dclsug2ifpsc739rfjv0 for 3f5bc891794493060337a992806bc7c4d22400cc. Not verified live at review time. Rollback: redeploy last verified preview commit; never merge or activate real payments without approval. No paid resources requested.

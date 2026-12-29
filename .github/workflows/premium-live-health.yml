@@ -1,0 +1,21 @@
+name: Premium live health
+on:
+  workflow_dispatch:
+  push:
+    branches: [premium-platform]
+permissions:
+  contents: read
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Check live preview without credentials or writes
+        run: |
+          for attempt in 1 2 3 4 5; do
+            if curl --fail --silent --show-error --max-time 40 https://studysewa-premium-api.onrender.com/healthz -o /tmp/health.json && curl --fail --silent --show-error --max-time 40 https://studysewa-premium-api.onrender.com/database-health -o /tmp/db.json; then
+              node -e 'const fs=require("fs");const h=JSON.parse(fs.readFileSync("/tmp/health.json"));const d=JSON.parse(fs.readFileSync("/tmp/db.json"));if(h.status!=="ok"||h.paymentsEnabled!==false||d.database!=="connected"||d.paymentsEnabled!==false)process.exit(1);console.log("Live database connected; real payments disabled")' && exit 0
+            fi
+            sleep 15
+          done
+          exit 1
