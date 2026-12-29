@@ -148,6 +148,7 @@ jobs:
               await page.locator('.study-paths a[href="#loksewa"]').click();
               await page.waitForURL(/#loksewa$/);
               const civilRevision=page.locator('aside[aria-labelledby="civilQuickRevision"]');
+              await civilRevision.waitFor({state:'visible'});
               assert.equal(await civilRevision.isVisible(),true);
               const civilRead=civilRevision.getByRole('link',{name:'Read online'});
               const civilDownload=civilRevision.getByRole('link',{name:'Download PDF'});
