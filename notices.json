@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-28T10:16:36.451468+00:00",
+  "checked_at": "2026-12-29T09:56:44.607995+00:00",
   "status": "4/4 sources yielded candidate links; publication dates not verified",
   "sources": [
     {
       "source": "Purbanchal University Faculty of Engineering",
       "url": "https://pufoe.edu.np/notices-announcements/",
       "status": "collected",
-      "count": 15
+      "count": 18
     },
     {
       "source": "Purbanchal University Examination Office",
@@ -28,6 +28,24 @@
     }
   ],
   "items": [
+    {
+      "title": "PU engineering notice (2026-12-29): Tamu Lhosar Holiday Notice – 2083",
+      "source": "Purbanchal University Faculty of Engineering",
+      "url": "https://drive.google.com/file/d/1Vj3aoi5vbyBQyUstsFq0xcXHrGLwS2Me/view",
+      "stale": false
+    },
+    {
+      "title": "PU engineering notice (2026-12-29): PUFOE Master Level 3rd Semester Final Examination Schedule 2083",
+      "source": "Purbanchal University Faculty of Engineering",
+      "url": "https://drive.google.com/file/d/1oq031nDmYSwy3EHFro9KMpS2YkdCijb-/view",
+      "stale": false
+    },
+    {
+      "title": "PU engineering notice (2026-12-29): BE/ B Arch 6th Semester Final Examination Schedule 2083",
+      "source": "Purbanchal University Faculty of Engineering",
+      "url": "https://drive.google.com/file/d/1lu5EQst7vpescipsjG8WBiOSZYwObq_k/view",
+      "stale": false
+    },
     {
       "title": "PU engineering notice (2026-12-25): 15th Convocation Ceremony – Application Form Submission Notice",
       "source": "Purbanchal University Faculty of Engineering",
@@ -149,6 +167,18 @@
       "stale": false
     },
     {
+      "title": "Exam update: (2083.09.14): BScMLT, BPH, BPharm - VII Sem and VIII Sem (Chance)",
+      "source": "Purbanchal University Examination Office",
+      "url": "https://www.puexam.edu.np/exam-event-new/938",
+      "stale": false
+    },
+    {
+      "title": "Exam update: (2083.09.13): BVScAH - VIII Sem",
+      "source": "Purbanchal University Examination Office",
+      "url": "https://www.puexam.edu.np/exam-event-new/937",
+      "stale": false
+    },
+    {
       "title": "Exam update: (2083.09.08) B.Arch-VI",
       "source": "Purbanchal University Examination Office",
       "url": "https://www.puexam.edu.np/exam-event-new/936",
@@ -164,18 +194,6 @@
       "title": "Exam update: (2083.09.03): Revised BE - VI Sem / BArch - VI, IX Sem",
       "source": "Purbanchal University Examination Office",
       "url": "https://www.puexam.edu.np/exam-event-new/932",
-      "stale": false
-    },
-    {
-      "title": "Exam update: (2083.09.02): BALLB - 2nd and 3rd Yr",
-      "source": "Purbanchal University Examination Office",
-      "url": "https://www.puexam.edu.np/exam-event-new/930",
-      "stale": false
-    },
-    {
-      "title": "Exam update: (2083.08.25): BSc Nursing, PBNS - 2nd Yr",
-      "source": "Purbanchal University Examination Office",
-      "url": "https://www.puexam.edu.np/exam-event-new/929",
       "stale": false
     },
     {
@@ -233,6 +251,18 @@
       "stale": false
     },
     {
+      "title": "NEC notice (2026-12-29): वैकल्पिक उम्मेदवारहरुलाई नियुक्ति लिन आउने सम्बन्धी सूचना",
+      "source": "Nepal Engineering Council",
+      "url": "https://nec.gov.np/notices/6b3377c9ebbc9125699ac217",
+      "stale": false
+    },
+    {
+      "title": "NEC notice (2026-12-29): पन्ध्रौं साधारण दर्तावाला इन्जिनियरको नाम दर्ता परीक्षाको प्रवेश पत्र जारी गरिएको सम्बन्धी सूचना ।",
+      "source": "Nepal Engineering Council",
+      "url": "https://nec.gov.np/notices/6b334204ebbc9125699732a7",
+      "stale": false
+    },
+    {
       "title": "NEC notice (2026-12-23): पन्ध्रौं साधारण दर्तावाला इन्जिनियरको नाम दर्ता परीक्षाको लागि आवेदन फारामहरु स्विकृत गरिएको सम्बन्धी सूचना ।",
       "source": "Nepal Engineering Council",
       "url": "https://nec.gov.np/notices/6b2ba858ebbc91256977ccca",
@@ -278,18 +308,6 @@
       "title": "NEC notice (2026-10-13): मिति २०८३-०६-२७ गतेको चौधौं साधारण दर्तावाला इन्जिनियरिङ व्यवसायी नाम दर्ता परीक्षा (दोस्रो चरण) को परीक्षाफल प्रकाशित गरिएको सूचना !",
       "source": "Nepal Engineering Council",
       "url": "https://nec.gov.np/notices/6ace15500a87e6e53d43e152",
-      "stale": false
-    },
-    {
-      "title": "NEC notice (2026-10-12): मिति २०८३-०६-२६ गतेको चौधौं साधारण दर्तावाला इन्जिनियरिङ व्यवसायी नाम दर्ता परीक्षा (दोस्रो चरण) को परीक्षाफल प्रकाशित गरिएको सूचना !",
-      "source": "Nepal Engineering Council",
-      "url": "https://nec.gov.np/notices/6accc2ec0a87e6e53d3928e7",
-      "stale": false
-    },
-    {
-      "title": "NEC notice (2026-10-08): मिति २०८३-०६-२२ गतेको चौधौं साधारण दर्तावाला इन्जिनियरिङ व्यवसायी नाम दर्ता परीक्षा (पहिलो चरण) को परीक्षाफल प्रकाशित गरिएको सूचना !",
-      "source": "Nepal Engineering Council",
-      "url": "https://nec.gov.np/notices/6ac7546f0a87e6e53d15e228",
       "stale": false
     }
   ]
