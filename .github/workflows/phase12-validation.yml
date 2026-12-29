@@ -175,6 +175,35 @@ jobs:
               assert.equal(await page.locator('a[download]').getAttribute('href'),'civil-engineering-quick-revision-necx.pdf');
               await page.goto('http://127.0.0.1:8765/#loksewa');
               console.log('Civil Engineering mobile reader, all 29 page images and original PDF verified');
+              const computerRevision=page.locator('aside[aria-labelledby="computerQuickRevision"]');
+              await computerRevision.waitFor({state:'visible'});
+              const computerRead=computerRevision.getByRole('link',{name:'Read online'});
+              const computerDownload=computerRevision.getByRole('link',{name:'Download PDF'});
+              assert.equal(await computerRead.getAttribute('href'),'computer-engineering-quick-revision.html');
+              assert.equal(await computerDownload.getAttribute('href'),'computer-engineering-quick-revision-necx.pdf');
+              assert.notEqual(await computerDownload.getAttribute('download'),null);
+              const computerPdf=await page.request.get(await computerDownload.evaluate(a=>a.href));
+              assert.equal(computerPdf.ok(),true);
+              assert.equal(require('node:crypto').createHash('sha256').update(await computerPdf.body()).digest('hex'),'dd215c6482dee413a458a5b72380c8c81a3456c3862923d682e90096b6c23255');
+              await computerRead.click();
+              await page.waitForURL(/computer-engineering-quick-revision\.html$/);
+              await page.locator('#page-2 img').waitFor({state:'visible'});
+              await page.waitForFunction(()=>document.querySelector('#page-2 img').naturalWidth===1080);
+              assert.equal(await page.locator('.page-card img').count(),33);
+              assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+              await page.locator('#page-select').selectOption('page-34');
+              await page.waitForURL(/#page-34$/);
+              await page.waitForFunction(()=>document.querySelector('#page-34 img').naturalWidth===1080);
+              const computerSources=await page.locator('.page-card img').evaluateAll(imgs=>imgs.map(img=>img.src));
+              for(let i=0;i<computerSources.length;i++){
+                assert.match(computerSources[i],new RegExp('page-'+String(i+2).padStart(2,'0')+'\\.jpg$'));
+                const response=await page.request.get(computerSources[i]);
+                assert.equal(response.ok(),true);
+                assert.match(response.headers()['content-type'],/^image\/jpeg/);
+              }
+              assert.equal(await page.locator('a[download]').getAttribute('href'),'computer-engineering-quick-revision-necx.pdf');
+              await page.goto('http://127.0.0.1:8765/#loksewa');
+              console.log('Computer Engineering mobile reader, ordered source pages 2–34 and original PDF verified');
               await page.locator('.mobile-study-nav a[href="#saved"]').click();
               await page.waitForURL(/#saved$/);
               await page.locator('.mobile-study-nav a[href="#home"]').click();
