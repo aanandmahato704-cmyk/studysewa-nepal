@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-30T09:47:54.619998+00:00",
+  "checked_at": "2026-12-31T09:48:34.489264+00:00",
   "status": "4/4 sources yielded candidate links; publication dates not verified",
   "sources": [
     {
@@ -167,6 +167,12 @@
       "stale": false
     },
     {
+      "title": "Exam update: (2083.09.16): LLM - I, II Yr",
+      "source": "Purbanchal University Examination Office",
+      "url": "https://www.puexam.edu.np/exam-event-new/939",
+      "stale": false
+    },
+    {
       "title": "Exam update: (2083.09.14): BScMLT, BPH, BPharm - VII Sem and VIII Sem (Chance)",
       "source": "Purbanchal University Examination Office",
       "url": "https://www.puexam.edu.np/exam-event-new/938",
@@ -188,12 +194,6 @@
       "title": "Exam update: (2083.09.07): BEd, MEd - 2nd Year",
       "source": "Purbanchal University Examination Office",
       "url": "https://www.puexam.edu.np/exam-event-new/933",
-      "stale": false
-    },
-    {
-      "title": "Exam update: (2083.09.03): Revised BE - VI Sem / BArch - VI, IX Sem",
-      "source": "Purbanchal University Examination Office",
-      "url": "https://www.puexam.edu.np/exam-event-new/932",
       "stale": false
     },
     {
