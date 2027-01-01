@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Step-by-step solved Zener diode numerical problems for Electronic Devices and Circuits, StudySewa Nepal.">
+<title>Zener Diode Numericals – EDC | StudySewa Nepal</title>
+<style>
+:root{--navy:#132c49;--blue:#2254b8;--teal:#087f74;--ink:#15263c;--muted:#64748b;--line:#dfe6ef;--bg:#f4f7fa}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,sans-serif}header{background:var(--navy);color:#fff;padding:25px max(20px,calc((100% - 900px)/2))}header a{color:#cde9ff}main{max-width:900px;margin:24px auto;padding:0 18px}.intro,.problem{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin:16px 0}.problem h2{margin:0 0 12px;color:var(--navy)}.given{background:#f2f6fb;padding:12px 16px;border-radius:9px}.step{margin:14px 0}.eq{font-family:ui-monospace,monospace;background:#f7f9fc;border-left:3px solid var(--teal);padding:10px 14px;overflow-wrap:anywhere}.answer{font-weight:800;color:#087f74}.warning{border-left:4px solid #d49a29;background:#fff8e8;padding:13px 16px;border-radius:8px}.back{display:inline-block;margin-top:12px;color:#fff}footer{text-align:center;color:var(--muted);padding:25px;font-size:13px}a{color:var(--blue)}@media(max-width:560px){.intro,.problem{padding:16px}header{padding:20px}}
+</style></head><body>
+<header><a href="./">StudySewa Nepal</a><h1>EDC: Zener Diode – Solved Numericals</h1><p>Step-by-step worked solutions · Electronic Devices and Circuits</p></header>
+<main><section class="intro"><h2>Key formulas</h2><p>For a Zener regulator operating in breakdown:</p><div class="eq">V<sub>o</sub> = V<sub>Z</sub></div><div class="eq">I = (V<sub>i</sub> − V<sub>Z</sub>) / R</div><div class="eq">I<sub>L</sub> = V<sub>Z</sub> / R<sub>L</sub></div><div class="eq">I<sub>Z</sub> = I − I<sub>L</sub></div><p>For selecting a series resistor at the worst case: <b>R = (V<sub>i,min</sub> − V<sub>Z</sub>) / (I<sub>Z,min</sub> + I<sub>L,max</sub>)</b>, where the minimum Zener current occurs at minimum input voltage and maximum load current.</p></section>
+<section class="problem"><h2>Q1. Output voltage, series-resistor drop and Zener current</h2><div class="given"><b>Given:</b> V<sub>i</sub> = 120 V, V<sub>Z</sub> = 50 V, R = 5 kΩ, R<sub>L</sub> = 10 kΩ.</div>
+<div class="step"><b>1. Output voltage</b><div class="eq">V<sub>o</sub> = V<sub>Z</sub> = 50 V</div></div>
+<div class="step"><b>2. Voltage across series resistor</b><div class="eq">V<sub>R</sub> = 120 − 50 = 70 V</div></div>
+<div class="step"><b>3. Load current</b><div class="eq">I<sub>L</sub> = 50 / 10,000 = 5 mA</div></div>
+<div class="step"><b>4. Series current</b><div class="eq">I = 70 / 5,000 = 14 mA</div></div>
+<div class="step"><b>5. Zener current (KCL)</b><div class="eq">I<sub>Z</sub> = I − I<sub>L</sub> = 14 − 5 = 9 mA</div></div>
+<p class="answer">Answer: Vₒ = 50 V; Vᵣ = 70 V; Iᶻ = 9 mA.</p></section>
+<section class="problem"><h2>Q2. Maximum and minimum Zener current</h2><div class="given"><b>Given:</b> V<sub>i</sub> = 80–120 V, V<sub>Z</sub> = 50 V, R = 5 kΩ, R<sub>L</sub> = 10 kΩ.</div>
+<div class="step"><b>1. Load current</b><div class="eq">I<sub>L</sub> = 50 / 10,000 = 5 mA</div></div>
+<div class="step"><b>2. Maximum Zener current at Vᵢ = 120 V</b><div class="eq">I = (120 − 50) / 5,000 = 14 mA<br>I<sub>Z,max</sub> = 14 − 5 = 9 mA</div></div>
+<div class="step"><b>3. Minimum Zener current at Vᵢ = 80 V</b><div class="eq">I = (80 − 50) / 5,000 = 6 mA<br>I<sub>Z,min</sub> = 6 − 5 = 1 mA</div></div>
+<p class="answer">Answer: Iᶻ,max = 9 mA; Iᶻ,min = 1 mA.</p></section>
+<section class="problem"><h2>Q3. Series resistance for 7.2 V regulation</h2><div class="given"><b>Given:</b> V<sub>i</sub> = 12 V, V<sub>Z</sub> = 7.2 V, I<sub>L</sub> = 12–100 mA, I<sub>Z,min</sub> = 10 mA.</div>
+<div class="step"><b>1. Voltage across R</b><div class="eq">V<sub>R</sub> = 12 − 7.2 = 4.8 V</div></div>
+<div class="step"><b>2. Use maximum load current with minimum Zener current</b><div class="eq">R = 4.8 / (10 mA + 100 mA)<br>= 4.8 / 0.110 = 43.64 Ω</div></div>
+<p class="answer">Answer: R ≈ 43.6 Ω (the supplied source rounds to 43.5 Ω).</p></section>
+<section class="problem"><h2>Q4. Series resistance with an 18 Ω load</h2><div class="given"><b>Given:</b> V<sub>Z</sub> = 18 V, V<sub>i</sub> = 22–28 V, I<sub>Z</sub> = 200 mA–2 A, R<sub>L</sub> = 18 Ω.</div>
+<div class="step"><b>1. Load current</b><div class="eq">I<sub>L</sub> = 18 / 18 = 1 A</div></div>
+<div class="step"><b>2. Minimum-input condition (Vᵢ = 22 V)</b><div class="eq">V<sub>R</sub> = 22 − 18 = 4 V</div></div>
+<div class="step"><b>3. Calculate R</b><div class="eq">R = 4 / (0.2 + 1) = 4 / 1.2 = 3.33 Ω</div></div>
+<p class="answer">Answer: R = 3.33 Ω.</p></section>
+<section class="problem"><h2>Q5. Series resistance for a 10 V Zener</h2><div class="given"><b>Given:</b> V<sub>Z</sub> = 10 V, V<sub>i</sub> = 13–16 V, I<sub>L</sub> = 10–85 mA, I<sub>Z,min</sub> = 15 mA.</div>
+<div class="step"><b>1. Voltage across R at minimum input</b><div class="eq">V<sub>R</sub> = 13 − 10 = 3 V</div></div>
+<div class="step"><b>2. Use maximum load current</b><div class="eq">R = 3 / (15 mA + 85 mA) = 3 / 0.1 = 30 Ω</div></div>
+<p class="answer">Answer: R = 30 Ω.</p></section>
+<section class="problem"><h2>Q6. Two Zener diodes connected in series</h2><div class="given"><b>Given:</b> Two Zener diodes, each rated 15 V and 200 mA; input voltage = 45 V.</div>
+<div class="step"><b>1. Regulated output voltage</b><div class="eq">V<sub>o</sub> = 15 + 15 = 30 V</div></div>
+<div class="step"><b>2. Series resistance</b><div class="eq">R = (45 − 30) / 0.2 = 15 / 0.2 = 75 Ω</div></div>
+<p class="answer">Answer: Vₒ = 30 V; R = 75 Ω.</p></section>
+<section class="problem"><h2>Q7. Incomplete question in the supplied scan</h2><div class="warning">The scan ends after the opening line: “What value of series resistance is required when three 10-watt, 10-volt, 1000 mA Zener diodes …”. The remaining circuit/input-supply details are not visible in the uploaded 8-page file, so a unique numerical answer cannot be calculated without inventing missing data. Please provide the next page or the complete question to add its solution.</div></section>
+<section class="intro"><h2>Quick revision tip</h2><ul><li>Calculate load current using I<sub>L</sub> = V<sub>Z</sub>/R<sub>L</sub>.</li><li>For maximum Zener current, use maximum input voltage (with fixed load).</li><li>For minimum Zener current and resistor design, use minimum input voltage and maximum load current.</li><li>Check that calculated Zener current remains within its specified operating range.</li></ul><p><b>Source note:</b> Solutions Q1–Q7 are based on the uploaded “EDC numerical.pdf”. Q7 is intentionally marked incomplete because the supplied scan cuts off its data.</p></section>
+</main><footer>StudySewa Nepal · Supplementary worked solutions for revision</footer></body></html>
